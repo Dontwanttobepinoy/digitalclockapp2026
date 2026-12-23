@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import matter from "gray-matter";
-import { isPublished, slugify, todayStr, toDateStr } from "../scripts/lib/posts.mjs";
+import { earlyLinks, isPublished, slugify, todayStr, toDateStr } from "../scripts/lib/posts.mjs";
 import { buildPost, toFile } from "../scripts/issue-to-post.mjs";
 
 const form = (o = {}) => {
@@ -36,4 +36,15 @@ test("AI chat code fences are removed and addresses are safe", () => {
   assert.equal(buildPost(form({ "Article text": "```markdown\n# T\n\nHello\n```" }), 1).body, "Hello");
   assert.equal(slugify("../../Évil & Co's Post!"), "evil-and-cos-post");
   assert.equal(buildPost(form({ "Web address": "../../x" }), 1).slug, "x");
+});
+test("a post may only link to articles that are already out on its day", () => {
+  const post = (slug, date, body = "", extra = {}) => ({ slug, body, data: { date, ...extra } });
+  const old = post("old", "2027-01-05");
+  const later = post("later", "2027-02-02");
+  const all = [old, later, post("hidden", "2027-01-01", "", { draft: true })];
+  const links = (body) => earlyLinks(post("new", "2027-01-12", body), all);
+  assert.deepEqual(links("See [this](/blog/old/) and [tool](/time-tracker/)."), []);
+  assert.match(links("[x](/blog/later/)")[0], /2027-02-02/);
+  assert.match(links("[x](/blog/nope/#part)")[0], /does not exist/);
+  assert.match(links("[x](/blog/hidden/)")[0], /draft/);
 });

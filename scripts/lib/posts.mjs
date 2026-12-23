@@ -58,9 +58,22 @@ export function validatePost({ slug, data, body }) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`The file name "${slug}" can only use lowercase letters, numbers and dashes.`);
   const words = String(body || "").split(/\s+/).filter(Boolean).length;
   if (words === 0) errors.push("The article text is empty.");
-  else if (words < 300) warnings.push(`The article is only ${words} words. Short posts rarely rank; aim for 700 or more.`);
+  else if (words < 300) warnings.push(`The article is only ${words} words. Very short posts rarely rank; aim for 400 or more.`);
   if (/!\[\s*\]\(/.test(body || "")) warnings.push("An image has no description (alt text).");
   return { errors, warnings };
+}
+
+/** Links to articles that will not be online yet on the day this post goes live. They would stop that day's publish. */
+export function earlyLinks(post, posts) {
+  const day = toDateStr(post.data.date);
+  const slugs = [...String(post.body || "").matchAll(/\]\(\/blog\/([a-z0-9-]+)\/?(?:#[^)]*)?\)/g)].map((m) => m[1]);
+  return [...new Set(slugs)].flatMap((slug) => {
+    const target = posts.find((p) => p.slug === slug);
+    if (!target) return [`It links to /blog/${slug}/, which does not exist.`];
+    if (target.data.draft) return [`It links to /blog/${slug}/, which is a draft.`];
+    const live = toDateStr(target.data.date);
+    return live > day ? [`It links to /blog/${slug}/, which only goes live on ${live}. Link to an earlier article instead.`] : [];
+  });
 }
 
 export function loadPosts() {
