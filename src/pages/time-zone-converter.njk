@@ -1,6 +1,11 @@
 ---
 layout: layouts/tool.njk
-permalink: /time-zone-converter/
+addresses: [/time-zone-converter/, /meet/]
+shared:
+  title: See this time where you are
+  description: Someone sent you a time. Open the link to see it in your own time zone, next to the other cities.
+pagination: { data: addresses, size: 1, alias: address }
+permalink: "{{ address }}"
 updated: 2026-12-24
 script: converter
 seoTitle: "Time Zone Converter & World Clock | DigitalClockApp"

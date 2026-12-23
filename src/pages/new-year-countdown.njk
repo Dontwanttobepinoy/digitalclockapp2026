@@ -1,6 +1,10 @@
 ---
 layout: layouts/tool.njk
-permalink: /new-year-countdown/
+addresses: [/new-year-countdown/, /midnight/]
+shared:
+  description: Open the link to see how long until midnight, and what time that is where you are.
+pagination: { data: addresses, size: 1, alias: address }
+permalink: "{{ address }}"
 updated: 2026-12-24
 script: new-year
 eleventyComputed:

@@ -3,6 +3,7 @@ layout: layouts/base.njk
 ads: true
 overlap: true
 ---
+{% set here = addresses[0] if addresses else page.url -%}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
   "@graph": [
@@ -10,7 +11,7 @@ overlap: true
     {
       "@type": "WebApplication",
       "name": appName or title,
-      "url": site.url + page.url,
+      "url": site.url + here,
       "description": description,
       "applicationCategory": appCategory or "UtilitiesApplication",
       "operatingSystem": "Any",

@@ -35,6 +35,7 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - The home page has no ads (`ads` is not set in `src/pages/index.njk`). The tools and articles do.
 - The New Year countdown moves on to the next year by itself on January 3. `src/_data/midnights.json` is its list of places. Western Canada and Morocco are left out because older devices still have their old clock rules.
 - Shared links keep the city's name, not only its zone (`lib/share.js`). Links from the old site must keep working.
+- Shared links open the same page at a second address: `/meet/` for the converter, `/midnight/` for the countdown (`addresses` in the page file). That copy has no canonical address and stays out of search. Facebook and phones pass on the canonical address when there is one, and the time and city in the link would be lost.
 - Space for anything a script fills in later is reserved in the CSS, so the page does not jump while loading.
 - The converter used to be the home page. Old shared links (`/?z=...`) are forwarded in the head script. Keep that.
 - The About page is the owner's own story. Do not add facts to it that they did not give.

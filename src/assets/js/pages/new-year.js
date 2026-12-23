@@ -74,20 +74,24 @@ function loop() {
 }
 
 /* ---------- Choosing a city ---------- */
+/** The visitor's own choice. Phones share the main address if the page names one, so from here on it does not. */
+function pick(c) {
+  document.querySelector('link[rel="canonical"]')?.remove();
+  choose(c);
+}
 function choose(c) {
   city = c;
   wasDay = null;
-  $("ny-pills").replaceChildren(...quick.map((q) => h("button", { type: "button", "aria-pressed": String(same(q, city)), onclick: () => choose(q) }, q.name)));
+  $("ny-pills").replaceChildren(...quick.map((q) => h("button", { type: "button", "aria-pressed": String(same(q, city)), onclick: () => pick(q) }, q.name)));
   const at = all.findIndex((x) => same(x, city));
   select.value = city === here ? "here" : at >= 0 ? String(at) : "other";
-  const url = new URL(location.href);
-  url.search = city === here ? "" : readableQuery({ z: cityParam([city]) });
-  history.replaceState(null, "", url);
+  // The two addresses in the page file. A link to a chosen city uses the second.
+  history.replaceState(null, "", city === here ? "/new-year-countdown/" : `/midnight/?${readableQuery({ z: cityParam([city]) })}`);
   paint();
 }
 select.replaceChildren(h("option", { value: "here" }, "Where I am"), ...all.map((c, i) => h("option", { value: String(i) }, `${c.name}, ${c.region}`)));
 if (shared && !all.some((c) => same(c, shared))) select.prepend(h("option", { value: "other" }, shared.name));
-select.addEventListener("change", () => choose(select.value === "here" ? here : all[Number(select.value)] || shared));
+select.addEventListener("change", () => pick(select.value === "here" ? here : all[Number(select.value)] || shared));
 
 /* ---------- Sharing ---------- */
 const canShare = typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches;
