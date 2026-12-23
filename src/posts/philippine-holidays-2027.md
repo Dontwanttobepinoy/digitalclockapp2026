@@ -94,6 +94,6 @@ A client in Texas will not know what Undas is. Tell them early and make it easy:
 
 > Hi Sam, a heads-up that I will be offline for Holy Week from Thursday, March 25 to Sunday, March 28, Manila time. I will send the weekly report on Wednesday so nothing waits.
 
-Hiring in the Philippines? Holy Week and the last two weeks of December are the times to avoid for launches and big meetings.
+Hiring in the Philippines? Holy Week and the last two weeks of December are the times to avoid for launches and big meetings. For clients in other countries, [Holidays 2027](/blog/holidays-2027/) shows who is off on which day.
 
 To see exactly which hours a Manila holiday covers in your own city, pick the date in the [time zone converter](/time-zone-converter/). For why the same day starts at such different moments around the world, see [who celebrates New Year first](/blog/which-country-celebrates-new-year-first/).

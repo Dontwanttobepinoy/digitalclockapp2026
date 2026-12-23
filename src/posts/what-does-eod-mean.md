@@ -1,7 +1,7 @@
 ---
 title: "What Does EOD Mean, and in Whose Time Zone?"
 description: "EOD means end of day, COB means close of business. Learn which time zone counts, how to ask politely, and how to write deadlines nobody can misread."
-date: 2027-02-04
+date: 2027-04-06
 category: "Remote Work"
 ctaLabel: "Find 5 pm in their city"
 ctaUrl: "/time-zone-converter/"
@@ -23,7 +23,7 @@ ctaUrl: "/time-zone-converter/"
 
 ## Why does it go wrong?
 
-Because the writer and the reader picture different clocks. Suppose a manager in New York writes on Thursday in February: "Please send it by EOD tomorrow." In New York that is Friday, 5:00 pm. In Manila it is Saturday, 6:00 am. In London it is Friday, 10:00 pm.
+Because the writer and the reader picture different clocks. Suppose a manager in New York writes on Thursday in April: "Please send it by EOD tomorrow." In New York that is Friday, 5:00 pm. In Manila it is Saturday, 5:00 am. In London it is Friday, 10:00 pm.
 
 A freelancer in Manila who reads "tomorrow" as their own Friday may stay up late for a deadline that is really Saturday morning. A freelancer in Los Angeles who aims for 5:00 pm their own time is three hours late.
 
@@ -51,9 +51,9 @@ Use four parts: **weekday, date, time, city.**
 
 - Weak: "EOD Friday"
 - Better: "Friday 5 pm ET"
-- Best: "Friday, February 12, 5:00 pm New York time"
+- Best: "Friday, April 16, 5:00 pm New York time"
 
-If the reader is far away, add their time as well: "which is Saturday, 6:00 am in Manila."
+If the reader is far away, add their time as well: "which is Saturday, 5:00 am in Manila."
 
 Avoid midnight. "Midnight on Friday" can mean the start of Friday or the end of it. Say 11:59 pm, or choose another hour.
 

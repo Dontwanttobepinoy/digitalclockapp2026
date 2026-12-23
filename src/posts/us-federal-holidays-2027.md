@@ -75,4 +75,4 @@ If you invoice by the month, send the November and December invoices a few days 
 
 > Hi Dana, I see Memorial Day is Monday, May 31. Would you like me to work that day or take it off with the team? Happy with either, I just want to plan the week.
 
-Working with a team in Manila as well? Compare this with the [Philippine holidays for 2027](/blog/philippine-holidays-2027/), and use the [time zone converter](/time-zone-converter/) to see which of your hours a US holiday really covers.
+Working with a team in Manila as well? Compare this with the [Philippine holidays for 2027](/blog/philippine-holidays-2027/), and use the [time zone converter](/time-zone-converter/) to see which of your hours a US holiday really covers. For more countries at once, [Holidays 2027](/blog/holidays-2027/) shows who is off on which day in ten of them.

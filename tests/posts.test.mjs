@@ -42,9 +42,12 @@ test("a post may only link to articles that are already out on its day", () => {
   const old = post("old", "2027-01-05");
   const later = post("later", "2027-02-02");
   const all = [old, later, post("hidden", "2027-01-01", "", { draft: true })];
-  const links = (body) => earlyLinks(post("new", "2027-01-12", body), all);
+  const links = (body, today = "2027-01-01") => earlyLinks(post("new", "2027-01-12", body), all, today);
   assert.deepEqual(links("See [this](/blog/old/) and [tool](/time-tracker/)."), []);
   assert.match(links("[x](/blog/later/)")[0], /2027-02-02/);
   assert.match(links("[x](/blog/nope/#part)")[0], /does not exist/);
   assert.match(links("[x](/blog/hidden/)")[0], /draft/);
+  // Once the post is live, what counts is today, so an old post can be updated with links to newer ones.
+  assert.match(links("[x](/blog/later/)", "2027-02-01")[0], /2027-02-02/);
+  assert.deepEqual(links("[x](/blog/later/)", "2027-02-02"), []);
 });

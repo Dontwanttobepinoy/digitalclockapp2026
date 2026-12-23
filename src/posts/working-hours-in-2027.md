@@ -1,13 +1,13 @@
 ---
 title: "How Many Working Hours Are in 2027? Month by Month"
-description: "There are 261 weekdays in 2027, or 2,088 hours at 8 hours a day. See every month, the total after US holidays, and how to plan income as a freelancer."
-date: 2027-06-22
+description: "2027 has 261 working days, or 2,088 hours at 8 hours a day. See every month, the total after US holidays, and how to plan a year of freelance income."
+date: 2026-12-31
 category: "Productivity"
 ctaLabel: "Track this month"
 ctaUrl: "/time-tracker/"
 ---
 
-There are **261 weekdays in 2027, which is 2,088 hours** at eight hours a day. After the US federal holidays that fall on weekdays, 249 days are left, or **1,992 hours**.
+There are **261 working days (Monday to Friday) in 2027, which is 2,088 hours** at eight hours a day. After the US federal holidays that fall on weekdays, 249 days are left, or **1,992 hours**.
 
 | Month | Weekdays | Hours at 8 a day | After US holidays |
 | --- | --- | --- | --- |
@@ -45,18 +45,20 @@ And back again: a $2,000 monthly offer for full-time work is about $11.49 an hou
 
 ## How much can you really bill?
 
-Less than all of it. Nobody bills eight hours on every weekday. If five of your eight hours are paid, a 21.75-day month is about 109 billable hours. Take holidays and sick days off that as well. [This formula](/blog/freelance-hourly-rate/) turns the honest number into a rate.
+Less than all of it. Nobody bills eight hours on every weekday. If five of your eight hours are paid, a 21.75-day month is about 109 billable hours. Take holidays and sick days off that as well.
 
-## What does the rest of the year look like?
+Do not guess your own number. Write down one normal week in the [work hours calculator](/work-hours-calculator/), breaks included, and use that.
 
-We are almost exactly halfway. From July 1 to December 31 there are **132 weekdays**. In the US, seven of them are federal holidays, and the last two weeks of December are slow nearly everywhere.
+## How do you plan the year in January?
 
-A few minutes now can help:
+The two halves are nearly equal: 129 weekdays from January to June and 132 from July to December. The holidays are not. In the US, five federal days off fall in the first half and seven in the second, and the last two weeks of December are slow nearly everywhere.
 
-1. Add up what you have been paid since January.
-2. Compare it with what you wanted for the year.
-3. Divide what is missing by the weeks that are left, and use 23 weeks, not 27. You will want a break.
+Three sums are enough:
 
-If the answer is more hours than you have, the fix is the rate or the client, not the weekend.
+1. Write down what you want to be paid this year.
+2. Divide it by 46 weeks, not 52. You will want a break, and you will be sick at some point.
+3. Divide that by the paid hours in your normal week.
 
-To see how many hours you really worked this year, choose *All time* in the [time tracker](/time-tracker/) and look at each project. Working for clients abroad? The [US holiday list](/blog/us-federal-holidays-2027/) and the [Philippine one](/blog/philippine-holidays-2027/) show which days to take away.
+For $30,000 a year and 25 paid hours a week, that is $652 a week, or about $26 an hour. If the answer is more than you charge now, change the rate or the client, not the weekend.
+
+Start the [time tracker](/time-tracker/) on your first working day, Monday, January 4. By February you will know your real hours for each project. Working for clients abroad? The [US holiday list](/blog/us-federal-holidays-2027/) and the [Philippine one](/blog/philippine-holidays-2027/) show which days to take away.

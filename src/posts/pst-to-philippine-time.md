@@ -58,4 +58,4 @@ From Manila to Los Angeles in summer, add nine and go back a day: Tuesday 7:00 a
 3. **Put the date on everything.** Not "today" or "tomorrow".
 4. **Set your home city** to Los Angeles in the [time zone converter](/time-zone-converter/) so you always see their day.
 
-If your client is on the east coast, the hours are quite different. See [EST to Philippine time](/blog/est-to-philippine-time/). Working out the gap between the two coasts? That is [PST to EST](/blog/pst-to-est/).
+If your client is on the east coast, the hours are quite different. See [EST to Philippine time](/blog/est-to-philippine-time/). For the time in Manila right now, there is the [Philippine time converter](/philippine-time-converter/).

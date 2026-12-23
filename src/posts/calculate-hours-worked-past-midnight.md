@@ -3,8 +3,8 @@ title: "How to Calculate Hours Worked Past Midnight"
 description: "Work out night shift hours that cross midnight, by hand or in Excel and Google Sheets, with breaks included, plus which date the shift belongs to."
 date: 2027-05-11
 category: "Freelancing"
-ctaLabel: "Track a night shift"
-ctaUrl: "/time-tracker/"
+ctaLabel: "Add up your shifts"
+ctaUrl: "/work-hours-calculator/"
 ---
 
 To count hours that pass midnight, **split the shift at midnight and add the two parts.** From 10:15 pm to 6:45 am is 1 hour 45 minutes before midnight and 6 hours 45 minutes after it. Together that is **8 hours 30 minutes**.
@@ -50,6 +50,8 @@ If your client is in another country, there is one more step. Monday night in Ma
 
 When the clocks change, a night shift can be an hour shorter or longer than it looks. We covered that in [night shifts on clock change day](/blog/night-shift-daylight-saving-hours/).
 
-## Or let the clock do it
+## Or let a tool do it
 
-In the [time tracker](/time-tracker/), press *Time in* and *Time out*. A session that crosses midnight stays in one piece, under the day it began, with breaks taken off. For other conversions, keep the [decimal hours chart](/blog/minutes-to-decimal-hours/) nearby.
+Type 10:15 pm and 6:45 am into the [work hours calculator](/work-hours-calculator/). It knows that the finish is on the next morning, takes off the break and adds up the whole week.
+
+To record shifts as they happen, use the [time tracker](/time-tracker/) and press *Time in* and *Time out*. A session that crosses midnight stays in one piece, under the day it began, with breaks taken off. For other conversions, keep the [decimal hours chart](/blog/minutes-to-decimal-hours/) nearby.

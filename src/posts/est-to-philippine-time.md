@@ -71,4 +71,4 @@ If you hire in the Philippines, consider whether the work truly needs US hours. 
 
 ## Keep a record of both clocks
 
-If you bill by the hour, log your time in your own zone and write the client's date next to it when it differs. Our [time tracker](/time-tracker/) keeps a session that crosses midnight in one piece, under the day it started. For planning, set New York as your home city in the [time zone converter](/time-zone-converter/), and see the [2027 Philippine holidays](/blog/philippine-holidays-2027/) before you agree to a schedule.
+If you bill by the hour, log your time in your own zone and write the client's date next to it when it differs. Our [time tracker](/time-tracker/) keeps a session that crosses midnight in one piece, under the day it started. To see Manila and New York at this moment, open the [Philippine time converter](/philippine-time-converter/). For planning, set New York as your home city in the [time zone converter](/time-zone-converter/), and see the [2027 Philippine holidays](/blog/philippine-holidays-2027/) before you agree to a schedule.

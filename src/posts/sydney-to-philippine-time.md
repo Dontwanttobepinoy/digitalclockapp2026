@@ -57,4 +57,4 @@ From Sydney, take away two from April to early October, and three for the rest o
 
 On **October 3, 2027** Sydney moves forward again and the gap returns to 3 hours.
 
-See both cities side by side in the [time zone converter](/time-zone-converter/). Before you plan April, look at the [Australian public holidays](/blog/australia-public-holidays-2027/), as Anzac Day is close. Comparing with US hours? Try [EST to Philippine time](/blog/est-to-philippine-time/).
+See both cities side by side in the [time zone converter](/time-zone-converter/). Before you plan April, look at the [Australian public holidays](/blog/australia-public-holidays-2027/), as Anzac Day is close. Comparing with US or UK hours? The [Philippine time converter](/philippine-time-converter/) has them all.

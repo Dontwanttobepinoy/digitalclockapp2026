@@ -1,7 +1,7 @@
 ---
 title: "Calendar Invite Showing the Wrong Time? How to Fix It"
 description: "A meeting shows the wrong time when the event, your calendar or your device has the wrong time zone. Find which one it is and fix it in a few minutes."
-date: 2027-03-11
+date: 2027-06-08
 category: "Productivity"
 ctaLabel: "Check the real time"
 ctaUrl: "/time-zone-converter/"
@@ -30,9 +30,9 @@ Open it and find the time zone next to the time. If the sender typed 3:00 pm but
 
 Turn on automatic date, time and time zone. Then install pending updates. Clock rules come with them, and several places changed theirs in 2026. If only Vancouver, Calgary, Winnipeg or Casablanca looks wrong, an old system is almost certainly the reason. Here is [what changed there](/blog/places-that-stopped-changing-clocks/).
 
-## Why does it happen in March?
+## Why do weekly calls move in March and November?
 
-A repeating event keeps the time zone of the person who created it. When their clock changes and yours does not, the event moves for you. Nothing is broken. A call made in New York for 9:00 am will arrive an hour earlier in Asia from March 15.
+A repeating event keeps the time zone of the person who created it. When their clock changes and yours does not, the event moves for you. Nothing is broken. A call made in New York for 9:00 am arrives an hour earlier in Asia from March, and an hour later again from November 8, 2027.
 
 If you want it to stay still for you instead, the event has to be created in **your** zone.
 

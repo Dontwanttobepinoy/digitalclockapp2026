@@ -67,9 +67,10 @@ export function validatePost({ slug, data, body }) {
   return { errors, warnings };
 }
 
-/** Links to articles that will not be online yet on the day this post goes live. They would stop that day's publish. */
-export function earlyLinks(post, posts) {
-  const day = toDateStr(post.data.date);
+/** Links to articles that will not be online yet on the day this post goes live. They would stop that day's publish. A post that is already live may link to anything that is live today. */
+export function earlyLinks(post, posts, today = todayStr()) {
+  const date = toDateStr(post.data.date);
+  const day = date > today ? date : today;
   const slugs = [...String(post.body || "").matchAll(/\]\(\/blog\/([a-z0-9-]+)\/?(?:#[^)]*)?\)/g)].map((m) => m[1]);
   return [...new Set(slugs)].flatMap((slug) => {
     const target = posts.find((p) => p.slug === slug);
