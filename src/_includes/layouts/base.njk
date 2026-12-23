@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {% headScripts ads %}
-  {% set fullUrl = site.url + page.url -%}
-  {% set metaTitle = seoTitle or title -%}
-  <title>{{ metaTitle }}</title>
-  <meta name="description" content="{{ description }}">
-  <link rel="canonical" href="{{ fullUrl }}">
-  <meta name="robots" content="{{ 'noindex' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
+  {# A tool with two "addresses" is the same page twice. The second is for shared links and names no main address:
+     Facebook and phones pass on the main address when there is one, and the time and city in the link would be lost. #}
+  {% set here = addresses[0] if addresses else page.url -%}
+  {% set isCopy = page.url != here -%}
+  {% set about = shared.description if isCopy else description -%}
+  <title>{{ (shared.title or title) + " | " + site.name if isCopy else seoTitle or title }}</title>
+  <meta name="description" content="{{ about }}">
+  {% if not isCopy %}<link rel="canonical" href="{{ site.url + here }}">{% endif %}
+  <meta name="robots" content="{{ 'noindex' if noindex or isCopy else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="google-adsense-account" content="{{ site.adsense.client }}">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -17,9 +20,9 @@
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
   <meta property="og:site_name" content="{{ site.name }}">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:url" content="{{ fullUrl }}">
+  <meta property="og:title" content="{{ shared.title or title if isCopy else title }}">
+  <meta property="og:description" content="{{ about }}">
+  {% if not isCopy %}<meta property="og:url" content="{{ site.url + here }}">{% endif %}
   <meta property="og:image" content="{{ site.url }}{{ image or '/assets/brand/og-image.png' }}">
   {% if not image %}<meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">{% endif %}
@@ -58,11 +61,11 @@
       <div class="site-menu" id="site-menu">
         <nav class="primary-nav" aria-label="Main">
           <ul>
-            {% for item in nav.tools %}{% if not item.clock and not item.more %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-            {% endif %}{% endfor %}{% set inClocks = false %}{% for item in nav.tools %}{% if item.clock and page.url == item.url %}{% set inClocks = true %}{% endif %}{% endfor %}<li class="has-drop">
+            {% for item in nav.tools %}{% if not item.clock and not item.more %}<li><a href="{{ item.url }}"{% if here == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% endif %}{% endfor %}{% set inClocks = false %}{% for item in nav.tools %}{% if item.clock and here == item.url %}{% set inClocks = true %}{% endif %}{% endfor %}<li class="has-drop">
               <button type="button" id="clocks-btn" class="drop-btn{% if inClocks %} is-current{% endif %}" aria-expanded="false" aria-controls="clocks-menu">Clocks <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
               <ul id="clocks-menu" class="drop-menu">
-                {% for item in nav.tools %}{% if item.clock %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>
+                {% for item in nav.tools %}{% if item.clock %}<li><a href="{{ item.url }}"{% if here == item.url %} aria-current="page"{% endif %}><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>
                 {% endif %}{% endfor %}
               </ul>
             </li>

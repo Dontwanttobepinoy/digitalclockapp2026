@@ -6,6 +6,9 @@ const ROOT = "_site";
 const walk = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const errors = [];
 const titles = new Map();
+// Copies of a tool for shared links. If they named a main address, Facebook and phones would pass that on, without the time and the city.
+const COPIES = ["/meet/", "/midnight/"];
+for (const copy of COPIES) if (!existsSync(join(ROOT, copy, "index.html"))) errors.push(`${copy} is missing, so links people have shared would stop working`);
 const files = walk(ROOT);
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
@@ -21,7 +24,8 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
   if (desc.length < 50) bad("description is missing or too short");
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) bad(`has ${h1} main headings (H1), should be 1`);
-  if (!/<link rel="canonical"/.test(html)) bad("no canonical link");
+  if (!COPIES.includes(page)) { if (!/<link rel="canonical"/.test(html)) bad("no canonical link"); }
+  else if (/rel="canonical"|property="og:url"|content="index/.test(html)) bad("is for shared links, so it must not name a main address or show up in search");
   if (/<img(?![^>]*\salt=)/.test(html)) bad("an image has no alt text");
   for (const [, block] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(block); } catch { bad("search engine data (JSON-LD) is broken"); }

@@ -394,6 +394,7 @@ body:has(.export-bar:not([hidden])) .toast { bottom: 150px; }
 #clock-sec { opacity: .62; }
 #clock-mer { font-size: .3em; margin-left: .25em; letter-spacing: 0; opacity: .85; }
 .clock-meta { min-height: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; font-size: clamp(1rem, 2cqi, 1.5rem); color: var(--sky-text-2); }
+.clock-meta span:empty { display: none; }
 /* White digits need the deeper skies in light mode too */
 .clock-stage[data-sky="dawn"] { --sky-a: #3a2148; --sky-b: #8a4636; --sky-text-2: #ffdcc9; }
 .clock-stage[data-sky="day"] { --sky-a: #10407f; --sky-b: #2467a8; --sky-text-2: #d8eafc; }

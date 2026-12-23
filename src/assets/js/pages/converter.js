@@ -10,6 +10,7 @@ const SLOTS = 48;
 const narrow = matchMedia("(max-width: 1023px)");
 const rowsEl = $("rows");
 
+const PAGE = "/time-zone-converter/", SHARED = "/meet/"; // the two addresses in the page file; links to share use the second
 const params = new URLSearchParams(location.search);
 const sharedCities = parseCityParam(params.get("z"), isValidZone)?.map((c) => ({ ...c, region: c.region || regionOf(c.name, c.zone) }));
 const view = {
@@ -168,7 +169,7 @@ function select(sel, anchor = null) {
 }
 function clearSelection() {
   select(null);
-  if (location.search && !view.shared) history.replaceState(null, "", location.pathname);
+  if (location.search && !view.shared) history.replaceState(null, "", PAGE);
 }
 
 /* ---------- Pointer: drag to select, slide, resize, or tap twice ---------- */
@@ -312,7 +313,7 @@ $("shared-keep").addEventListener("click", () => {
   renderNote();
   toast("Added to your cities.");
 });
-$("shared-back").addEventListener("click", () => { location.href = location.pathname; });
+$("shared-back").addEventListener("click", () => { location.href = PAGE; });
 
 /* ---------- Search ---------- */
 const input = $("city-input");
@@ -446,7 +447,7 @@ function breakdown() {
     return `${c.name}: ${shortDate(a)}, ${time(a)} - ${time(b)}${a.dateStr !== b.dateStr ? ` (${shortDate(b)})` : ""} (${c.zone})`;
   })].join("\n");
 }
-const link = () => `${location.origin}${location.pathname}?${readableQuery({ z: cityParam(view.cities), date: view.date, start: view.sel.start, dur: view.sel.end - view.sel.start + 1 })}`;
+const link = () => `${location.origin}${SHARED}?${readableQuery({ z: cityParam(view.cities), date: view.date, start: view.sel.start, dur: view.sel.end - view.sel.start + 1 })}`;
 const invite = () => `${breakdown()}\n\nSee it in your own time zone: ${link()}`;
 const copied = (ok, msg) => toast(ok ? msg : "Could not copy. Your browser blocked it.");
 $("ex-copy").addEventListener("click", async () => { copied(await copyText(invite()), "Times copied."); track("slot_export", { format: "copy" }); });

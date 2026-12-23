@@ -1,3 +1,4 @@
+{% set here = addresses[0] if addresses else page.url -%}
 <div class="side">
   {% set reads = collections.posts | pick(guides) | limit(4) %}
   {% if reads.length %}<section class="more-tools" aria-labelledby="guides-h">
@@ -9,7 +10,7 @@
   <section class="more-tools" aria-labelledby="more-tools-h">
     <h2 id="more-tools-h">More time tools</h2>
     <ul>
-      {% for item in nav.tools | inSeason %}{% if item.url != page.url %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}
+      {% for item in nav.tools | inSeason %}{% if item.url != here %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}
     </ul>
   </section>
 </div>
