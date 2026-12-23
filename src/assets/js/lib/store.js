@@ -10,7 +10,8 @@ export const KEYS = {
   alarmState: "dca_alarm_state_v1",
   stopwatch: "dca_stopwatch_v1",
   countdown: "dca_countdown_v1",
-  tracker: "dca_tracker_v1"
+  tracker: "dca_tracker_v1",
+  hours: "dca_hours_v1"
 };
 
 export function load(key, fallback) {

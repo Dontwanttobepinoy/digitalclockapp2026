@@ -2,7 +2,7 @@ import { $, h, track } from "../lib/dom.js";
 import { getCities, getFormat, onOtherTab, KEYS } from "../lib/store.js";
 import { zonedParts, clockTime, WEEKDAY_SHORT } from "../lib/time.js";
 import { createPlayer } from "../lib/player.js";
-import { zonesScene, trackerScene } from "../lib/scenes.js";
+import { zonesScene, hoursScene, trackerScene } from "../lib/scenes.js";
 
 /* ---------- Where everyone is in their day ---------- */
 const list = $("day-cities");
@@ -39,6 +39,6 @@ build();
 setInterval(paint, 10000);
 
 /* ---------- Explainers ---------- */
-for (const [id, scene] of [["explain-zones", zonesScene], ["explain-tracker", trackerScene]]) {
+for (const [id, scene] of [["explain-zones", zonesScene], ["explain-hours", hoursScene], ["explain-tracker", trackerScene]]) {
   createPlayer($(id), scene(), () => track("explainer_play", { video: id }));
 }

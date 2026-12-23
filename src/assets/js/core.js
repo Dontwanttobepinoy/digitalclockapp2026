@@ -147,6 +147,7 @@ document.querySelectorAll("ins.adsbygoogle").forEach(() => {
 const header = $("site-header");
 const menus = [$("menu-btn"), $("clocks-btn")];
 const openMenu = (btn, open) => {
+  if (open) header.classList.add("menus-used");
   btn.setAttribute("aria-expanded", String(open));
   if (btn.id === "menu-btn") header.classList.toggle("is-open", open);
 };

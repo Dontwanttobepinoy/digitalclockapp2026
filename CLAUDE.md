@@ -22,9 +22,9 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - `src/_data/site.json`: keys and IDs. `nav.json`: menus. `categories.json`: blog topics, repeated in `.github/ISSUE_TEMPLATE/new-blog-post.yml`.
 - `src/pages/`: one file per page. `script:` in the front matter names the file in `src/assets/js/pages/`.
 - `src/assets/js/core.js`: on every page (theme, 12/24 hour, ringing alarms and countdowns, header chips).
-- `src/assets/js/lib/tracker-core.js` and `time.js`: pure logic, covered by `tests/`. Add a test when changing them.
+- `src/assets/js/lib/tracker-core.js`, `hours.js` (work hours calculator) and `time.js`: pure logic, covered by `tests/`. Add a test when changing them.
 
-- `src/assets/js/lib/scenes.js`: the two animated explainers on the home page. `player.js` plays them. Each scene draws any moment from a time in seconds, so check changes by moving the slider.
+- `src/assets/js/lib/scenes.js`: the three animated explainers on the home page, in page order (converter, work hours calculator, time tracker). `player.js` plays them. Each scene draws any moment from a time in seconds, so check changes by moving the slider.
 
 ## Decisions worth knowing
 
@@ -36,4 +36,5 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - Pages with ads have a loose security policy because AdSense loads from changing domains and a static host cannot send per-visit codes. Pages without ads (`contact`, `privacy`, `terms`, `about`, blog index, 404) have a strict one. Do not add a domain list to the ad pages: that broke ads and analytics on the old site.
 - Timers store timestamps, not counts, so they survive refreshes and sleeping tabs.
 - Timesheets count whole minutes, so hours times rate always equals the amount shown.
+- The work hours calculator keeps every time as minutes after midnight. A time out earlier than the time in is the next morning. Overtime is per week, never averaged over weeks (US law). Analytics must never carry what a visitor typed.
 - All data stays in the browser. When sign-in is added, sync the state in `src/assets/js/lib/store.js`. Tracker items have `id` and `updatedAt`, and `mergeStates` in `tracker-core.js` combines two copies.

@@ -1,0 +1,139 @@
+---
+layout: layouts/tool.njk
+permalink: /work-hours-calculator/
+script: hours
+seoTitle: "Work Hours Calculator: Time Card with Lunch, Overtime & Pay"
+title: Work hours calculator with lunch, overtime and pay
+heading: Work hours calculator
+appName: DigitalClockApp work hours calculator
+description: Add up your work hours for the week. Type time in, time out and lunch to get total hours, decimal hours, overtime and pay. Free time card, no sign-up.
+lede: Type your times. Breaks, overtime and pay are worked out as you go.
+appCategory: BusinessApplication
+features: ["Weekly time card with time in, time out and breaks", "Hours and minutes, and decimal hours", "Overtime after 40 hours a week, 8 hours a day, or the California rules", "Pay from an hourly rate", "Night shifts that cross midnight", "Several shifts in one day, up to five weeks", "Printable PDF time card and CSV export"]
+days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+---
+<section class="card hours" id="hours" aria-label="Time card">
+  <div class="hours-main">
+    <p class="hours-tip">Type 9, 930 or 5:30. Tap <strong>am</strong> or <strong>pm</strong> to switch it.</p>
+    <div class="hrs-cols" aria-hidden="true"><span></span><span class="hrs-line"><span>Time in</span><span>Time out</span><span>Break</span></span><span>Hours</span></div>
+    <div id="weeks">
+      <div class="week">
+        <div class="week-head" hidden><h2></h2><p class="num"></p><button type="button" class="btn btn-quiet week-remove">Remove</button></div>
+        {% for day in days %}<div class="hrs-day" role="group" aria-label="{{ day }}">
+          <p class="hrs-name"><strong>{{ day }}</strong> <span></span></p>
+          <div class="hrs-shifts"><div class="hrs-line hrs-shift">
+            <span class="hrs-box"><input type="text" inputmode="numeric" data-key="in" placeholder="In" aria-label="{{ day }} time in" maxlength="10" autocomplete="off" enterkeyhint="next"><button type="button" class="half" tabindex="-1" hidden></button></span>
+            <span class="hrs-box"><input type="text" inputmode="numeric" data-key="out" placeholder="Out" aria-label="{{ day }} time out" maxlength="10" autocomplete="off" enterkeyhint="next"><button type="button" class="half" tabindex="-1" hidden></button></span>
+            <span class="hrs-box"><input type="text" inputmode="numeric" data-key="brk" placeholder="Break" aria-label="{{ day }} break in minutes" maxlength="10" autocomplete="off" enterkeyhint="next"></span>
+            <button type="button" class="shift-btn" title="Add another shift that day" aria-label="Add another shift on {{ day }}">+</button>
+            <p class="hrs-note" aria-live="polite"></p>
+          </div></div>
+          <p class="hrs-sum num"><strong></strong> <span></span></p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="btn-row hours-tools">
+      <button type="button" id="copy-day" class="btn" disabled>Copy Monday to the empty weekdays</button>
+      <button type="button" id="add-week" class="btn">Add another week</button>
+      <button type="button" id="clear" class="btn btn-quiet" disabled>Clear times</button>
+    </div>
+    <details id="more" class="hours-more">
+      <summary>Add dates and a name</summary>
+      <div class="field-row">
+        <label class="field">First day <input type="date" id="start"></label>
+        <label class="field">Name on the printout <input type="text" id="who" maxlength="100" autocomplete="name"></label>
+      </div>
+    </details>
+  </div>
+
+  <div class="hours-side">
+    <div class="hours-total" id="total">
+      <p class="hours-big num"><strong id="t-total">0h 00m</strong> <span id="t-decimal">0.00 hours</span></p>
+      <p class="hours-pay num" id="t-pay"></p>
+      <p class="hours-hint" id="t-hint">Fill in a day to see your total here.</p>
+    </div>
+    <p class="sr-only" id="t-say" aria-live="polite"></p>
+    <dl class="hours-lines num" id="t-lines"></dl>
+    <div class="field-row">
+      <label class="field">Hourly rate <input type="text" inputmode="decimal" id="rate" placeholder="0.00" maxlength="12" autocomplete="off"></label>
+      <label class="field">Currency <select id="currency"><option>USD</option></select></label>
+    </div>
+    <label class="field">Overtime <select id="rule">
+      <option value="none">No overtime</option>
+      <option value="us">After 40 hours a week (US)</option>
+      <option value="daily">After 8 hours a day</option>
+      <option value="both">After 8 a day or 40 a week</option>
+      <option value="california">California rules</option>
+      <option value="own">My own rule</option>
+    </select></label>
+    <div class="field-row" id="own" hidden>
+      <label class="field">Hours a day <input type="text" inputmode="decimal" id="daily" placeholder="None" maxlength="6" autocomplete="off"></label>
+      <label class="field">Hours a week <input type="text" inputmode="decimal" id="weekly" placeholder="None" maxlength="6" autocomplete="off"></label>
+    </div>
+    <label class="field" id="times-wrap" hidden>Overtime pays (times your rate) <input type="text" inputmode="decimal" id="times" maxlength="6" autocomplete="off"></label>
+    <div class="btn-row hours-export">
+      <button type="button" id="x-pdf" class="btn btn-solid" disabled>Print or save PDF</button>
+      <button type="button" id="x-copy" class="btn" disabled>Copy</button>
+      <button type="button" id="x-csv" class="btn" disabled>CSV</button>
+    </div>
+    <p class="muted">Saved in this browser only, so it is here when you come back.</p>
+  </div>
+</section>
+
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>How to calculate hours worked</h2>
+    <p>Take the time you finished, subtract the time you started, then subtract unpaid breaks. A shift from 9:10 am to 5:40 pm with a 45-minute lunch is 7 hours 45 minutes, or 7.75 hours.</p>
+    <p>By hand, it goes like this:</p>
+    <ol>
+      <li><strong>Use 24-hour time.</strong> Add 12 to the hours after noon, so 5:40 pm becomes 17:40.</li>
+      <li><strong>Subtract the start from the end.</strong> 17:40 minus 9:10 is 8 hours 30 minutes. If you have to borrow an hour, it is 60 minutes, not 100.</li>
+      <li><strong>Take off the unpaid break.</strong> 8:30 minus 0:45 is 7 hours 45 minutes.</li>
+      <li><strong>Turn the minutes into a decimal.</strong> Divide them by 60. 45 divided by 60 is 0.75, so the shift is 7.75 hours.</li>
+      <li><strong>Multiply by your rate.</strong> 7.75 hours at $20 an hour is $155.</li>
+    </ol>
+    <p>For a whole week, add up the hours and minutes of every day first, then turn the total into a decimal once. That way small roundings do not pile up. This calculator does the same.</p>
+
+    <h2>Minutes to decimal hours</h2>
+    <p>Payroll and invoices need decimal hours. 7 hours 45 minutes is 7.75, not 7.45. Writing 7.45 loses 18 minutes of pay.</p>
+    <div class="table-scroll"><table class="mini">
+      <thead><tr><th scope="col">Minutes</th><th scope="col">Decimal</th><th scope="col">Minutes</th><th scope="col">Decimal</th><th scope="col">Minutes</th><th scope="col">Decimal</th></tr></thead>
+      <tbody class="num">
+        <tr><td>5</td><td>0.08</td><td>25</td><td>0.42</td><td>45</td><td>0.75</td></tr>
+        <tr><td>10</td><td>0.17</td><td>30</td><td>0.50</td><td>50</td><td>0.83</td></tr>
+        <tr><td>15</td><td>0.25</td><td>35</td><td>0.58</td><td>55</td><td>0.92</td></tr>
+        <tr><td>20</td><td>0.33</td><td>40</td><td>0.67</td><td>60</td><td>1.00</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>When does overtime start?</h2>
+    <p>It depends on where you work. In the United States it is after 40 hours in a week, at one and a half times your normal rate or more. Pick a rule in the calculator and it splits the hours for you.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">Place</th><th scope="col">Overtime starts</th><th scope="col">Least extra pay</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" rel="noopener">United States</a></td><td>After 40 hours in a workweek</td><td>1.5 times the regular rate</td></tr>
+        <tr><td><a href="https://www.dir.ca.gov/dlse/faq_overtime.htm" rel="noopener">California</a></td><td>Also after 8 hours in a day</td><td>1.5 times, and 2 times after 12 hours in a day</td></tr>
+        <tr><td><a href="https://laborlaw.ph/overtime-pay/" rel="noopener">Philippines</a></td><td>After 8 hours in a day</td><td>25% on an ordinary day. On a rest day or holiday, 30% on top of that day's rate</td></tr>
+        <tr><td><a href="https://www.gov.uk/overtime-your-rights" rel="noopener">United Kingdom</a></td><td>What your contract says</td><td>None set by law, but average pay must not fall below the minimum wage</td></tr>
+      </tbody>
+    </table></div>
+    <p>These are the general rules. Some jobs, contracts and unions have their own, so check yours before you rely on a figure.</p>
+
+    <h2>Common questions</h2>
+    <h3>What time can I leave to reach 40 hours?</h3>
+    <p>Fill in the week so far. On the last day, type your time in and your break, and leave the time out empty. The total box shows the time that brings you to 40.</p>
+    <h3>How do I enter a night shift?</h3>
+    <p>Type the times as they are, such as 10 pm and 6 am. When the time out is earlier than the time in, it counts as the next morning. The hours go to the day the shift started.</p>
+    <h3>Should I take off lunch?</h3>
+    <p>Only if it is unpaid. In the US, short breaks of about 5 to 20 minutes count as paid work, and meal breaks of 30 minutes or more usually do not (<a href="https://www.dol.gov/general/topic/workhours/breaks" rel="noopener">US Department of Labor</a>). Leave the break box empty for a paid break.</p>
+    <h3>Can I add up two weeks?</h3>
+    <p>Yes. Press <strong>Add another week</strong>, up to five. Overtime is worked out for each week on its own, because US law does not let hours be averaged over two weeks.</p>
+    <h3>Is my time card private?</h3>
+    <p>Yes. It stays in this browser and is never sent to us. Save a PDF or CSV if you need a copy.</p>
+    <h3>Can it record my hours while I work?</h3>
+    <p>That is what the <a href="/time-tracker/">time tracker</a> does. Press Time in when you start and Time out when you finish, and it keeps the timesheet for you.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

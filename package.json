@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "digitalclockapp.com: time zone converter, clock, timers, alarm and freelancer time tracker.",
+  "description": "digitalclockapp.com: time zone converter, work hours calculator, time tracker, clocks and blog.",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
