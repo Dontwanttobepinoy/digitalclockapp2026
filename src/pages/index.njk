@@ -1,0 +1,101 @@
+---
+layout: layouts/base.njk
+permalink: /
+script: home
+seoTitle: "Time Zone Converter & Time Tracker for Freelancers | DigitalClockApp"
+title: Meeting times and work hours, sorted
+description: See what a meeting time means in every city, and track your hours for clean invoices. A free time zone converter and time tracker for freelancers. No sign-up.
+steps:
+  zones:
+    - ["Someone says 3 pm.", "They mean their 3 pm. You find out later."]
+    - ["Line up the cities.", "Every column is the same moment, so 3 pm in New York sits right above 4 am in Manila."]
+    - ["Drag a better slot.", "The times for each city change as you go."]
+    - ["Send it.", "Copy the times for every city, share a link, or add it to your calendar."]
+  tracker:
+    - ["Guessed hours are hard to bill.", "Notes get lost and start times get fuzzy."]
+    - ["Time in, break, time out.", "One button each. Breaks are not counted."]
+    - ["The week adds itself up.", "Every session joins your timesheet, with the amount worked out from your rate."]
+    - ["Send the timesheet.", "Save a PDF for your client, or a CSV for Excel and Google Sheets."]
+---
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": site.url + "/#website", "name": site.name, "url": site.url + "/", "description": site.description, "publisher": { "@id": site.url + "/#org" } },
+    { "@type": "Organization", "@id": site.url + "/#org", "name": site.name, "url": site.url + "/", "logo": site.url + "/assets/brand/icon-512.png" }
+  ]
+} | json | safe }}</script>
+<div class="sky-head home-hero">
+  {% include "sky.njk" %}
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>{{ title }}</h1>
+      <p>See what 3 pm means in every city, and log your hours for clean invoices. Free, with no sign-up.</p>
+      <div class="btn-row">
+        <a class="btn btn-sun btn-big" href="/time-zone-converter/">Convert a time</a>
+        <a class="btn btn-sky btn-big" href="/time-tracker/">Track my hours</a>
+      </div>
+    </div>
+    <section class="day-panel" aria-labelledby="day-h">
+      <div class="day-top">
+        <h2 id="day-h">Where everyone is in their day</h2>
+        <p id="day-when" class="num" aria-live="off">Right now</p>
+      </div>
+      <div class="day-strip">
+        <ul id="day-cities"></ul>
+        <div class="day-axis" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span></span></div>
+      </div>
+      <div class="day-controls">
+        <label for="day-slider">Look ahead</label>
+        <input type="range" id="day-slider" min="0" max="1440" step="15" value="0">
+        <button type="button" id="day-reset" class="btn" disabled>Now</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+{% macro chapters(items) %}<ol class="chapters">{% for item in items %}<li><button type="button" class="chapter"><strong>{{ item[0] }}</strong> <span>{{ item[1] }}</span></button></li>{% endfor %}</ol>{% endmacro %}
+<div class="wrap home-body">
+  <section class="explain" id="explain-zones" aria-labelledby="zones-h">
+    <div class="explain-text">
+      <h2 id="zones-h">Whose 3 pm is it?</h2>
+      <p>The <a href="/time-zone-converter/">time zone converter</a> puts every city's day side by side.</p>
+      {{ chapters(steps.zones) }}
+      <a class="btn btn-solid btn-big" href="/time-zone-converter/">Open the converter</a>
+    </div>
+    {% include "player.njk" %}
+  </section>
+
+  <section class="explain is-flipped" id="explain-tracker" aria-labelledby="tracker-h">
+    <div class="explain-text">
+      <h2 id="tracker-h">Hours you can put on an invoice</h2>
+      <p>The <a href="/time-tracker/">time tracker</a> is for freelancers who are paid by the hour.</p>
+      {{ chapters(steps.tracker) }}
+      <a class="btn btn-solid btn-big" href="/time-tracker/">Start tracking</a>
+    </div>
+    {% include "player.njk" %}
+  </section>
+
+  <section class="home-clocks" aria-labelledby="clocks-h">
+    <h2 id="clocks-h">And the everyday clocks</h2>
+    <ul>{% for item in nav.tools %}{% if item.clock %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}</ul>
+  </section>
+
+  <section class="home-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Good to know</h2>
+    <div>
+      <h3>Is it free?</h3>
+      <p>Yes, all of it. Ads on the tool pages pay for the site.</p>
+      <h3>Do I need an account?</h3>
+      <p>No. Your cities and time log are saved in the browser you use. They do not move to another device by themselves, so the time tracker has a backup button.</p>
+      <h3>Does it know about daylight saving time?</h3>
+      <p>Yes. Pick a date and the converter uses the rules in force on that day, for every city.</p>
+      <h3>Can I use it on my phone?</h3>
+      <p>Yes, every tool works on phones, tablets and computers.</p>
+    </div>
+  </section>
+
+  {% if collections.posts.length %}<section class="below" aria-labelledby="latest-h">
+    <h2 id="latest-h">From the blog</h2>
+    <ul class="post-list">{% for post in collections.posts | limit(3) %}{% set level = 3 %}{% include "post-card.njk" %}{% endfor %}</ul>
+  </section>{% endif %}
+</div>

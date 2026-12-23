@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% headScripts ads %}
+  {% set fullUrl = site.url + page.url -%}
+  {% set metaTitle = seoTitle or title -%}
+  <title>{{ metaTitle }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ fullUrl }}">
+  <meta name="robots" content="{{ 'noindex' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="google-adsense-account" content="{{ site.adsense.client }}">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161c33" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ fullUrl }}">
+  <meta property="og:image" content="{{ site.url }}{{ image or '/assets/brand/og-image.png' }}">
+  {% if not image %}<meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/brand/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} blog" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ 'css/site.css' | asset }}">
+  {% scripts script %}
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{{ script or 'page' }}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div id="ring-banner" class="ring-banner" role="alert" hidden>
+    <div class="wrap ring-inner">
+      <strong id="ring-text"></strong>
+      <div class="btn-row">
+        <button type="button" id="ring-snooze" class="btn">Snooze 5 min</button>
+        <button type="button" id="ring-dismiss" class="btn btn-solid">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="{{ site.name }} home">{% include "logo.njk" %}</a>
+      <div class="chips">
+        <a id="tracker-chip" class="live-chip" href="/time-tracker/" hidden><span class="live-dot" aria-hidden="true"></span><span class="sr-only">Time tracker running: </span><span id="tracker-chip-time" class="num"></span></a>
+        <a id="countdown-chip" class="live-chip" href="/countdown-timer/" hidden><span class="sr-only">Countdown running: </span><span id="countdown-chip-time" class="num"></span></a>
+      </div>
+      <button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
+      <div class="site-menu" id="site-menu">
+        <nav class="primary-nav" aria-label="Main">
+          <ul>
+            {% for item in nav.tools %}{% if not item.clock %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% endif %}{% endfor %}{% set inClocks = false %}{% for item in nav.tools %}{% if item.clock and page.url == item.url %}{% set inClocks = true %}{% endif %}{% endfor %}<li class="has-drop">
+              <button type="button" id="clocks-btn" class="drop-btn{% if inClocks %} is-current{% endif %}" aria-expanded="false" aria-controls="clocks-menu">Clocks <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+              <ul id="clocks-menu" class="drop-menu">
+                {% for item in nav.tools %}{% if item.clock %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>
+                {% endif %}{% endfor %}
+              </ul>
+            </li>
+            <li><a href="/blog/"{% if section == "blog" %} aria-current="{{ 'page' if page.url == '/blog/' else 'true' }}"{% endif %}>Blog</a></li>
+            <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a></li>
+            <li><a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-controls">
+          <div class="segmented" role="group" aria-label="Time format">
+            <button type="button" data-format="12" aria-pressed="true">12h</button>
+            <button type="button" data-format="24" aria-pressed="false">24h</button>
+          </div>
+          <button type="button" id="theme-btn" class="icon-btn" aria-label="Switch between light and dark">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <nav aria-label="Tools"><ul>{% for item in nav.tools %}<li><a href="{{ item.url }}">{{ item.name }}</a></li>{% endfor %}</ul></nav>
+      <nav aria-label="Site"><ul>{% for item in nav.info %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></nav>
+      <p>&copy; {{ build.year }} {{ site.name }}. Time zones follow the IANA database in your browser.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toast-text"></span><button type="button" id="toast-action" hidden></button></div>
+</body>
+</html>

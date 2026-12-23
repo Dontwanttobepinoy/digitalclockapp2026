@@ -1,0 +1,70 @@
+name: New blog post from the form
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: new-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    # This repository is public, so only its owner may publish.
+    if: >-
+      github.actor == github.repository_owner &&
+      github.event.issue.user.login == github.repository_owner &&
+      contains(github.event.issue.body, '### Article title')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: post
+        run: node scripts/issue-to-post.mjs
+        env:
+          # Passed as data, never pasted into a command.
+          ISSUE_BODY: ${{ github.event.issue.body }}
+      - if: steps.post.outputs.ok == 'true'
+        run: npm run check
+      - if: steps.post.outputs.ok == 'true'
+        env:
+          SLUG: ${{ steps.post.outputs.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # If the address changed in an edit, remove the file this form made before.
+          for f in $(grep -lx "issue: $ISSUE_NUMBER" src/posts/*.md || true); do
+            [ "$f" = "src/posts/$SLUG.md" ] || git rm -q "$f"
+          done
+          git add src/posts
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Blog post: $SLUG"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by a workflow does not start other workflows, so start publishing directly.
+          gh workflow run deploy.yml --ref main
+      - if: steps.post.outputs.message
+        env:
+          MESSAGE: ${{ steps.post.outputs.message }}
+          OK: ${{ steps.post.outputs.ok }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "$MESSAGE"
+          if [ "$OK" = "true" ]; then gh issue close "$ISSUE_NUMBER"; fi
+      - if: failure()
+        run: gh issue comment "$ISSUE_NUMBER" --body "Something went wrong and the article was not published. The live site was not affected. Open the Actions tab for details, or ask Claude Code to look at the last run."

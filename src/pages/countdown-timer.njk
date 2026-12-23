@@ -1,0 +1,47 @@
+---
+layout: layouts/tool.njk
+permalink: /countdown-timer/
+script: countdown
+seoTitle: "Countdown Timer with Sound | DigitalClockApp"
+title: Countdown timer
+description: Set a countdown for a break, a focus block or anything else. One-tap presets from 1 minute to 1 hour, a clear progress bar and a chime when time is up.
+lede: Tap a preset or set your own time. A chime plays when it ends.
+features: ["Presets from 1 minute to 1 hour", "Custom hours, minutes and seconds", "Finish time shown", "Sound when complete"]
+---
+<section class="card timer-card" aria-label="Countdown timer">
+  <div class="pills center" role="group" aria-label="Presets">
+    <button type="button" data-seconds="60" data-title="1 min timer">1 min</button>
+    <button type="button" data-seconds="300" data-title="5 min break">5 min</button>
+    <button type="button" data-seconds="600" data-title="10 min timer">10 min</button>
+    <button type="button" data-seconds="900" data-title="15 min timer">15 min</button>
+    <button type="button" data-seconds="1500" data-title="25 min focus">25 min focus</button>
+    <button type="button" data-seconds="2700" data-title="45 min session">45 min</button>
+    <button type="button" data-seconds="3600" data-title="1 hour deep work">1 hour</button>
+  </div>
+  <p id="cd-display" class="timer-display num" role="timer">00:25:00</p>
+  <div class="progress" aria-hidden="true"><i id="cd-progress"></i></div>
+  <p id="cd-eta" class="timer-note" aria-live="polite"></p>
+  <div class="btn-row center">
+    <button type="button" id="cd-start" class="btn btn-solid btn-big">Start</button>
+    <button type="button" id="cd-reset" class="btn btn-big">Reset</button>
+  </div>
+  <fieldset id="cd-fields" class="cd-fields">
+    <legend class="sr-only">Custom time</legend>
+    <label>Hours <input type="number" id="cd-h" min="0" max="99" value="0" inputmode="numeric"></label>
+    <label>Minutes <input type="number" id="cd-m" min="0" max="59" value="25" inputmode="numeric"></label>
+    <label>Seconds <input type="number" id="cd-s" min="0" max="59" value="0" inputmode="numeric"></label>
+    <label class="wide">Label <input type="text" id="cd-title" maxlength="50" value="25 min focus"></label>
+  </fieldset>
+</section>
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>Good uses for a countdown</h2>
+    <p>Try 25 minutes of focus followed by a 5-minute break, a hard stop for meetings that run long, or a simple kitchen timer. The page shows the exact time your countdown will finish.</p>
+    <h3>Will it still ring if I switch tabs?</h3>
+    <p>Yes, as long as a DigitalClockApp page is open somewhere in your browser. The time left also shows at the top of every other page here. If your computer sleeps, the chime plays when it wakes.</p>
+    <h3>Why did I not hear anything?</h3>
+    <p>Browsers only allow sound after you click something on the page. Press Start yourself, and check that the tab and device are not muted.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

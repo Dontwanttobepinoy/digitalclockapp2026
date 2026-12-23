@@ -1,0 +1,37 @@
+name: New blog post
+description: Paste an article and publish it now or on a date you choose.
+title: "[Blog] "
+body:
+  - type: markdown
+    attributes:
+      value: Fill in the boxes and press the green button. The site does the rest and replies here with the link.
+  - type: input
+    attributes:
+      label: Article title
+      description: Aim for 60 characters or fewer. Include the words people would search for.
+      placeholder: How to Track Billable Hours as a Freelancer
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Google description
+      description: One or two sentences shown under the link in Google. Aim for 120 to 160 characters.
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Topic
+      options: ["Timezones & DST", "Remote Work", "Productivity", "Freelancing"]
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Publish date
+      description: Write it like 2027-01-15. Leave empty to publish now. Scheduled articles go live shortly after midnight, Philippine time.
+      placeholder: "2027-01-15"
+  - type: input
+    attributes:
+      label: Web address
+      description: Optional. The last part of the link, for example track-billable-hours. Leave empty to use the title.
+  - type: textarea
+    attributes:
+      label: Article text
+      description: Paste the whole article. Markdown from Claude or ChatGPT works as is.
+    validations: { required: true }

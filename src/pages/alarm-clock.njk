@@ -1,0 +1,40 @@
+---
+layout: layouts/tool.njk
+permalink: /alarm-clock/
+script: alarm
+seoTitle: "Online Alarm Clock with Repeat Days | DigitalClockApp"
+title: Online alarm clock
+appName: Alarm clock
+description: Set one-time or repeating alarms in your browser, in your home city's time zone. Includes labels, weekday repeats, snooze and a sound test.
+lede: Set it once or repeat it on the days you choose.
+features: ["One-time and weekday repeat alarms", "Labels", "5-minute snooze", "Uses your home city's time zone"]
+---
+<section class="card alarm-card" aria-label="Alarm clock">
+  <form id="alarm-form" class="stack">
+    <p class="muted">Alarms follow <strong id="alarm-zone"></strong></p>
+    <label class="field" for="alarm-time">Time <input type="time" id="alarm-time" value="08:00" required></label>
+    <label class="field" for="alarm-label">Label <input type="text" id="alarm-label" maxlength="60" placeholder="Morning standup"></label>
+    <fieldset class="field"><legend>Repeat</legend><div id="alarm-days" class="day-chips"></div><p class="muted">Leave all days off for a one-time alarm.</p></fieldset>
+    <div class="btn-row">
+      <button type="submit" class="btn btn-solid">Add alarm</button>
+      <button type="button" id="alarm-test" class="btn">Test sound</button>
+      <button type="button" id="alarm-notify" class="btn" hidden>Allow notifications</button>
+    </div>
+  </form>
+  <div>
+    <h2 class="h-small">Your alarms</h2>
+    <ul id="alarm-list" class="alarm-list"></ul>
+  </div>
+</section>
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>Before you rely on it</h2>
+    <p>A browser alarm needs three things: this site open in a tab, the device awake and the sound on. For something you cannot afford to miss, set a phone alarm as well.</p>
+    <h3>Which time zone do alarms use?</h3>
+    <p>Your home city, which is the first row in the <a href="/time-zone-converter/">time zone converter</a>. That is handy if you work your client's hours: set New York as home and an 8:00 alarm rings at 8:00 in New York.</p>
+    <h3>What happens when an alarm rings?</h3>
+    <p>A red bar appears at the top of whichever page you have open, and the chime repeats until you dismiss it or snooze for five minutes.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

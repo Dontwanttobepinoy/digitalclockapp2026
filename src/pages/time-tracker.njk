@@ -1,0 +1,123 @@
+---
+layout: layouts/tool.njk
+permalink: /time-tracker/
+script: tracker
+seoTitle: "Free Time Tracker for Freelancers: Time In, Time Out | DigitalClockApp"
+title: Time tracker for freelancers
+heading: Time tracker
+description: Clock in, clock out and get paid for every hour. Track projects, breaks and hourly rates, then export a CSV or PDF timesheet. Free, with no account.
+lede: Time in, time out, and send a clean timesheet. No account needed.
+appCategory: BusinessApplication
+features: ["Time in and time out", "Breaks", "Projects with hourly rates and currencies", "CSV export", "Printable PDF timesheet", "Backup and restore"]
+---
+<section id="punch" class="punch" aria-label="Current session">
+  <div class="punch-time">
+    <p id="punch-status" class="punch-status">Not timed in</p>
+    <p id="punch-clock" class="punch-clock num" role="timer">0:00:00</p>
+    <p id="punch-sub" class="punch-sub"></p>
+  </div>
+  <div class="punch-form">
+    <label class="field">What are you working on? <input type="text" id="punch-note" maxlength="200" placeholder="Fix client email setup" autocomplete="off"></label>
+    <label class="field">Project <select id="punch-project"></select></label>
+    <label class="check"><input type="checkbox" id="punch-billable" checked> Billable</label>
+    <div class="btn-row">
+      <button type="button" id="punch-main" class="btn btn-solid btn-big">Time in</button>
+      <button type="button" id="punch-break" class="btn btn-big" hidden>Start break</button>
+      <button type="button" id="punch-edit" class="btn btn-quiet" hidden>Change start time</button>
+    </div>
+  </div>
+</section>
+<p id="punch-warning" class="notice" hidden></p>
+<dl id="totals" class="totals"></dl>
+
+<section class="card sheet" aria-labelledby="sheet-h">
+  <div class="sheet-head">
+    <h2 id="sheet-h">Timesheet</h2>
+    <div class="btn-row">
+      <button type="button" id="add-entry" class="btn">Add time by hand</button>
+      <button type="button" id="open-projects" class="btn">Projects and rates</button>
+      <button type="button" id="open-settings" class="btn">Settings</button>
+    </div>
+  </div>
+  <div class="sheet-filters">
+    <label class="field">Period <select id="f-range">
+      <option value="today">Today</option><option value="week" selected>This week</option><option value="lastweek">Last week</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="all">All time</option><option value="custom">Custom dates</option>
+    </select></label>
+    <span id="f-custom" class="custom-dates" hidden><label class="field">From <input type="date" id="f-from"></label><label class="field">To <input type="date" id="f-to"></label></span>
+    <label class="field">Project <select id="f-project"></select></label>
+    <div class="btn-row export-row">
+      <button type="button" id="x-csv" class="btn">Export CSV</button>
+      <button type="button" id="x-pdf" class="btn">Print or save PDF</button>
+      <button type="button" id="x-copy" class="btn">Copy summary</button>
+    </div>
+  </div>
+  <div id="sheet-summary" class="sheet-summary" aria-live="polite"></div>
+  <div id="sheet-body"></div>
+  <p class="storage-note">Your time log is saved in this browser only. Download a backup now and then, and before clearing your browser or changing device.
+    <span class="btn-row"><button type="button" id="x-backup" class="btn">Download backup</button><button type="button" id="x-restore" class="btn">Restore backup</button></span>
+    <input type="file" id="restore-file" accept="application/json,.json" hidden aria-label="Choose a backup file">
+  </p>
+</section>
+
+<dialog id="entry-dialog" aria-labelledby="entry-title"><form method="dialog" class="stack" id="entry-form">
+  <h2 id="entry-title">Add time</h2>
+  <label class="field">What did you work on? <input type="text" id="e-note" maxlength="200"></label>
+  <label class="field">Project <select id="e-project"></select></label>
+  <div class="field-row">
+    <label class="field">Date <input type="date" id="e-date" required></label>
+    <label class="field">Time in <input type="time" id="e-in" required></label>
+    <label class="field" id="e-out-wrap">Time out <input type="time" id="e-out"></label>
+  </div>
+  <div class="field-row" id="e-extra">
+    <label class="field">Break (minutes) <input type="number" id="e-break" min="0" max="1440" value="0" inputmode="numeric"></label>
+    <label class="field">Hourly rate <input type="number" id="e-rate" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="check"><input type="checkbox" id="e-billable" checked> Billable</label>
+  </div>
+  <p id="e-hint" class="muted" aria-live="polite"></p>
+  <p id="e-error" class="form-error" role="alert"></p>
+  <div class="btn-row"><button type="submit" class="btn btn-solid" id="e-save">Save</button><button type="button" class="btn" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog id="projects-dialog" aria-labelledby="projects-title"><div class="stack">
+  <h2 id="projects-title">Projects and rates</h2>
+  <ul id="project-list" class="project-list"></ul>
+  <form id="project-form" class="stack">
+    <h3 id="project-form-title">New project</h3>
+    <div class="field-row"><label class="field">Project name <input type="text" id="p-name" maxlength="80" required></label><label class="field">Client <input type="text" id="p-client" maxlength="80"></label></div>
+    <div class="field-row"><label class="field">Hourly rate <input type="number" id="p-rate" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label><label class="field">Currency <select id="p-currency"></select></label></div>
+    <p class="muted">A new rate applies from your next time in. Hours already logged keep the rate they had.</p>
+    <div class="btn-row"><button type="submit" class="btn btn-solid" id="p-save">Add project</button><button type="button" class="btn" id="p-cancel" hidden>Cancel edit</button><button type="button" class="btn" data-close>Done</button></div>
+  </form>
+</div></dialog>
+
+<dialog id="settings-dialog" aria-labelledby="settings-title"><form method="dialog" class="stack" id="settings-form">
+  <h2 id="settings-title">Timesheet settings</h2>
+  <label class="field">Your name or business (shown on timesheets) <input type="text" id="s-name" maxlength="100" autocomplete="name"></label>
+  <label class="field">Round each entry <select id="s-round"><option value="none">No rounding</option><option value="n5">Nearest 5 minutes</option><option value="n6">Nearest 6 minutes (0.1 hour)</option><option value="n15">Nearest 15 minutes</option><option value="u15">Up to the next 15 minutes</option><option value="n30">Nearest 30 minutes</option></select></label>
+  <label class="field">Week starts on <select id="s-week"><option value="1">Monday</option><option value="0">Sunday</option><option value="6">Saturday</option></select></label>
+  <label class="field">Default currency <select id="s-currency"></select></label>
+  <div class="btn-row"><button type="submit" class="btn btn-solid">Save</button><button type="button" class="btn" data-close>Cancel</button></div>
+</form></dialog>
+
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Add a project</strong> with your client's name, hourly rate and currency.</li>
+      <li><strong>Press Time in</strong> when you start. Take breaks as you go; they are not counted.</li>
+      <li><strong>Press Time out</strong> when you finish. The session lands in your timesheet with the amount worked out.</li>
+      <li><strong>Export</strong> a week or a month as a CSV for Excel and Google Sheets, or as a PDF for your client.</li>
+    </ol>
+    <h2>Common questions</h2>
+    <h3>What if I forget to time in or out?</h3>
+    <p>Use <strong>Change start time</strong> while you are timed in, or edit any entry later. You can also add a whole session by hand. If a session runs past 12 hours, the page asks whether you forgot to stop.</p>
+    <h3>Does it work for night shifts?</h3>
+    <p>Yes. A session that crosses midnight stays in one piece and counts toward the day it started, which is how most shift logs work.</p>
+    <h3>Can my client see my data?</h3>
+    <p>Only if you send it to them. Entries are kept in your own browser and never uploaded. That also means they do not follow you to another device, so use the backup button if you switch.</p>
+    <h3>Can I bill in different currencies?</h3>
+    <p>Yes. Each project has its own currency, and totals are kept separate instead of being mixed.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

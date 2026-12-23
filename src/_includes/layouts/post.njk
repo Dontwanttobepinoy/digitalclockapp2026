@@ -1,0 +1,62 @@
+---
+layout: layouts/base.njk
+ads: true
+isPost: true
+section: blog
+---
+{% set cat = category | category %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": title,
+      "description": description,
+      "datePublished": date | isoDate,
+      "dateModified": (updated or date) | isoDate,
+      "articleSection": cat,
+      "image": site.url + (image or "/assets/brand/og-image.png"),
+      "mainEntityOfPage": site.url + page.url,
+      "author": { "@type": "Organization", "name": site.name, "url": site.url + "/about/" },
+      "publisher": { "@type": "Organization", "name": site.name, "url": site.url + "/", "logo": { "@type": "ImageObject", "url": site.url + "/assets/brand/icon-512.png" } }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url + "/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": site.url + "/blog/" },
+        { "@type": "ListItem", "position": 3, "name": title }
+      ]
+    }
+  ]
+} | json | safe }}</script>
+<article>
+  <header class="sky-head">
+  {% include "sky.njk" %}
+  <div class="wrap post-head">
+    <p class="crumbs"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {{ cat }}</p>
+    <h1>{{ title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ date | isoDate }}">{{ date | niceDate }}</time>
+      {% if updated %}<span>Updated <time datetime="{{ updated | isoDate }}">{{ updated | niceDate }}</time></span>{% endif %}
+      <span>{{ content | readTime }}</span>
+    </p>
+  </div>
+  </header>
+  <div class="wrap page-body post">
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+  {% if ctaUrl %}<p class="post-cta"><a class="btn btn-solid" href="{{ ctaUrl }}">{{ ctaLabel or "Open the tool" }}</a></p>{% endif %}
+  </div>
+</article>
+<div class="wrap post-after">
+{% ad "article" %}
+{% set others = collections.posts | related(page.url, cat) %}
+{% if others.length %}
+<section class="below" aria-labelledby="related-h">
+  <h2 id="related-h">Keep reading</h2>
+  <ul class="post-list">{% for post in others %}{% set level = 3 %}{% include "post-card.njk" %}{% endfor %}</ul>
+</section>
+{% endif %}
+</div>

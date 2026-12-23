@@ -1,0 +1,38 @@
+---
+layout: layouts/tool.njk
+permalink: /stopwatch/
+script: stopwatch
+seoTitle: "Online Stopwatch with Laps | DigitalClockApp"
+title: Online stopwatch
+appName: Stopwatch
+description: Free online stopwatch with hundredths of a second, laps and fastest and slowest splits. It keeps counting if you refresh or leave the page.
+lede: Hundredths of a second, with your fastest and slowest laps marked.
+features: ["Hundredths of a second", "Lap splits with fastest and slowest", "Keyboard shortcuts", "Keeps running after a refresh"]
+---
+<section class="card timer-card" aria-label="Stopwatch">
+  <p id="sw-display" class="timer-display num" role="timer">00:00.00</p>
+  <div class="btn-row center">
+    <button type="button" id="sw-start" class="btn btn-solid btn-big">Start</button>
+    <button type="button" id="sw-lap" class="btn btn-big" disabled>Lap</button>
+    <button type="button" id="sw-reset" class="btn btn-big" disabled>Reset</button>
+  </div>
+  <p class="keys">Keyboard: <kbd>Space</kbd> start or pause, <kbd>L</kbd> lap, <kbd>R</kbd> reset</p>
+  <div id="sw-laps" class="table-scroll" hidden>
+    <table class="num">
+      <thead><tr><th scope="col">Lap</th><th scope="col">Split</th><th scope="col">Total</th><th scope="col">Note</th></tr></thead>
+      <tbody id="sw-laps-body"></tbody>
+    </table>
+  </div>
+</section>
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>Using the stopwatch</h2>
+    <p>Press <strong>Start</strong>, then <strong>Lap</strong> each time you want a split. From the second lap on, the quickest and slowest are marked so you can compare rounds, drafts or takes at a glance.</p>
+    <h3>Does it keep going if I close the tab?</h3>
+    <p>Yes. The start time is saved in your browser, so the count is correct when you come back, even after a refresh.</p>
+    <h3>Can I use it to bill clients?</h3>
+    <p>For paid hours the <a href="/time-tracker/">time tracker</a> is a better fit. It keeps each session, works out what to charge and exports a timesheet.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>
