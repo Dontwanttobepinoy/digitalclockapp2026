@@ -16,13 +16,13 @@
   --line-strong: #b9c0d3;
   --ink: #151b33;
   --ink-2: #4a5270;
-  --ink-3: #636b88;
+  --ink-3: #616986;
   --solid: #1e2658;       /* main buttons, dark panels */
   --solid-hover: #2d3779;
   --on-solid: #ffffff;
   --accent: #3547c9;      /* links, selection */
   --accent-soft: #e9ecfd;
-  --live: #cf3517;        /* anything running or happening now */
+  --live: #c93315;        /* anything running or happening now */
   --live-soft: #fdebe6;
   --ok: #0d7350;
   --ok-soft: #e2f5ed;
@@ -174,13 +174,14 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent);
 .site-menu { display: contents; }
 .primary-nav { margin-inline: 14px auto; }
 .primary-nav > ul { display: flex; gap: 2px; }
-.primary-nav > ul > li > a, .drop-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 13px; border: 0; border-radius: var(--r); background: transparent; color: var(--h-ink); font-size: .95rem; font-weight: 550; text-decoration: none; white-space: nowrap; transition: background-color .14s; }
+.primary-nav > ul > li > a, .drop-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px var(--nav-pad, 13px); border: 0; border-radius: var(--r); background: transparent; color: var(--h-ink); font-size: .95rem; font-weight: 550; text-decoration: none; white-space: nowrap; transition: background-color .14s; }
 .primary-nav > ul > li > a:hover, .drop-btn:hover { background: var(--h-hover); }
 .primary-nav > ul > li > a[aria-current], .drop-btn.is-current, .drop-btn[aria-expanded="true"] { background: var(--h-on); }
 .drop-btn svg { transition: transform .18s; }
 .drop-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .has-drop { position: relative; }
-.drop-menu a { display: grid; gap: 1px; padding: 10px 14px; border-radius: 9px; color: var(--ink); text-decoration: none; }
+.drop-menu p { padding: 8px 14px 4px; color: var(--ink-3); font-size: .85rem; font-weight: 600; }
+.drop-menu a { display: grid; gap: 1px; padding: 9px 14px; border-radius: 9px; color: var(--ink); text-decoration: none; }
 .drop-menu a:hover, .drop-menu a[aria-current] { background: var(--accent-soft); }
 .drop-menu strong { font-weight: 650; }
 .drop-menu span { color: var(--ink-3); font-size: .86rem; }
@@ -196,15 +197,21 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent);
 .menu-icon { width: 16px; height: 10px; border-block: 2px solid currentColor; transition: height .16s; }
 .menu-btn[aria-expanded="true"] .menu-icon { height: 2px; border-bottom-color: transparent; }
 @media (min-width: 1100px) {
-  .drop-menu { position: absolute; top: calc(100% + 8px); left: 0; width: 390px; padding: 7px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); visibility: hidden; opacity: 0; transform: translateY(-6px); }
+  .drop-menu { position: absolute; top: calc(100% + 8px); left: 50%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 700px; margin-left: -350px; padding: 8px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); visibility: hidden; opacity: 0; transform: translateY(-6px); }
   .drop-btn[aria-expanded="true"] + .drop-menu { visibility: visible; opacity: 1; transform: none; }
 }
 /* Only after the first click, so turning a tablet does not make a menu flash */
 .menus-used :is(.drop-menu, .site-menu) { transition: opacity .16s, transform .16s, visibility .16s; }
-/* The bar needs about 1240px at full size. Below that the links sit closer, and with two timers running the name makes room. */
+/* The bar needs about 1240px at full size. Below that, or with two timers running, the links sit closer. Where that is not enough, the name makes room. */
+@media (min-width: 1100px) {
+  .site-header:has(#tracker-chip:not([hidden])):has(#countdown-chip:not([hidden])) { --nav-pad: 9px; }
+}
 @media (min-width: 1100px) and (max-width: 1239px) {
-  .primary-nav > ul > li > a, .drop-btn { padding-inline: 9px; }
+  .site-header { --nav-pad: 9px; }
   .site-header:has(#tracker-chip:not([hidden])):has(#countdown-chip:not([hidden])) .brand span { display: none; }
+}
+@media (min-width: 1100px) and (max-width: 1129px) {
+  .site-header:has(.live-chip:not([hidden])) .brand span { display: none; }
 }
 @media (max-width: 1099px) {
   .chips { margin-left: auto; }
@@ -216,11 +223,12 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent);
   .primary-nav { margin: 0; }
   .primary-nav > ul { display: grid; gap: 0; }
   .primary-nav > ul > li > a { display: flex; min-height: 50px; padding: 0 12px; font-size: 1.08rem; font-weight: 650; }
-  .drop-btn { pointer-events: none; min-height: 0; padding: 14px 12px 4px; background: none !important; color: var(--ink-3); font-size: .9rem; font-weight: 600; }
-  .drop-btn svg { display: none; }
-  .drop-menu { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 8px; }
-  .drop-menu a { min-height: 46px; align-content: center; padding-inline: 12px; }
+  .drop-btn { display: none; } /* in the phone menu the groups are open and have their own names */
+  .drop-menu p { padding: 14px 12px 4px; font-size: .9rem; }
+  .drop-menu ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .drop-menu a { min-height: 46px; align-content: center; padding: 6px 12px; line-height: 1.3; }
   .drop-menu a span { display: none; }
+  .has-drop { padding-bottom: 8px; }
   .header-controls { justify-content: space-between; margin-top: 8px; padding: 14px 12px 0; border-top: 1px solid var(--line); }
 }
 .live-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border-radius: 99px; background: var(--live-soft); color: var(--live); font-size: .88rem; font-weight: 650; text-decoration: none; }
@@ -521,8 +529,8 @@ dialog h3 { font-size: 1.05rem; }
 .hrs-name span:empty { display: none; }
 .hrs-shifts { display: grid; gap: 8px; }
 .hrs-box { display: flex; align-items: center; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
-.hours .hrs-box input:not([type="checkbox"]):not([type="file"]) { flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0 4px 0 12px; border: 0; background: none; font-variant-numeric: tabular-nums; }
-.hours .hrs-box input:focus-visible { outline: none; }
+.hrs-box input:not([type="checkbox"]):not([type="file"]) { flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0 4px 0 12px; border: 0; background: none; font-variant-numeric: tabular-nums; }
+.hrs-box input:not([type="checkbox"]):focus-visible { outline: none; }
 .hrs-box:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
 .hrs-box:has([aria-invalid]) { border-color: var(--live); }
 .half { flex: none; height: 34px; margin-right: 4px; padding: 0 8px; border: 0; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: .88rem; font-weight: 650; }
@@ -573,9 +581,40 @@ dialog h3 { font-size: 1.05rem; }
 .ot-big strong { margin-right: 4px; font-size: 2.7rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
 .ot-result dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 9px 0; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
 .ot-result dd { font-weight: 600; }
-.ot-result dl div:last-child { font-size: 1.3rem; font-weight: 700; }
-.ot-result dl div:last-child dd { font-weight: 700; }
+.ot-result .ot-sum { font-size: 1.3rem; font-weight: 700; }
+.ot-result .ot-sum dd { font-weight: 700; }
 .ot-result > p:not([class]) { margin-top: 6px; font-size: .95rem; }
+/* ---------- Time calculators: one tool on three pages ---------- */
+.calc { align-items: start; }
+.calc .segmented { justify-self: start; }
+.calc-tabs { grid-column: 1 / -1; }
+.calc-tabs a { display: grid; place-items: center; min-height: 40px; padding: 4px 16px; border-radius: 8px; color: var(--ink-2); font-size: .92rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
+.calc-tabs a:hover { background: var(--sunken); color: var(--ink); }
+.calc-tabs a[aria-current] { background: var(--solid); color: var(--on-solid); }
+.calc-tip { color: var(--ink-2); }
+.calc-rows { display: grid; gap: 8px; }
+.calc-row { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)) 34px; gap: 8px; align-items: center; }
+.calc-cols { margin-bottom: -8px; color: var(--ink-3); font-size: .88rem; font-weight: 600; text-align: center; }
+.calc-row input:not([type="checkbox"]):not([type="file"]) { padding-inline: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.calc-row .half { width: 44px; height: 44px; margin: 0; padding: 0; font-size: 1.35rem; line-height: 1; }
+.is-minus .half { background: var(--live-soft); color: var(--live); }
+.calc-ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.calc-end { gap: 6px; }
+.calc input:is([type="date"], [type="time"]):not([type="checkbox"]):not([type="file"]) { min-width: 0; font-size: 1.05rem; }
+.calc-label { display: flex; align-items: center; justify-content: space-between; color: var(--ink-2); font-size: .88rem; font-weight: 600; }
+.calc-now { min-height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--accent); font-size: .88rem; font-weight: 600; }
+.calc-now:hover { background: var(--accent-soft); }
+.calc .hrs-box { height: 52px; }
+.calc .hrs-box input:not([type="checkbox"]):not([type="file"]) { min-height: 0; }
+.calc .half { height: 40px; }
+.calc-picks button { min-height: 38px; padding-inline: 13px; }
+.calc-list .ot-result { position: sticky; top: calc(var(--header) + 16px); }
+.calc-note { min-height: 3.1em; padding-top: 10px; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.calc-side { display: grid; gap: 18px; }
+.calc-cities h2 { font-size: 1rem; }
+.calc-cities dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.calc-cities dd { font-weight: 600; }
+.calc-cities p { margin-top: 10px; font-size: .95rem; }
 /* On the Philippine page the clock is the headline, so the title steps back */
 .tool-head:has(.sky-now) h1 { font-size: 1.35rem; font-weight: 650; letter-spacing: -.01em; }
 .tool-head .sky-now { margin-top: 2px; }
@@ -681,10 +720,10 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
 /* Where the heading can reach the moon, the moon steps back so white text stays readable */
 @media (max-width: 1100px) {
   header.sky-head .orb { display: none; }
-  [data-sky="evening"] .sky-art .orb, [data-sky="night"] .sky-art .orb, [data-theme="dark"] .sky-art .orb { opacity: .25; }
+  [data-sky="evening"] .sky-art .orb, [data-sky="night"] .sky-art .orb, [data-theme="dark"] .sky-art .orb { opacity: .14; }
 }
 @media (max-width: 1100px) and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .sky-art .orb { opacity: .25; }
+  :root:not([data-theme="light"]) .sky-art .orb { opacity: .14; }
 }
 @media (max-width: 1023px) {
   .hours { display: block; }
@@ -702,6 +741,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .explain .player { order: -1; }
   .home-body { gap: 80px; padding-block: 64px; }
   .home-clocks ul { grid-template-columns: 1fr 1fr; }
+  .home-clocks li:not(.is-wide ~ li):last-child:nth-child(odd), .home-clocks .is-wide ~ li:last-child:nth-child(even) { grid-column: 1 / -1; } /* no hole after an odd number */
   .city-row { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 14px 0 6px; }
   .rows:empty { min-height: calc(var(--rows, 4) * 257.4px - 9px); }
   .city-row + .city-row { border-top: 1px solid var(--line); }
@@ -732,6 +772,19 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .card, .punch, .sheet { padding: 16px; }
   .ot { grid-template-columns: minmax(0, 1fr); }
   .ot-result { padding: 16px 18px; }
+  /* The answer comes first, like the display on a pocket calculator. In the list it stays in view while you type. */
+  .calc-side { display: contents; }
+  .calc-tabs, .calc .ot-result { order: -1; }
+  .calc .calc-tabs { display: grid; grid-template-columns: repeat(3, 1fr); justify-self: stretch; }
+  .calc-tabs a { padding: 4px 6px; font-size: .88rem; }
+  .calc .ot-big { margin-bottom: 6px; }
+  .calc .ot-big strong { font-size: 2.3rem; }
+  .calc .ot-result dl { display: grid; grid-template-columns: repeat(3, auto); gap: 12px; padding-bottom: 8px; }
+  .calc .ot-result dl div { display: block; padding: 0; border: 0; }
+  .calc .ot-result dt { font-size: .82rem; }
+  .calc-list .ot-result { top: calc(var(--header) + 8px); z-index: 10; padding-block: 12px 8px; box-shadow: 0 -10px 0 var(--surface); } /* the shadow covers the rows that pass above it */
+  .calc-note { padding-top: 8px; font-size: .92rem; }
+  .calc-row { grid-template-columns: 44px repeat(3, minmax(0, 1fr)) 28px; gap: 6px; }
   .office :is(th, td) { padding: 9px 8px 9px 0; }
   .pair-sides { gap: 8px; }
   .pair-side input:not([type="checkbox"]):not([type="file"]) { min-height: 54px; padding: 4px 10px; font-size: 1.32rem; }

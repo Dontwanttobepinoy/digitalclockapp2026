@@ -2,7 +2,7 @@
 import { s, ease, line, mix, during, place, pointer, clamp } from "./player.js";
 import { hourKind } from "./time.js";
 
-const INK = "#151b33", SOFT = "#5a6280", BLUE = "#3547c9", NAVY = "#1e2658", RED = "#cf3517", GREEN = "#0d7350", SUN = "#ffc24b";
+const INK = "#151b33", SOFT = "#5a6280", BLUE = "#3547c9", NAVY = "#1e2658", RED = "#c93315", GREEN = "#0d7350", SUN = "#ffc24b";
 const TILE = { night: ["#262e64", "#cdd4fa"], dawn: ["#ffdcc7", "#7d3510"], day: ["#fff4cc", "#574300"], evening: ["#d8d1f4", "#40327f"] };
 
 const text = (value, x, y, size, o = {}) => s("text", { x, y, "font-size": size, fill: INK, "font-weight": 500, ...o }, value);

@@ -1,0 +1,90 @@
+---
+layout: layouts/tool.njk
+permalink: /time-calculator/
+updated: 2026-12-24
+script: time-calculator
+seoTitle: "Time Calculator: Add and Subtract Hours, Minutes, Seconds"
+title: "Time calculator: add and subtract hours, minutes and seconds"
+heading: Time calculator
+appName: DigitalClockApp time calculator
+description: Add and subtract hours, minutes and seconds in one list. See the total as you type, also as decimal hours, minutes and seconds. Free, no sign-up.
+lede: Add and subtract hours, minutes and seconds.
+features: ["Add and subtract hours, minutes and seconds in one list", "Total as decimal hours, minutes and seconds", "Average of all the times", "Paste a column from Excel or Google Sheets", "Accepts decimals such as 1.5 hours"]
+guides: [minutes-to-decimal-hours, how-to-track-billable-hours, timesheet-for-invoice, forgot-to-track-time, working-hours-in-2027, freelance-hourly-rate]
+minuteChart: [60, 75, 90, 100, 110, 120, 135, 150, 180, 200, 210, 240, 270, 300, 360, 400, 450, 480, 500, 600, 1000]
+---
+<section class="card ot calc calc-list" aria-label="Time calculator">
+  {% include "calc-tabs.njk" %}
+  <div class="ot-form">
+    <p class="calc-tip">Tap <strong>+</strong> to take a time away instead.</p>
+    <div class="calc-row calc-cols" aria-hidden="true"><span></span><span>Hours</span><span>Minutes</span><span>Seconds</span></div>
+    <div id="calc-rows" class="calc-rows">
+      {% for i in range(1, 4) %}<div class="calc-row" role="group" aria-label="Time {{ i }}">
+        <button type="button" class="half" data-sign="1" aria-label="Added. Switch to subtract">+</button>
+        <input type="text" inputmode="decimal" data-key="h" placeholder="0" aria-label="Hours" maxlength="60" autocomplete="off" enterkeyhint="next">
+        <input type="text" inputmode="decimal" data-key="m" placeholder="0" aria-label="Minutes" maxlength="60" autocomplete="off" enterkeyhint="next">
+        <input type="text" inputmode="decimal" data-key="s" placeholder="0" aria-label="Seconds" maxlength="60" autocomplete="off" enterkeyhint="next">
+        <button type="button" class="shift-btn" title="Remove this row" aria-label="Remove time {{ i }}">&times;</button>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="form-error" id="calc-error" role="alert"></p>
+    <div class="btn-row">
+      <button type="button" id="calc-copy" class="btn" disabled>Copy</button>
+      <button type="button" id="calc-clear" class="btn btn-quiet" disabled>Clear</button>
+    </div>
+    <p class="muted">Enter takes you to the next row. You can also paste a whole column from Excel or Google Sheets.</p>
+  </div>
+  {% set panel = { label: "Total", total: "0h 00m", hours: "0.00", minutes: "0", seconds: "0", note: "Type a time to see the total here." } %}
+  {% include "calc-panel.njk" %}
+</section>
+
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>How to add time</h2>
+    <p><strong>Add the minutes first. Every 60 minutes becomes 1 hour, which you carry over. Then add the hours.</strong></p>
+    <p>Take 1 hour 45 minutes plus 2 hours 30 minutes:</p>
+    <ol>
+      <li><strong>Minutes:</strong> 45 + 30 is 75, which is 1 hour and 15 minutes.</li>
+      <li><strong>Hours:</strong> 1 + 2 is 3, and the hour you carried makes 4.</li>
+      <li><strong>Total:</strong> 4 hours 15 minutes.</li>
+    </ol>
+    <p>Seconds work the same way. Every 60 seconds becomes 1 minute.</p>
+
+    <h2>How to subtract time</h2>
+    <p><strong>Take away the minutes, then the hours. If there are not enough minutes, borrow 1 hour and count it as 60 minutes.</strong></p>
+    <p>For 5 hours 10 minutes minus 2 hours 45 minutes, turn the first time into 4 hours 70 minutes. Then 70 &minus; 45 is 25, and 4 &minus; 2 is 2. The answer is 2 hours 25 minutes.</p>
+
+    <h2>Minutes to hours</h2>
+    <p><strong>Divide by 60. The whole number is the hours, and what is left over is the minutes.</strong> 200 divided by 60 is 3, with 20 left over, so 200 minutes is 3 hours 20 minutes.</p>
+    <div class="table-scroll"><table class="mini">
+      <thead><tr>{% for i in [1, 2, 3] %}<th scope="col">Minutes</th><th scope="col">Hours</th>{% endfor %}</tr></thead>
+      <tbody class="num">
+        {% for i in range(0, 7) %}<tr>{% for n in [i, i + 7, i + 14] %}<td>{{ minuteChart[n] }}</td><td><strong>{{ minuteChart[n] | hoursText }}</strong></td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <p>For 3.33 instead of 3h 20m, use the <a href="/blog/minutes-to-decimal-hours/">minutes to decimal hours chart</a>.</p>
+
+    <h2>Adding up hours in Excel or Google Sheets</h2>
+    <p>Type each time as <code>1:45</code> and add the cells with <code>=SUM(A1:A10)</code>. <strong>If the total looks too small, the cell is showing a time of day, which starts again after 24 hours.</strong> So 12:45 plus 15:30 shows 4:15 instead of 28:15. To fix it, change how the cell is shown:</p>
+    <ul>
+      <li><strong>Excel:</strong> open Format Cells, choose Custom and type <code>[h]:mm;@</code> (<a href="https://support.microsoft.com/en-us/excel/add-or-subtract-time-in-excel" rel="noopener">Microsoft</a>).</li>
+      <li><strong>Google Sheets:</strong> choose Format, then <a href="https://support.google.com/docs/answer/56470?hl=en" rel="noopener">Number</a>, then Duration.</li>
+    </ul>
+
+    <h2>Common questions</h2>
+    <h3>Can I paste a list of times?</h3>
+    <p>Yes. Copy a column from Excel or Google Sheets, click in any box above and paste. A line such as 1:45, 2:30, 0:50 works too, and so does a sum such as 1:45 + 2:30 &minus; 0:15.</p>
+    <h3>Is 1.5 hours the same as 1 hour 50 minutes?</h3>
+    <p>No. 1.5 hours is one and a half hours, so 1 hour 30 minutes. 1 hour 50 minutes is 1.83 hours. You can type 1.5 in the hours box and the total will be right.</p>
+    <h3>How do I add up the hours I worked?</h3>
+    <p>If you know how long each day was, type one day per row. If you have start and finish times, use the <a href="/work-hours-calculator/">work hours calculator</a>. It takes off your breaks and works out overtime and pay.</p>
+    <h3>How do I get an average time?</h3>
+    <p>Type all the times. The average is under the total. It works for calls, laps, videos and anything else you timed. To do it by hand, divide the total by how many times there are.</p>
+    <h3>How do I add hours to a time of day?</h3>
+    <p>Use <a href="/hours-from-now/">hours from now</a>. It can start from any time and shows the date when you pass midnight.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

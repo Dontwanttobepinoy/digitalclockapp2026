@@ -1,0 +1,72 @@
+---
+layout: layouts/tool.njk
+permalink: /time-duration-calculator/
+updated: 2026-12-24
+script: duration
+seoTitle: "Time Duration Calculator: Hours Between Two Times"
+title: "Time duration calculator: hours between two times"
+heading: Time duration calculator
+appName: DigitalClockApp time duration calculator
+description: Work out the hours and minutes between two times, past midnight or over several days. Takes off your break and shows decimal hours. Free, no sign-up.
+lede: See how long it is from one time to another.
+features: ["Hours and minutes between two times", "Counts past midnight by itself", "Takes off a break", "Dates for longer periods, with clock changes included", "Decimal hours, minutes and seconds"]
+guides: [calculate-hours-worked-past-midnight, minutes-to-decimal-hours, military-time-chart, is-12-pm-noon-or-midnight, night-shift-daylight-saving-hours, working-hours-in-2027]
+shifts: [[7, 15], [7, 15.5], [8, 16], [8, 16.5], [8, 17], [9, 15], [9, 17], [9, 17.5], [9, 18], [9.5, 15], [10, 17], [10, 18], [11, 17], [14, 22], [19, 31], [21, 30], [22, 30], [23, 31]]
+---
+<section class="card ot calc" aria-label="Time duration calculator">
+  {% include "calc-tabs.njk" %}
+  <div class="ot-form">
+    <div class="calc-ends">
+      {% for end in [["start", "Start", "9:00", "am"], ["end", "End", "5:00", "pm"]] %}<div class="stack calc-end">
+        <p class="calc-label"><label for="d-{{ end[0] }}">{{ end[1] }}</label> <button type="button" class="calc-now" data-now="{{ end[0] }}" aria-label="{{ end[1] }} now">Now</button></p>
+        <span class="hrs-box"><input type="text" inputmode="numeric" id="d-{{ end[0] }}" value="{{ end[2] }}" maxlength="13" autocomplete="off" enterkeyhint="next"><button type="button" class="half" data-half="{{ end[0] }}">{{ end[3] }}</button></span>
+        <input type="date" id="d-{{ end[0] }}-date" aria-label="{{ end[1] }} date" hidden>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="muted">Type 9, 930, 5:30 pm or 17:30. Add seconds as 9:15:30.</p>
+    <label class="field">Break in minutes, if any <input type="text" inputmode="numeric" id="d-break" placeholder="0" maxlength="10" autocomplete="off" enterkeyhint="done"></label>
+    <label class="check"><input type="checkbox" id="d-dates"> Add dates, for more than a day</label>
+    <p class="form-error" id="calc-error" role="alert"></p>
+    <div class="btn-row"><button type="button" id="calc-copy" class="btn">Copy</button></div>
+  </div>
+  {% set panel = { label: "Time in between", total: "8h 00m", hours: "8.00", minutes: "480", seconds: "28,800", note: "9:00 am to 5:00 pm" } %}
+  {% include "calc-panel.njk" %}
+</section>
+
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>How many hours is 9 to 5?</h2>
+    <p><strong>9 am to 5 pm is 8 hours.</strong> With an unpaid 30-minute lunch it is 7 hours 30 minutes, and with a one-hour lunch it is 7 hours. Over five days that makes 40, 37.5 or 35 hours.</p>
+    <div class="table-scroll"><table class="mini">
+      <thead><tr><th scope="col">From and to</th><th scope="col">Hours</th><th scope="col">Less 30 min</th><th scope="col">Less 1 hour</th></tr></thead>
+      <tbody class="num">
+        {% for s in shifts %}<tr><td>{{ s[0] | clockShort }} to {{ s[1] | clockShort }}</td><td><strong>{{ ((s[1] - s[0]) * 60) | hoursText }}</strong></td><td>{{ ((s[1] - s[0]) * 60 - 30) | hoursText }}</td><td>{{ ((s[1] - s[0]) * 60 - 60) | hoursText }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+
+    <h2>How to calculate the hours between two times</h2>
+    <ol>
+      <li><strong>Write both on the 24-hour clock.</strong> For 1 pm and later, add 12. So 5:40 pm is 17:40.</li>
+      <li><strong>Take the start away from the end.</strong> 17:40 &minus; 9:15 is 8:25, so 8 hours 25 minutes.</li>
+      <li><strong>Not enough minutes? Borrow an hour as 60 minutes.</strong> 17:10 &minus; 9:45 becomes 16:70 &minus; 9:45, which is 7:25.</li>
+      <li><strong>Past midnight? Add 24 to the end first.</strong> 10:15 pm to 6:45 am is 30:45 &minus; 22:15, so 8 hours 30 minutes.</li>
+      <li><strong>Take off your break.</strong> 8:30 less a 45-minute break is 7:45.</li>
+    </ol>
+
+    <h2>Common questions</h2>
+    <h3>How long is it until 5 pm?</h3>
+    <p>Press <strong>Now</strong> beside Start and type 5 pm as the end. To see how long ago something was, do it the other way round.</p>
+    <h3>Does it work for night shifts?</h3>
+    <p>Yes. When the end is earlier than the start, it counts as the next day. 10 pm to 6 am is 8 hours. For anything longer than 24 hours, add the dates.</p>
+    <h3>What is 8 hours 25 minutes as a decimal?</h3>
+    <p>8.42 hours. Divide the minutes by 60, so 25 divided by 60 is 0.42. The <a href="/blog/minutes-to-decimal-hours/">minutes to decimal hours chart</a> has the rest.</p>
+    <h3>What happens when the clocks change?</h3>
+    <p>With dates, you get the time that really passes where you are. On the night the clocks go forward, 10 pm to 8 am is 9 hours and not 10. Without dates, every day has 24 hours.</p>
+    <h3>Can it add up my whole week?</h3>
+    <p>That is what the <a href="/work-hours-calculator/">work hours calculator</a> is for. Type each day's start, finish and break to get the total, overtime and pay. If you already have the lengths, <a href="/time-calculator/">add them up here</a>.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

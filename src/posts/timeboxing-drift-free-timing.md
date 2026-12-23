@@ -54,4 +54,4 @@ One thing no web page can do is ring on a computer that is closed or asleep. For
 
 ## What should you do with the results?
 
-If you bill by the hour, your boxes are nearly a timesheet. Turn the minutes into decimals with the [conversion chart](/blog/minutes-to-decimal-hours/), or run the [time tracker](/time-tracker/) beside the countdown and let it keep the list.
+If you bill by the hour, your boxes are nearly a timesheet. Add them up in the [time calculator](/time-calculator/) and turn the minutes into decimals with the [conversion chart](/blog/minutes-to-decimal-hours/). Or run the [time tracker](/time-tracker/) beside the countdown and let it keep the list.

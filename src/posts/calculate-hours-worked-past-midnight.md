@@ -52,6 +52,6 @@ When the clocks change, a night shift can be an hour shorter or longer than it l
 
 ## Or let a tool do it
 
-Type 10:15 pm and 6:45 am into the [work hours calculator](/work-hours-calculator/). It knows that the finish is on the next morning, takes off the break and adds up the whole week.
+For one shift, type 10:15 pm and 6:45 am into the [time duration calculator](/time-duration-calculator/). For the whole week, use the [work hours calculator](/work-hours-calculator/). Both know that the finish is on the next morning, and both take off the break.
 
 To record shifts as they happen, use the [time tracker](/time-tracker/) and press *Time in* and *Time out*. A session that crosses midnight stays in one piece, under the day it began, with breaks taken off. For other conversions, keep the [decimal hours chart](/blog/minutes-to-decimal-hours/) nearby.

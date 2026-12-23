@@ -21,11 +21,11 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - `eleventy.config.js`: security policy, analytics consent, ads, scheduling, script bundling.
 - `src/_data/site.json`: keys and IDs. `nav.json`: menus. `categories.json`: blog topics, repeated in `.github/ISSUE_TEMPLATE/new-blog-post.yml`.
 - `src/pages/`: one file per page. `script:` in the front matter names the file in `src/assets/js/pages/`. `guides:` lists posts to show beside a tool; only live ones appear, four at most. Set `updated:` to today when a tool page changes: it goes into the sitemap and out through IndexNow.
-- `nav.json`: a tool with `more` is on the home page and in the tool lists but not in the menu, which is full. With `season` (first and last day, MM-DD) it is there only in that part of the year. The page itself stays online.
+- `nav.json`: a tool with a `group` is in the More Tools menu, on the home page and in the tool lists. One without is in the bar itself, which is full. With `season` (first and last day, MM-DD) a tool is in those places only in that part of the year. The page itself stays online.
 - `src/_data/places.json`: places a post can name in `convert: ["New York", "India"]` to get a live converter above the text (`_includes/pair.njk`, `lib/pair.js`, `lib/pair-box.js`). `convert: "minutes"` gives the minutes to decimal one.
 - `scripts/indexnow.mjs`: after each publish, tells Bing and others which addresses changed today. Its key in `site.json` is public by design.
 - `src/assets/js/core.js`: on every page (theme, 12/24 hour, ringing alarms and countdowns, header chips).
-- `src/assets/js/lib/tracker-core.js`, `hours.js` (work hours calculator), `new-year.js`, `pair.js`, `share.js` and `time.js`: pure logic, covered by `tests/`. Add a test when changing them.
+- `src/assets/js/lib/tracker-core.js`, `hours.js` (work hours calculator), `duration.js` (time calculators), `new-year.js`, `pair.js`, `share.js` and `time.js`: pure logic, covered by `tests/`. Add a test when changing them.
 - `src/assets/js/lib/scenes.js`: the three animated explainers on the home page, in page order (converter, work hours calculator, time tracker). `player.js` plays them. Each scene draws any moment from a time in seconds, so check changes by moving the slider.
 
 ## Decisions worth knowing
@@ -43,4 +43,6 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - Timers store timestamps, not counts, so they survive refreshes and sleeping tabs.
 - Timesheets count whole minutes, so hours times rate always equals the amount shown.
 - The work hours calculator keeps every time as minutes after midnight. A time out earlier than the time in is the next morning. Overtime is per week, never averaged over weeks (US law). Analytics must never carry what a visitor typed.
+- The time calculator is one tool on three pages, joined by `_includes/calc-tabs.njk`: add and subtract, between two times, hours from now. Each has its own address because people search for them in different words. Its list is kept in `sessionStorage`, until the tab is closed.
+- The hours calculator is for times people already have. The time tracker records while they work. Visitors mix them up, so keep that difference clear in the text.
 - All data stays in the browser. When sign-in is added, sync the state in `src/assets/js/lib/store.js`. Tracker items have `id` and `updatedAt`, and `mergeStates` in `tracker-core.js` combines two copies.

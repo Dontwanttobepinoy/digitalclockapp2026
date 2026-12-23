@@ -1,0 +1,5 @@
+{# The time calculator is one tool on three pages, so each has its own address in search. These tabs hold them together. #}
+<nav class="segmented calc-tabs" aria-label="Time calculators">
+  {% for tab in [["/time-calculator/", "Add and subtract"], ["/time-duration-calculator/", "Between two times"], ["/hours-from-now/", "Hours from now"]] %}<a href="{{ tab[0] }}"{% if page.url == tab[0] %} aria-current="page"{% endif %}>{{ tab[1] }}</a>
+  {% endfor %}
+</nav>
