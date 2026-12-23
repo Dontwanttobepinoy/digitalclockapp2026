@@ -3,8 +3,8 @@ title: "Which Country Celebrates New Year First and Last?"
 description: "Kiribati reaches 2027 first, 26 hours before the last places on Earth. See the order country by country, in Manila and New York time, and the story behind it."
 date: 2026-12-24
 category: "Timezones & DST"
-ctaLabel: "See the time anywhere right now"
-ctaUrl: "/time-zone-converter/"
+ctaLabel: "Count down to midnight"
+ctaUrl: "/new-year-countdown/"
 ---
 
 **Kiribati celebrates New Year first.** Its easternmost islands, including Kiritimati, are 14 hours ahead of UTC, so 2027 begins there when it is still 5:00 am on December 31 in New York. American Samoa is the last place with people to get there, 25 hours after Kiritimati.
@@ -38,7 +38,7 @@ ctaUrl: "/time-zone-converter/"
 | Hawaii | Jan 1, 6:00 pm | Jan 1, 5:00 am |
 | American Samoa | Jan 1, 7:00 pm | Jan 1, 6:00 am |
 
-If you have family or clients abroad, this is a handy way to send the greeting at the right moment instead of eight hours late. To be sure of it, set the [alarm clock](/alarm-clock/) to 12:00 am in their city. It rings at their midnight, not yours.
+If you have family or clients abroad, this is a handy way to send the greeting at the right moment instead of eight hours late. The [New Year countdown](/new-year-countdown/) counts to midnight in any city, and you can send them the link so you both watch the same clock. Or set the [alarm clock](/alarm-clock/) to 12:00 am in their city. It rings at their midnight, not yours.
 
 ## Why is Kiribati first?
 

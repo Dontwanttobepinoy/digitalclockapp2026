@@ -28,6 +28,26 @@ ctaUrl: "/time-zone-converter/"
 | 7:00 pm | 5:30 am (next day) | 4:30 am (next day) |
 | 8:00 pm | 6:30 am (next day) | 5:30 am (next day) |
 
+## IST to EST: from India to New York
+
+Going the other way, **IST to EST is −10 hours 30 minutes**, and −9 hours 30 minutes in the US summer.
+
+| India time | New York, winter (EST) | New York, summer (EDT) |
+| --- | --- | --- |
+| 9:00 am | 10:30 pm (day before) | 11:30 pm (day before) |
+| 10:00 am | 11:30 pm (day before) | 12:30 am |
+| 11:00 am | 12:30 am | 1:30 am |
+| 12:00 pm | 1:30 am | 2:30 am |
+| 1:00 pm | 2:30 am | 3:30 am |
+| 2:00 pm | 3:30 am | 4:30 am |
+| 3:00 pm | 4:30 am | 5:30 am |
+| 4:00 pm | 5:30 am | 6:30 am |
+| 5:00 pm | 6:30 am | 7:30 am |
+| 6:00 pm | 7:30 am | 8:30 am |
+| 7:00 pm | 8:30 am | 9:30 am |
+| 8:00 pm | 9:30 am | 10:30 am |
+| 9:00 pm | 10:30 am | 11:30 am |
+
 ## What do EST and IST stand for?
 
 EST is Eastern Standard Time, five hours behind UTC. New York, Boston, Miami, Atlanta and Toronto use it from November to March. IST here means India Standard Time, which is five and a half hours ahead of UTC all year. Add the two and you get ten and a half.

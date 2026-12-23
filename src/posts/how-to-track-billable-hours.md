@@ -41,6 +41,8 @@ Whatever you pick, tell the client before the first invoice. Surprises cause arg
 
 If you forget, correct it straight away while you still remember. An honest correction at 3 pm beats a guess on Friday.
 
+Already have start and finish times on paper? Type them into the [work hours calculator](/work-hours-calculator/) and it adds up the week, breaks included.
+
 ## How do you turn the log into an invoice?
 
 Once a week, take five minutes to read your entries. Fix vague notes, check that nothing runs past midnight by accident, and look for days that seem too short. Then total by project.

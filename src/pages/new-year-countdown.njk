@@ -1,6 +1,7 @@
 ---
 layout: layouts/tool.njk
 permalink: /new-year-countdown/
+updated: 2026-12-24
 script: new-year
 eleventyComputed:
   seoTitle: "New Year Countdown {{ build.newYear }}: Live Clock for Any City"
@@ -10,7 +11,7 @@ appName: DigitalClockApp New Year countdown
 lede: Days, hours and seconds until midnight, where you are or where they are.
 image: /assets/images/new-year-countdown.png
 features: ["Countdown to midnight in any city", "The time it will be on your own clock", "Full-screen view for a TV or projector", "Order of midnight around the world", "Link to share the countdown for a city"]
-guides: [which-country-celebrates-new-year-first, working-hours-in-2027, philippine-holidays-2027, international-date-line-explained, us-federal-holidays-2027]
+guides: [which-country-celebrates-new-year-first, holidays-2027, working-hours-in-2027, philippine-holidays-2027, us-federal-holidays-2027, international-date-line-explained]
 ---
 {% set world = build.newYear | midnights %}
 <section aria-label="Countdown">

@@ -49,4 +49,4 @@ On the same day every time. Weekly is best for a new client, because problems st
 
 ## Do it in two clicks
 
-The [time tracker](/time-tracker/) makes the table for you. Choose a period and a project, then *Print or save PDF* for the client or *Export CSV* for a spreadsheet. If you type hours by hand, use the [minutes to decimal chart](/blog/minutes-to-decimal-hours/), and see [billable vs non-billable](/blog/billable-vs-non-billable-hours/) for what to leave out.
+The [time tracker](/time-tracker/) makes the table for you. Choose a period and a project, then *Print or save PDF* for the client or *Export CSV* for a spreadsheet. If you only have start and finish times, the [work hours calculator](/work-hours-calculator/) adds them up as decimals. For single numbers, use the [minutes to decimal chart](/blog/minutes-to-decimal-hours/), and see [billable vs non-billable](/blog/billable-vs-non-billable-hours/) for what to leave out.

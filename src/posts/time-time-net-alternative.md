@@ -1,7 +1,7 @@
 ---
 title: "Free Online Timers Compared: time-time.net and Others"
 description: "A fair comparison of free online timers, stopwatches and alarm clocks, including time-time.net and ours, with a one-minute test for any timer you rely on."
-date: 2027-04-08
+date: 2027-06-22
 category: "Productivity"
 ctaLabel: "Try the countdown timer"
 ctaUrl: "/countdown-timer/"

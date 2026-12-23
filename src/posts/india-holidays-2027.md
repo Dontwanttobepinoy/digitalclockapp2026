@@ -1,7 +1,7 @@
 ---
 title: "India Holidays 2027: Dates to Know Before You Book"
 description: "India's main 2027 holidays with weekdays, from Republic Day to Diwali, why the list changes by state, and how to plan calls and deadlines with Indian teams."
-date: 2027-01-19
+date: 2027-01-05
 category: "Holidays"
 ctaLabel: "Plan a call with India"
 ctaUrl: "/time-zone-converter/"

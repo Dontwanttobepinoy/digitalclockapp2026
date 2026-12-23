@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.message }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,6 +34,9 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      - if: github.event_name != 'pull_request'
+        id: indexnow
+        run: echo "message=$(node scripts/indexnow.mjs)" >> "$GITHUB_OUTPUT"
 
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -46,6 +51,15 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@v5
+      # Tells Bing and others which addresses are new or changed today. If it fails, the site is still published.
+      - if: needs.build.outputs.indexnow != ''
+        continue-on-error: true
+        run: |
+          curl -sS --fail-with-body --retry 2 --max-time 30 \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$MESSAGE" \
+            -w 'IndexNow answered %{http_code}\n' https://api.indexnow.org/indexnow
+        env:
+          MESSAGE: ${{ needs.build.outputs.indexnow }}
 
   # GitHub switches schedules off after 60 days without a commit. This resets that clock.
   keep-schedule-on:

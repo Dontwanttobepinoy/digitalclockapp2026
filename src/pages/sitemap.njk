@@ -5,9 +5,9 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <url><loc>{{ site.url }}/</loc></url>
+  <url><loc>{{ site.url }}/</loc>{{ collections.all | lastmod("/") | safe }}</url>
 {%- for item in nav.tools %}
-  <url><loc>{{ site.url }}{{ item.url }}</loc></url>
+  <url><loc>{{ site.url }}{{ item.url }}</loc>{{ collections.all | lastmod(item.url) | safe }}</url>
 {%- endfor %}
 {%- for item in nav.info %}
   <url><loc>{{ site.url }}{{ item.url }}</loc>{% if item.url == "/blog/" and collections.posts.length %}<lastmod>{{ collections.posts[0].data.date | isoDate }}</lastmod>{% endif %}</url>

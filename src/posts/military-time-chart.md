@@ -1,7 +1,7 @@
 ---
 title: "Military Time Chart: 24-Hour to 12-Hour Conversion"
 description: "A clear military time chart from 0000 to 2300, the one rule you need to convert in your head, and why 24-hour time prevents scheduling mistakes."
-date: 2027-04-06
+date: 2027-02-02
 category: "Timezones & DST"
 ctaLabel: "See a 24-hour clock"
 ctaUrl: "/digital-clock/"
@@ -37,13 +37,13 @@ For pm times, add 12. 3:45 pm becomes 15:45. Two exceptions, and both are about 
 
 ## Why should remote workers care?
 
-Think of a deadline in a chat message: "7 tomorrow". Morning or evening? In 24-hour time the question cannot come up, because it is either 07:00 or 19:00. If you work nights, it also makes your log easier to read. A shift from 21:00 to 05:00 is clear at a glance.
+Think of a deadline in a chat message: "7 tomorrow". Morning or evening? In 24-hour time the question cannot come up, because it is either 07:00 or 19:00. If you work nights, it also makes your log easier to read. A shift from 21:00 to 05:00 is clear at a glance, and you can type it like that into the [work hours calculator](/work-hours-calculator/).
 
 It helps with spreadsheets too. Most accept 21:15 without fuss, while "9.15pm" ends up as text that cannot be added.
 
 ## What does the Z mean?
 
-Sometimes you will see 1430Z. Z is "Zulu", which means UTC. It is not local time anywhere that is on summer time. For New York in April, take away four hours: 1430Z is 10:30 am.
+Sometimes you will see 1430Z. Z is "Zulu", which means UTC. For New York in winter, take away five hours: 1430Z is 9:30 am. In summer, take away four.
 
 ## How do you get used to it?
 

@@ -20,10 +20,12 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 
 - `eleventy.config.js`: security policy, analytics consent, ads, scheduling, script bundling.
 - `src/_data/site.json`: keys and IDs. `nav.json`: menus. `categories.json`: blog topics, repeated in `.github/ISSUE_TEMPLATE/new-blog-post.yml`.
-- `src/pages/`: one file per page. `script:` in the front matter names the file in `src/assets/js/pages/`.
+- `src/pages/`: one file per page. `script:` in the front matter names the file in `src/assets/js/pages/`. `guides:` lists posts to show beside a tool; only live ones appear, four at most. Set `updated:` to today when a tool page changes: it goes into the sitemap and out through IndexNow.
+- `nav.json`: a tool with `more` is on the home page and in the tool lists but not in the menu, which is full. With `season` (first and last day, MM-DD) it is there only in that part of the year. The page itself stays online.
+- `src/_data/places.json`: places a post can name in `convert: ["New York", "India"]` to get a live converter above the text (`_includes/pair.njk`, `lib/pair.js`, `lib/pair-box.js`). `convert: "minutes"` gives the minutes to decimal one.
+- `scripts/indexnow.mjs`: after each publish, tells Bing and others which addresses changed today. Its key in `site.json` is public by design.
 - `src/assets/js/core.js`: on every page (theme, 12/24 hour, ringing alarms and countdowns, header chips).
-- `src/assets/js/lib/tracker-core.js`, `hours.js` (work hours calculator) and `time.js`: pure logic, covered by `tests/`. Add a test when changing them.
-
+- `src/assets/js/lib/tracker-core.js`, `hours.js` (work hours calculator), `new-year.js`, `pair.js`, `share.js` and `time.js`: pure logic, covered by `tests/`. Add a test when changing them.
 - `src/assets/js/lib/scenes.js`: the three animated explainers on the home page, in page order (converter, work hours calculator, time tracker). `player.js` plays them. Each scene draws any moment from a time in seconds, so check changes by moving the slider.
 
 ## Decisions worth knowing
@@ -31,6 +33,9 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - The look is the sky at the visitor's own hour. `data-sky` (dawn, day, evening, night) is set in `<head>` before the first paint and updated by `core.js`. Hours live in `hourKind` in `time.js` and are repeated in the head script. Text on every sky must keep a contrast of 4.5 or more.
 - Motion must explain or confirm something. It switches off for visitors who ask their device for less motion.
 - The home page has no ads (`ads` is not set in `src/pages/index.njk`). The tools and articles do.
+- The New Year countdown moves on to the next year by itself on January 3. `src/_data/midnights.json` is its list of places. Western Canada and Morocco are left out because older devices still have their old clock rules.
+- Shared links keep the city's name, not only its zone (`lib/share.js`). Links from the old site must keep working.
+- Space for anything a script fills in later is reserved in the CSS, so the page does not jump while loading.
 - The converter used to be the home page. Old shared links (`/?z=...`) are forwarded in the head script. Keep that.
 - The About page is the owner's own story. Do not add facts to it that they did not give.
 - Pages with ads have a loose security policy because AdSense loads from changing domains and a static host cannot send per-visit codes. Pages without ads (`contact`, `privacy`, `terms`, `about`, blog index, 404) have a strict one. Do not add a domain list to the ad pages: that broke ads and analytics on the old site.

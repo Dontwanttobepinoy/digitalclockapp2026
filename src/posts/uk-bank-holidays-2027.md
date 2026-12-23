@@ -76,4 +76,4 @@ The last one is the best of the year. New Year's Day 2028 is a Saturday, so Mond
 
 The Easter weekend in 2027 is also when the UK moves its clocks. They go forward one hour on [Sunday, March 28](https://www.gov.uk/when-do-the-clocks-change), so the first normal working day after Easter, Tuesday, March 30, is also the first on summer time. If you are outside Europe, your calls with London will move by an hour that week.
 
-You can check any date in the [time zone converter](/time-zone-converter/). Planning across more than one country? See the lists for the [United States](/blog/us-federal-holidays-2027/) and the [Philippines](/blog/philippine-holidays-2027/).
+You can check any date in the [time zone converter](/time-zone-converter/). Planning across more than one country? [Holidays 2027](/blog/holidays-2027/) puts ten of them side by side, and there are full lists for the [United States](/blog/us-federal-holidays-2027/) and the [Philippines](/blog/philippine-holidays-2027/).

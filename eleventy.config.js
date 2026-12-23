@@ -131,6 +131,9 @@ export default function (config) {
   // The articles named in a page's "guides" that are already online, in that order. Later ones join by themselves.
   config.addFilter("pick", (posts, slugs = []) => slugs.map((slug) => posts.find((p) => p.fileSlug === slug)).filter(Boolean));
 
+  // The day a tool page last changed, from "updated" in its front matter, for the sitemap.
+  config.addFilter("lastmod", (pages, url) => { const day = toDateStr(pages.find((p) => p.url === url)?.data.updated); return day ? `<lastmod>${day}</lastmod>` : ""; });
+
   /* ---------- Live converter ---------- */
   // Two place names from places.json become everything _includes/pair.njk needs, worked out for 9:00 am today.
   const place = (name) => ({ name, ...places[name] });
@@ -173,6 +176,14 @@ export default function (config) {
           t.attrSet("id", id);
         }
       });
+    });
+    // Dates, times and short amounts never break over two lines: "March 14", "9:00 am", "3.5 hours", "next day", "UTC−5".
+    const together = [/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?) (\d{1,2})\b/g, /(\d) (am|pm|hours?|minutes?)\b/g, /\b(next) (day)\b/g];
+    md.core.ruler.push("dca_together", (state) => {
+      for (const { children } of state.tokens) for (const t of children || []) if (t.type === "text") {
+        for (const pattern of together) t.content = t.content.replace(pattern, "$1\u00a0$2");
+        t.content = t.content.replace(/\b(UTC|GMT)-(?=\d)/g, "$1\u2212"); // a real minus sign
+      }
     });
     md.renderer.rules.table_open = () => '<div class="table-scroll"><table>\n';
     md.renderer.rules.table_close = () => "</table></div>\n";
