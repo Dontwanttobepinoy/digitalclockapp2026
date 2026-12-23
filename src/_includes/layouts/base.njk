@@ -61,13 +61,18 @@
       <div class="site-menu" id="site-menu">
         <nav class="primary-nav" aria-label="Main">
           <ul>
-            {% for item in nav.tools %}{% if not item.clock and not item.more %}<li><a href="{{ item.url }}"{% if here == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-            {% endif %}{% endfor %}{% set inClocks = false %}{% for item in nav.tools %}{% if item.clock and here == item.url %}{% set inClocks = true %}{% endif %}{% endfor %}<li class="has-drop">
-              <button type="button" id="clocks-btn" class="drop-btn{% if inClocks %} is-current{% endif %}" aria-expanded="false" aria-controls="clocks-menu">Clocks <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
-              <ul id="clocks-menu" class="drop-menu">
-                {% for item in nav.tools %}{% if item.clock %}<li><a href="{{ item.url }}"{% if here == item.url %} aria-current="page"{% endif %}><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>
-                {% endif %}{% endfor %}
-              </ul>
+            {% for item in nav.tools %}{% if not item.group %}<li><a href="{{ item.url }}"{% if here == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% endif %}{% endfor %}{% set inMore = false %}{% for item in nav.tools %}{% if item.group and here == item.url %}{% set inMore = true %}{% endif %}{% endfor %}<li class="has-drop">
+              <button type="button" id="tools-btn" class="drop-btn{% if inMore %} is-current{% endif %}" aria-expanded="false" aria-controls="tools-menu">More Tools <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+              <div id="tools-menu" class="drop-menu">
+                {% for group in nav.groups %}<div>
+                  <p id="tools-{{ loop.index }}">{{ group }}</p>
+                  <ul aria-labelledby="tools-{{ loop.index }}">{% for item in nav.tools | inSeason %}{% if item.group == group %}
+                    <li><a href="{{ item.url }}"{% if here == item.url %} aria-current="page"{% endif %}><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}
+                  </ul>
+                </div>
+                {% endfor %}
+              </div>
             </li>
             <li><a href="/blog/"{% if section == "blog" %} aria-current="{{ 'page' if page.url == '/blog/' else 'true' }}"{% endif %}>Blog</a></li>
             <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a></li>

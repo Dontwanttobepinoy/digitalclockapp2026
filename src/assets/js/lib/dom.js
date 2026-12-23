@@ -15,6 +15,14 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
+/** Going into a text box selects what is in it, so typing replaces it. A mouse click would undo that, so it selects again after the click. */
+export function selectOnFocus(root) {
+  let pressed = null;
+  root.addEventListener("focusin", (e) => { if (e.target.matches('input[type="text"]')) e.target.select(); });
+  root.addEventListener("pointerdown", (e) => { pressed = e.target.matches('input[type="text"]') && e.target !== document.activeElement ? e.target : null; });
+  root.addEventListener("click", (e) => { if (pressed && e.target === pressed) pressed.select(); });
+}
+
 let toastTimer = 0;
 export function toast(message, action) {
   const el = $("toast");

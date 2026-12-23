@@ -5,6 +5,8 @@ import { site, categories, places, isPublished, toDateStr, todayStr, slugify, ma
 import { wallToEpoch, zonedParts, clockTime, shortDate, pad2, WEEKDAY_LONG } from "./src/assets/js/lib/time.js";
 import { pairView, officeRows } from "./src/assets/js/lib/pair.js";
 import { midnights } from "./src/assets/js/lib/new-year.js";
+import { hoursText } from "./src/assets/js/lib/hours.js";
+import { lengthWords } from "./src/assets/js/lib/duration.js";
 
 const OUT = "_site";
 const manifest = {};
@@ -144,6 +146,12 @@ export default function (config) {
   // Office hours in each place, as seen from another one. Places that change their clocks get two rows.
   config.addFilter("officeRows", (names, home) => names.flatMap((name) => officeRows(place(name), place(home), Number(todayStr().slice(0, 4)))));
   config.addFilter("clockValue", (p) => `${pad2(p.hour)}:${pad2(p.minute)}`);
+
+  /* ---------- Time calculators ---------- */
+  config.addFilter("hoursText", hoursText); // 200 (minutes) is 3h 20m
+  config.addFilter("minutesWords", (min) => lengthWords(min * 60000));
+  // 17.5 is 5:30 pm, 30 is 6 am the next day
+  config.addFilter("clockShort", (hours) => clockTime(Math.floor(hours) % 24, (hours % 1) * 60, 12).replace(":00", ""));
 
   /* ---------- New Year countdown ---------- */
   const midnightPlaces = JSON.parse(readFileSync("src/_data/midnights.json", "utf8"));

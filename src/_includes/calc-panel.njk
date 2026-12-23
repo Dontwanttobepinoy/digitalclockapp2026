@@ -1,0 +1,12 @@
+{# The dark panel with a length of time in every unit, filled by lib/calc-panel.js. Set "panel" first: label, total, hours, minutes, seconds, note. #}
+<div class="ot-result">
+  <h2>{{ panel.label }}</h2>
+  <p class="ot-big num"><strong id="calc-total">{{ panel.total }}</strong></p>
+  <dl class="num">
+    <div><dt>Decimal hours</dt><dd id="calc-hours">{{ panel.hours }}</dd></div>
+    <div><dt>Minutes</dt><dd id="calc-minutes">{{ panel.minutes }}</dd></div>
+    <div><dt>Seconds</dt><dd id="calc-seconds">{{ panel.seconds }}</dd></div>
+  </dl>
+  <p class="calc-note" id="calc-note">{{ panel.note }}</p>
+  <p class="sr-only" id="calc-say" aria-live="polite"></p>
+</div>

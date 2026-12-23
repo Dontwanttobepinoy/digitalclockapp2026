@@ -1,4 +1,4 @@
-import { $, h, toast, download, copyText, track } from "../lib/dom.js";
+import { $, h, toast, download, copyText, selectOnFocus, track } from "../lib/dom.js";
 import { KEYS, load, save, onOtherTab, getFormat } from "../lib/store.js";
 import { clockTime } from "../lib/time.js";
 import { CURRENCIES, money } from "../lib/tracker-core.js";
@@ -184,10 +184,7 @@ weeksEl.addEventListener("input", (e) => {
   e.target.removeAttribute("aria-invalid");
   if (take(e.target)) changed();
 });
-// Going into a box selects what is there, so typing replaces it. A mouse click would undo that, so it selects again after the click.
-let pressed = null;
-weeksEl.addEventListener("focusin", (e) => { if (e.target.matches("input")) e.target.select(); });
-weeksEl.addEventListener("pointerdown", (e) => { pressed = e.target.matches("input") && e.target !== document.activeElement ? e.target : null; });
+selectOnFocus(weeksEl);
 weeksEl.addEventListener("focusout", (e) => {
   const input = e.target;
   if (!input.matches("input") || !input.isConnected || input.value === input.dataset.text) return;
@@ -210,7 +207,6 @@ weeksEl.addEventListener("keydown", (e) => {
   next.focus();
 });
 weeksEl.addEventListener("click", (e) => {
-  if (e.target === pressed) pressed.select();
   const btn = e.target.closest("button");
   if (!btn) return;
   if (btn.matches(".half")) {

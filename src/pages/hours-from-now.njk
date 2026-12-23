@@ -1,0 +1,93 @@
+---
+layout: layouts/tool.njk
+permalink: /hours-from-now/
+updated: 2026-12-24
+script: from-now
+seoTitle: "Hours From Now Calculator: What Time Will It Be?"
+title: "Hours from now: what time will it be?"
+heading: Hours from now calculator
+appName: DigitalClockApp hours from now calculator
+description: See the time and date 8, 12, 24 or 72 hours from now, or any number of hours and minutes ago. Live on your own clock and in other cities. Free, no sign-up.
+lede: See what time it will be, or what time it was.
+features: ["The time and date any number of hours and minutes from now", "Hours ago", "Start from any other time", "The same moment in other cities", "Clock changes included"]
+guides: [dst-meeting-windows, what-does-eod-mean, distributed-team-overlap, daylight-saving-time-2027, late-night-client-calls, which-country-celebrates-new-year-first]
+picks: [[30, "30 min"], [60, "1 h"], [120, "2 h"], [240, "4 h"], [360, "6 h"], [480, "8 h"], [720, "12 h"], [1440, "24 h"], [2880, "48 h"], [4320, "72 h"]]
+glance: [[30, 600], [60, 660], [120, 720], [180, 840], [240, 960], [300, 1080], [360, 1200], [420, 1440], [480, 2160], [540, 2880], [1800, 4320]]
+---
+<section class="card ot calc" aria-label="Hours from now calculator">
+  {% include "calc-tabs.njk" %}
+  <div class="ot-form">
+    <div class="segmented" role="group" aria-label="Direction" id="n-dir"><button type="button" data-dir="1" aria-pressed="true">From now</button><button type="button" data-dir="-1" aria-pressed="false">Ago</button></div>
+    <div class="field-row">
+      <label class="field">Hours <input type="text" inputmode="decimal" id="n-h" value="8" maxlength="8" autocomplete="off"></label>
+      <label class="field">Minutes <input type="text" inputmode="decimal" id="n-m" placeholder="0" maxlength="8" autocomplete="off"></label>
+    </div>
+    <div class="pills calc-picks" role="group" aria-label="Quick picks" id="n-picks">{% for p in picks %}<button type="button" data-minutes="{{ p[0] }}" aria-pressed="{{ 'true' if p[0] == 480 else 'false' }}">{{ p[1] }}</button>{% endfor %}</div>
+    <label class="check"><input type="checkbox" id="n-other"> Count from another time</label>
+    <div class="field-row" id="n-start" hidden>
+      <label class="field">Time <input type="time" id="n-time"></label>
+      <label class="field">Date <input type="date" id="n-date"></label>
+    </div>
+    <p class="form-error" id="calc-error" role="alert"></p>
+  </div>
+  <div class="calc-side">
+    <div class="ot-result">
+      <h2 id="n-title">In 8 hours it will be</h2>
+      <p class="ot-big num"><strong id="n-clock">&nbsp;</strong></p>
+      <p class="calc-note" id="n-day">&nbsp;</p>
+      <p class="sr-only" id="n-say" aria-live="polite"></p>
+    </div>
+    <section class="calc-cities" id="n-cities" aria-labelledby="n-cities-h">
+      <h2 id="n-cities-h">At the same moment</h2>
+      <dl class="num">{% for i in range(0, 3) %}<div><dt>&nbsp;</dt><dd>&nbsp;</dd></div>{% endfor %}</dl>
+      <p><a href="/time-zone-converter/">Choose other cities</a></p>
+    </section>
+  </div>
+</section>
+
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>What time will it be?</h2>
+    <p>Worked out for your own clock, and kept up to date while this page is open.</p>
+    <div class="table-scroll"><table class="mini calc-glance" id="n-glance">
+      <thead><tr>{% for i in [1, 2] %}<th scope="col">From now</th><th scope="col">Time</th>{% endfor %}</tr></thead>
+      <tbody class="num">
+        {% for pair in glance %}<tr>{% for m in pair %}<td>{{ m | minutesWords }}</td><td data-minutes="{{ m }}">&nbsp;</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+
+    <h2>How to work it out in your head</h2>
+    <p><strong>In 12 hours the clock shows the same time, with am and pm swapped. In 24 hours it is the same time tomorrow.</strong> Everything else is a small step from those two.</p>
+    <p>8 hours is 4 less than 12, so go back 4 hours and swap. From 3 pm, go back to 11 am. In 8 hours it is 11 pm.</p>
+    <div class="table-scroll"><table class="mini">
+      <thead><tr><th scope="col">From now</th><th scope="col">Do this</th></tr></thead>
+      <tbody>
+        <tr><td>8 hours</td><td>Go back 4 hours, then swap am and pm</td></tr>
+        <tr><td>9 hours</td><td>Go back 3 hours, then swap am and pm</td></tr>
+        <tr><td>10 hours</td><td>Go back 2 hours, then swap am and pm</td></tr>
+        <tr><td>12 hours</td><td>Swap am and pm</td></tr>
+        <tr><td>18 hours</td><td>Go back 6 hours. It is that time tomorrow</td></tr>
+        <tr><td>20 hours</td><td>Go back 4 hours. It is that time tomorrow</td></tr>
+        <tr><td>24 hours</td><td>Same time tomorrow</td></tr>
+        <tr><td>36 hours</td><td>Same time tomorrow, then 12 hours more</td></tr>
+        <tr><td>48 hours</td><td>Same time in 2 days</td></tr>
+        <tr><td>72 hours</td><td>Same time in 3 days</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Common questions</h2>
+    <h3>What is 72 hours from now?</h3>
+    <p>Exactly 3 days from now, at the same time of day. If it is Monday at 10 am, it will be Thursday at 10 am. When the clocks change in between, it is an hour earlier or later, and the calculator counts that for you.</p>
+    <h3>What time was it 8 hours ago?</h3>
+    <p>Press <strong>Ago</strong>. In your head, go forward 4 hours and swap am and pm. At 3 pm, 8 hours ago was 7 am.</p>
+    <h3>Can I start from another time?</h3>
+    <p>Yes. Tick <strong>Count from another time</strong> and pick it. A shift that starts at 9 pm and lasts 8 hours ends at 5 am. A flight that leaves at 10:40 pm and takes 14 hours lands at 12:40 pm the next day, on the clock of the city you left.</p>
+    <h3>What time will that be in another city?</h3>
+    <p>The list under the answer shows the same moment in other cities. They come from your <a href="/time-zone-converter/">time zone converter</a>, so add a city there and it appears here too.</p>
+    <h3>How do I count the hours between two times?</h3>
+    <p>Use the <a href="/time-duration-calculator/">time duration calculator</a>. It also takes off a break. To be told when the time is up, set a <a href="/countdown-timer/">countdown</a> or an <a href="/alarm-clock/">alarm</a>.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

@@ -75,7 +75,7 @@ steps:
   <section class="explain is-flipped" id="explain-hours" aria-labelledby="hours-h">
     <div class="explain-text">
       <h2 id="hours-h">How many hours did you work?</h2>
-      <p>The <a href="/work-hours-calculator/">work hours calculator</a> adds up your week, with breaks, overtime and pay.</p>
+      <p>For times you already have. The <a href="/work-hours-calculator/">work hours calculator</a> adds up your week, with breaks, overtime and pay.</p>
       {{ chapters(steps.hours) }}
       <a class="btn btn-solid btn-big" href="/work-hours-calculator/">Add up my hours</a>
     </div>
@@ -85,7 +85,7 @@ steps:
   <section class="explain" id="explain-tracker" aria-labelledby="tracker-h">
     <div class="explain-text">
       <h2 id="tracker-h">Hours you can put on an invoice</h2>
-      <p>The <a href="/time-tracker/">time tracker</a> is for freelancers who are paid by the hour.</p>
+      <p>The <a href="/time-tracker/">time tracker</a> records your time while you work. It is for freelancers who are paid by the hour.</p>
       {{ chapters(steps.tracker) }}
       <a class="btn btn-solid btn-big" href="/time-tracker/">Start tracking</a>
     </div>
@@ -94,7 +94,7 @@ steps:
 
   <section class="home-clocks" aria-labelledby="clocks-h">
     <h2 id="clocks-h">More free time tools</h2>
-    <ul>{% for item in nav.tools | inSeason %}{% if item.season %}<li class="is-wide"><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}{% for item in nav.tools %}{% if (item.clock or item.more) and not item.season %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}</ul>
+    <ul>{% for item in nav.tools | inSeason %}{% if item.season %}<li class="is-wide"><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}{% for item in nav.tools %}{% if item.group and not item.season %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}</ul>
   </section>
 
   <section class="home-faq" aria-labelledby="faq-h">

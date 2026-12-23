@@ -27,7 +27,7 @@ If you are a contractor, your contract decides. Real hours are still the fairest
 
 ## Why do timesheets get it wrong?
 
-Because most spreadsheets just subtract. They see 11:00 pm and 7:00 am and answer 8, every night of the year. If you use one, or our [work hours calculator](/work-hours-calculator/), fix that single night by hand and write a note: "Clocks changed, 7 hours worked."
+Because most spreadsheets just subtract. They see 11:00 pm and 7:00 am and answer 8, every night of the year. If you use one, or our [work hours calculator](/work-hours-calculator/), fix that single night by hand and write a note: "Clocks changed, 7 hours worked." The [time duration calculator](/time-duration-calculator/) counts the change by itself when you add the dates.
 
 A tracker that saves the real moment you started and stopped gets it right. Our [time tracker](/time-tracker/) works this way: press time in, press time out, and the length is the time that passed.
 

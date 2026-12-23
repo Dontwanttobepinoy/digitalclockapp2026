@@ -30,6 +30,8 @@ Look for the first and last sign of work, then find the gaps. A two-hour gap wit
 4. Round down, not up.
 5. Mark the entry: "Added later from email and file history."
 
+The [time duration calculator](/time-duration-calculator/) gives the hours between two time stamps, with the break taken off.
+
 Rounding down costs you a few minutes. Being caught guessing high costs you the client.
 
 ## What should you tell the client?
