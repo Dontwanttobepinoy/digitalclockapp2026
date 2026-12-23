@@ -3,6 +3,7 @@ title: "PST to IST: California to India Time Made Simple"
 description: "PST to IST is plus 13 hours 30 minutes, and PDT is plus 12:30. See the chart, the two meeting windows that work, and a rule to convert in your head."
 date: 2027-04-27
 category: "Timezones & DST"
+convert: ["Los Angeles", "India"]
 ctaLabel: "Compare California and India"
 ctaUrl: "/time-zone-converter/"
 ---

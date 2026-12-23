@@ -3,6 +3,7 @@ title: "UTC to EST: Convert UTC to Eastern Time"
 description: "UTC to EST is minus 5 hours, and minus 4 in summer (EDT). See the chart, how to read timestamps like 2027-04-13T14:00Z, and when the date changes."
 date: 2027-04-13
 category: "Timezones & DST"
+convert: ["UTC", "New York"]
 ctaLabel: "Compare UTC and New York"
 ctaUrl: "/time-zone-converter/"
 ---

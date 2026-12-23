@@ -3,6 +3,7 @@ title: "CET to EST: Convert Central European Time to New York"
 description: "CET to EST is minus 6 hours, but only 5 until Europe changes its clocks on March 28, 2027. See the chart, the countries on CET and the best call times."
 date: 2027-03-23
 category: "Timezones & DST"
+convert: ["Berlin", "New York"]
 ctaLabel: "Compare Berlin and New York"
 ctaUrl: "/time-zone-converter/"
 ---

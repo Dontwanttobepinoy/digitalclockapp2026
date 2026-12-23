@@ -5,6 +5,7 @@ isPost: true
 section: blog
 ---
 {% set cat = category | category %}
+{% if convert and convert != "minutes" %}{% set pair = convert | pair %}{% endif %}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
   "@graph": [
@@ -31,7 +32,7 @@ section: blog
   ]
 } | json | safe }}</script>
 <article>
-  <header class="sky-head">
+  <header class="sky-head{% if convert %} is-deep{% endif %}">
   {% include "sky.njk" %}
   <div class="wrap post-head">
     <p class="crumbs"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {{ cat }}</p>
@@ -43,11 +44,12 @@ section: blog
     </p>
   </div>
   </header>
-  <div class="wrap page-body post">
+  <div class="wrap page-body post{% if convert %} is-over{% endif %}">
+  {% if pair %}{% include "pair.njk" %}{% elif convert %}{% include "decimal.njk" %}{% endif %}
   <div class="prose">
     {{ content | safe }}
   </div>
-  {% if ctaUrl %}<p class="post-cta"><a class="btn btn-solid" href="{{ ctaUrl }}">{{ ctaLabel or "Open the tool" }}</a></p>{% endif %}
+  {% if ctaUrl %}<p class="post-cta"><a class="btn btn-solid" href="{{ ctaUrl }}{% if pair and ctaUrl == '/time-zone-converter/' %}?z={{ pair.a.zone }},{{ pair.b.zone }}{% endif %}">{{ ctaLabel or "Open the tool" }}</a></p>{% endif %}
   </div>
 </article>
 <div class="wrap post-after">

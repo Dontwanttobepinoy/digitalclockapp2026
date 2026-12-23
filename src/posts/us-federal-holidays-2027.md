@@ -1,7 +1,7 @@
 ---
 title: "US Federal Holidays 2027: Dates and Observed Days"
-description: "The full list of US federal holidays in 2027 with the observed dates, which offices really close, and how to plan if your clients are American and you are not."
-date: 2027-01-07
+description: "All 11 US federal holidays in 2027 with observed dates, which ones companies really take, holiday pay rules, and how 4 days of PTO become 9 or 10 days off."
+date: 2026-12-24
 category: "Holidays"
 ctaLabel: "Plan a call with the US"
 ctaUrl: "/time-zone-converter/"
@@ -34,6 +34,26 @@ Columbus Day, Veterans Day and Presidents' Day are mixed. Plenty of companies wo
 ## Why do some holidays move?
 
 Many are set by weekday, not by date. Thanksgiving is always the fourth Thursday of November. For the fixed dates, the government's rule for a Monday-to-Friday worker is simple: a Saturday holiday is taken on the Friday before, and a Sunday holiday on the Monday after.
+
+## How can you turn 4 days of PTO into 9 or 10 days off?
+
+Take the working days that sit next to a holiday. For a Monday to Friday week:
+
+| Take off | Days of PTO | You are away |
+| --- | --- | --- |
+| June 1 to 4 | 4 | May 29 to June 6, 9 days |
+| July 6 to 9 | 4 | July 3 to 11, 9 days |
+| September 7 to 10 | 4 | September 4 to 12, 9 days |
+| November 22 to 24 and November 26 | 4 | November 20 to 28, 9 days |
+| December 27 to 30 | 4 | December 24 to January 2, 2028, 10 days |
+
+The last row counts on both Fridays, December 24 and 31, being days off where you work. If your office closes on the Friday after Thanksgiving anyway, the November break costs only three days.
+
+## Do you get paid extra for working on a federal holiday?
+
+Not by law, if you work for a private company. Federal law [does not require extra pay](https://www.dol.gov/agencies/whd/overtime) for a holiday, a weekend or a night. Time and a half on holidays is something companies choose to offer, or something a contract promises.
+
+What the law does protect is the length of the week. If the holiday shift takes an hourly employee over 40 hours, those extra hours are paid at 1.5 times the normal rate. The [overtime calculator](/overtime-calculator/) shows what that adds up to.
 
 ## When do things go quiet without a holiday?
 

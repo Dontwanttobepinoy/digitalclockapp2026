@@ -70,6 +70,17 @@ export const decimal = (min) => (Math.round((min * 100) / 60) / 100).toFixed(2);
 /** Pay in whole cents, from exact minutes and not from the rounded decimal. */
 export const payFor = (min, rate) => Math.round((min * rate * 100) / 60 + 1e-6) / 100;
 
+const cents = (n) => Math.round(n * 100) / 100;
+/** The overtime calculator: hours in minutes, and how many times the normal rate overtime pays. */
+export function overtimePay({ rate, regular, overtime, times }) {
+  const regularPay = payFor(regular, rate), pay = payFor(overtime, rate * times);
+  return {
+    rate: Math.round(rate * times * 10000) / 10000, regularPay, pay,
+    extra: cents(pay - payFor(overtime, rate)), // what overtime adds on top of the normal rate
+    total: cents(regularPay + pay)
+  };
+}
+
 /* ---------- Adding up ---------- */
 
 /** Worked minutes of one shift. A time out that is earlier than the time in is the next day. */

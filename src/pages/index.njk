@@ -92,8 +92,8 @@ steps:
   </section>
 
   <section class="home-clocks" aria-labelledby="clocks-h">
-    <h2 id="clocks-h">And the everyday clocks</h2>
-    <ul>{% for item in nav.tools %}{% if item.clock %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}</ul>
+    <h2 id="clocks-h">More free time tools</h2>
+    <ul>{% for item in nav.tools %}{% if item.clock or item.more %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}</ul>
   </section>
 
   <section class="home-faq" aria-labelledby="faq-h">

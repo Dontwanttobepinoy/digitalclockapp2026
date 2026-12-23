@@ -3,6 +3,7 @@ title: "CST to IST: Chicago and Texas to India Time"
 description: "CST to IST is plus 11 hours 30 minutes, and CDT is plus 10:30. See the chart, what else CST can mean, and the best hours for calls between Texas and India."
 date: 2027-06-08
 category: "Timezones & DST"
+convert: ["Chicago", "India"]
 ctaLabel: "Compare Chicago and India"
 ctaUrl: "/time-zone-converter/"
 ---

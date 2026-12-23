@@ -1,6 +1,15 @@
-<section class="more-tools" aria-labelledby="more-tools-h">
-  <h2 id="more-tools-h">More time tools</h2>
-  <ul>
-    {% for item in nav.tools %}{% if item.url != page.url %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}
-  </ul>
-</section>
+<div class="side">
+  {% set reads = collections.posts | pick(guides) | limit(4) %}
+  {% if reads.length %}<section class="more-tools" aria-labelledby="guides-h">
+    <h2 id="guides-h">Guides</h2>
+    <ul>
+      {% for post in reads %}<li><a href="{{ post.url }}"><strong>{{ post.data.title }}</strong></a></li>{% endfor %}
+    </ul>
+  </section>{% endif %}
+  <section class="more-tools" aria-labelledby="more-tools-h">
+    <h2 id="more-tools-h">More time tools</h2>
+    <ul>
+      {% for item in nav.tools %}{% if item.url != page.url %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}
+    </ul>
+  </section>
+</div>

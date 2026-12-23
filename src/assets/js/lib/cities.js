@@ -1,9 +1,12 @@
 // City search: our own list first, then every zone the browser knows, then Open-Meteo for the rest.
 import { CITY_SEED } from "./cities-data.js";
-import { isValidZone } from "./time.js";
+import { isValidZone, sameZone } from "./time.js";
 
 let index = null;
 const fold = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** The country of a city on our own list, for links that carry only the zone. */
+export const regionOf = (name, zone) => CITY_SEED.find((c) => c[0] === name && sameZone(c[2], zone))?.[1] || "";
 
 export function cityIndex() {
   if (index) return index;

@@ -3,6 +3,7 @@ title: "PST to Philippine Time: Chart and Overlap Hours"
 description: "PST to Philippine time is plus 16 hours, and PDT is plus 15. See the chart, the one good overlap with California, and how to avoid the wrong-day mistake."
 date: 2027-03-16
 category: "Timezones & DST"
+convert: ["Los Angeles", "Manila"]
 ctaLabel: "Compare Los Angeles and Manila"
 ctaUrl: "/time-zone-converter/"
 ---

@@ -3,6 +3,7 @@ title: "Why US and Europe Calls Are an Hour Off in March 2027"
 description: "From March 14 to 27, 2027, New York is 4 hours behind London instead of 5. See which meetings move, who should adapt, and a message you can send today."
 date: 2027-03-02
 category: "Remote Work"
+convert: ["New York", "London"]
 ctaLabel: "Check the odd weeks"
 ctaUrl: "/time-zone-converter/"
 ---

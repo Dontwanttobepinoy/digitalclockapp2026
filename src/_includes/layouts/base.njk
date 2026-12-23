@@ -58,7 +58,7 @@
       <div class="site-menu" id="site-menu">
         <nav class="primary-nav" aria-label="Main">
           <ul>
-            {% for item in nav.tools %}{% if not item.clock %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% for item in nav.tools %}{% if not item.clock and not item.more %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
             {% endif %}{% endfor %}{% set inClocks = false %}{% for item in nav.tools %}{% if item.clock and page.url == item.url %}{% set inClocks = true %}{% endif %}{% endfor %}<li class="has-drop">
               <button type="button" id="clocks-btn" class="drop-btn{% if inClocks %} is-current{% endif %}" aria-expanded="false" aria-controls="clocks-menu">Clocks <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
               <ul id="clocks-menu" class="drop-menu">

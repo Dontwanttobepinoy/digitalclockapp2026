@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as t from "../src/assets/js/lib/time.js";
-import { parseCityParam, cityParam, icsEvent } from "../src/assets/js/lib/share.js";
+import { parseCityParam, cityParam, readableQuery, icsEvent } from "../src/assets/js/lib/share.js";
 import { findDueAlarm } from "../src/assets/js/lib/alarms.js";
 
 test("Manila to New York shifts by an hour between winter and summer", () => {
@@ -36,6 +36,29 @@ test("share links round trip and reject bad zones", () => {
   assert.equal(parseCityParam("<script>~x~Not/AZone", t.isValidZone), null);
   assert.equal(parseCityParam("%E0%A4%A", t.isValidZone), null);
   assert.equal(parseCityParam("Asia/Manila", t.isValidZone)[0].name, "Manila");
+});
+test("share links are short, and old long links still open", () => {
+  const cities = [{ name: "New York", region: "United States", zone: "America/New_York" }, { name: "Quezon City", region: "Philippines", zone: "Asia/Manila" }];
+  const query = readableQuery({ z: cityParam(cities), date: "2027-01-12", start: 18, dur: 2 });
+  assert.equal(query, "z=America/New_York,Quezon+City~Philippines~Asia/Manila&date=2027-01-12&start=18&dur=2");
+  const open = (q) => parseCityParam(new URLSearchParams(q).get("z"), t.isValidZone);
+  assert.deepEqual(open(query), [{ ...cities[0], region: "" }, cities[1]]);
+  const old = new URLSearchParams({ z: cities.map((c) => [c.name, c.region, c.zone].map(encodeURIComponent).join("~")).join(",") });
+  assert.deepEqual(open(old), cities);
+  const odd = [{ name: "100% ~ Town, (A&B)=C+D#1", region: "É", zone: "Asia/Tokyo" }];
+  assert.deepEqual(open(readableQuery({ z: cityParam(odd) })), odd);
+});
+test("zone names, old spellings and same zones", () => {
+  assert.equal(t.zoneName("America/Argentina/Buenos_Aires"), "Buenos Aires");
+  assert.equal(t.zoneName("Asia/Calcutta"), "Kolkata");
+  assert.equal(t.sameZone("Asia/Calcutta", "Asia/Kolkata"), true);
+  assert.equal(t.sameZone("Asia/Manila", "Asia/Singapore"), false);
+});
+test("a wall time to the minute, also past midnight", () => {
+  const e = t.wallToEpoch("2027-01-12", 9 * 60 + 10, "Asia/Kolkata");
+  assert.equal(new Date(e).toISOString(), "2027-01-12T03:40:00.000Z");
+  assert.equal(t.wallToEpoch("2027-01-12", 25 * 60, "Asia/Manila"), t.wallToEpoch("2027-01-13", 60, "Asia/Manila"));
+  assert.equal(t.slotToEpoch("2027-01-12", 50, "Asia/Manila"), t.wallToEpoch("2027-01-13", 60, "Asia/Manila"));
 });
 test("calendar file is valid and escaped", () => {
   const ics = icsEvent({ from: Date.UTC(2027, 0, 1, 1), to: Date.UTC(2027, 0, 1, 2), title: "A, B; C", details: "x\n".repeat(60) });

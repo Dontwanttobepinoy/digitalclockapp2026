@@ -1,0 +1,20 @@
+{# Live converter for two places. Needs pair: { a, b, view } from the "pair" filter. #}
+{% macro side(id, place, now) %}<div class="pair-side">
+      <label for="pair-{{ id }}">{{ place.name }} <span id="pair-{{ id }}-letters">{% if place.name != now.letters %}{{ now.letters }}{% endif %}</span></label>
+      <input type="time" id="pair-{{ id }}" class="num" value="{{ now | clockValue }}">
+      <p id="pair-{{ id }}-day">{{ now.day }}</p>
+    </div>{% endmacro %}
+<section class="card pair" id="pair" data-places="{{ [pair.a, pair.b] | json }}" aria-label="{{ pair.a.name }} to {{ pair.b.name }} time converter">
+  <div class="pair-sides">
+    {{ side("a", pair.a, pair.view.a) }}
+    <span class="pair-is" aria-hidden="true">=</span>
+    {{ side("b", pair.b, pair.view.b) }}
+  </div>
+  <p class="pair-say" id="pair-say">{{ pair.view.say }}</p>
+  <p class="pair-gap" id="pair-gap">{{ pair.view.gapLine }}</p>
+  <div class="pair-tools">
+    <label class="inline-field"><span>Date in <span id="pair-date-place">{{ pair.a.name }}</span></span> <input type="date" id="pair-date" value="{{ pair.view.a.dateStr }}"></label>
+    <button type="button" id="pair-now" class="btn">Time now</button>
+    <a class="btn" id="pair-more" href="/time-zone-converter/?z={{ pair.a.zone }},{{ pair.b.zone }}">Add more cities</a>
+  </div>
+</section>

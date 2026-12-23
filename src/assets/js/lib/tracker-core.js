@@ -44,9 +44,9 @@ export function hoursMinutes(ms) {
   const m = Math.round(ms / 60000);
   return `${Math.floor(m / 60)}h ${pad2(m % 60)}m`;
 }
-export function money(amount, currency) {
+export function money(amount, currency, maxDecimals) {
   try {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol" }).format(amount);
+    return new Intl.NumberFormat("en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol", ...(maxDecimals && { maximumFractionDigits: maxDecimals }) }).format(amount);
   } catch {
     return `${currency} ${amount.toFixed(2)}`;
   }

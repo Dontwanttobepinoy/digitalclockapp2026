@@ -10,6 +10,7 @@ description: Add up your work hours for the week. Type time in, time out and lun
 lede: Type your times. Breaks, overtime and pay are worked out as you go.
 appCategory: BusinessApplication
 features: ["Weekly time card with time in, time out and breaks", "Hours and minutes, and decimal hours", "Overtime after 40 hours a week, 8 hours a day, or the California rules", "Pay from an hourly rate", "Night shifts that cross midnight", "Several shifts in one day, up to five weeks", "Printable PDF time card and CSV export"]
+guides: [minutes-to-decimal-hours, how-to-track-billable-hours, calculate-hours-worked-past-midnight, military-time-chart, timesheet-for-invoice, night-shift-daylight-saving-hours, working-hours-in-2027]
 days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
 ---
 <section class="card hours" id="hours" aria-label="Time card">
@@ -61,7 +62,7 @@ days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
     </div>
     <label class="field">Overtime <select id="rule">
       <option value="none">No overtime</option>
-      <option value="us">After 40 hours a week (US)</option>
+      <option value="us" selected>After 40 hours a week (US)</option>
       <option value="daily">After 8 hours a day</option>
       <option value="both">After 8 a day or 40 a week</option>
       <option value="california">California rules</option>
@@ -71,7 +72,7 @@ days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
       <label class="field">Hours a day <input type="text" inputmode="decimal" id="daily" placeholder="None" maxlength="6" autocomplete="off"></label>
       <label class="field">Hours a week <input type="text" inputmode="decimal" id="weekly" placeholder="None" maxlength="6" autocomplete="off"></label>
     </div>
-    <label class="field" id="times-wrap" hidden>Overtime pays (times your rate) <input type="text" inputmode="decimal" id="times" maxlength="6" autocomplete="off"></label>
+    <label class="field" id="times-wrap">Overtime pays (times your rate) <input type="text" inputmode="decimal" id="times" value="1.5" maxlength="6" autocomplete="off"></label>
     <div class="btn-row hours-export">
       <button type="button" id="x-pdf" class="btn btn-solid" disabled>Print or save PDF</button>
       <button type="button" id="x-copy" class="btn" disabled>Copy</button>

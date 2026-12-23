@@ -127,3 +127,12 @@ test("days, dates and the spreadsheet", () => {
   assert.ok(csv.includes("Overtime,2.50,30.00,75.00"));
   assert.ok(csv.includes("Total,42.50,,875.00"));
 });
+
+test("overtime pay", () => {
+  const pay = (rate, regular, overtime, times) => H.overtimePay({ rate, regular, overtime, times });
+  assert.deepEqual(pay(20, 2400, 300, 1.5), { rate: 30, regularPay: 800, pay: 150, extra: 50, total: 950 });
+  assert.deepEqual(pay(7.25, 2400, 300, 1.5), { rate: 10.875, regularPay: 290, pay: 54.38, extra: 18.13, total: 344.38 });
+  assert.deepEqual(pay(100, 480, 120, 1.25), { rate: 125, regularPay: 800, pay: 250, extra: 50, total: 1050 });
+  assert.deepEqual(pay(17.5, 0, 330, 2), { rate: 35, regularPay: 0, pay: 192.5, extra: 96.25, total: 192.5 });
+  assert.equal(pay(0, 2400, 300, 1.5).total, 0);
+});

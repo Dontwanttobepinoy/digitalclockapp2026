@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { rmSync } from "node:fs";
 import esbuild from "esbuild";
-import { site, categories, isPublished, toDateStr, slugify, matchCategory } from "./scripts/lib/posts.mjs";
+import { site, categories, places, isPublished, toDateStr, todayStr, slugify, matchCategory } from "./scripts/lib/posts.mjs";
+import { wallToEpoch, pad2 } from "./src/assets/js/lib/time.js";
+import { pairView, officeRows } from "./src/assets/js/lib/pair.js";
 
 const OUT = "_site";
 const manifest = {};
@@ -124,6 +126,20 @@ export default function (config) {
   });
   config.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
   config.addFilter("limit", (arr, n) => arr.slice(0, n));
+  config.addFilter("fixed", (n) => Number(n).toFixed(2));
+  // The articles named in a page's "guides" that are already online, in that order. Later ones join by themselves.
+  config.addFilter("pick", (posts, slugs = []) => slugs.map((slug) => posts.find((p) => p.fileSlug === slug)).filter(Boolean));
+
+  /* ---------- Live converter ---------- */
+  // Two place names from places.json become everything _includes/pair.njk needs, worked out for 9:00 am today.
+  const place = (name) => ({ name, ...places[name] });
+  config.addFilter("pair", ([one, two]) => {
+    const [a, b] = [place(one), place(two)];
+    return { a, b, view: pairView(a, b, wallToEpoch(todayStr(), 540, a.zone)) };
+  });
+  // Office hours in each place, as seen from another one. Places that change their clocks get two rows.
+  config.addFilter("officeRows", (names, home) => names.flatMap((name) => officeRows(place(name), place(home), Number(todayStr().slice(0, 4)))));
+  config.addFilter("clockValue", (p) => `${pad2(p.hour)}:${pad2(p.minute)}`);
 
   config.amendLibrary("md", (md) => {
     md.set({ html: false, linkify: true, typographer: true });

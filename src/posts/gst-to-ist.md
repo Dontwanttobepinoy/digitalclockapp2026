@@ -3,6 +3,7 @@ title: "GST to IST: Dubai to India Time, Plus Key Cities"
 description: "GST to IST is plus 1 hour 30 minutes all year. See the Dubai to India chart, Dubai's gap with Manila, London and New York, and the weekend mix-up to avoid."
 date: 2027-05-25
 category: "Timezones & DST"
+convert: ["Dubai", "India"]
 ctaLabel: "Compare Dubai and Mumbai"
 ctaUrl: "/time-zone-converter/"
 ---

@@ -1,0 +1,92 @@
+---
+layout: layouts/tool.njk
+permalink: /overtime-calculator/
+script: overtime
+seoTitle: "Overtime Calculator: Time and a Half & Double Time Pay"
+title: Overtime calculator for time and a half and double time
+heading: Overtime calculator
+appName: DigitalClockApp overtime calculator
+description: Work out overtime pay at time and a half or double time. Type your hourly rate and hours to see your overtime rate, overtime pay and total. Free, no sign-up.
+lede: See what an overtime hour is worth, and what the whole week pays.
+appCategory: BusinessApplication
+features: ["Time and a half, double time, or any other rate", "Overtime rate, overtime pay and total pay", "Hours as 5, 5.5 or 5:30", "25 currencies", "Chart of common hourly rates"]
+guides: [minutes-to-decimal-hours, philippine-holidays-2027, us-federal-holidays-2027, calculate-hours-worked-past-midnight, night-shift-daylight-saving-hours, freelance-hourly-rate]
+---
+<section class="card ot" id="ot" aria-label="Overtime calculator">
+  <div class="ot-form">
+    <div class="field-row">
+      <label class="field">Hourly rate <input type="text" inputmode="decimal" id="ot-rate" value="20" maxlength="12" autocomplete="off"></label>
+      <label class="field">Currency <select id="ot-currency"><option>USD</option></select></label>
+    </div>
+    <div class="field-row">
+      <label class="field">Regular hours <input type="text" inputmode="decimal" id="ot-regular" value="40" maxlength="8" autocomplete="off"></label>
+      <label class="field">Overtime hours <input type="text" inputmode="decimal" id="ot-over" value="5" maxlength="8" autocomplete="off"></label>
+    </div>
+    <label class="field">Overtime pays <select id="ot-times">
+      <option value="1.5" selected>Time and a half (1.5 times)</option>
+      <option value="2">Double time (2 times)</option>
+      <option value="2.5">Double time and a half (2.5 times)</option>
+      <option value="1.25">Philippines, ordinary day (1.25 times)</option>
+      <option value="own">Another rate</option>
+    </select></label>
+    <label class="field" id="ot-own-wrap" hidden>Times your normal rate <input type="text" inputmode="decimal" id="ot-own" value="1.75" maxlength="6" autocomplete="off"></label>
+    <p class="form-error" id="ot-error" role="alert"></p>
+  </div>
+  <div class="ot-result">
+    <h2>Your overtime rate</h2>
+    <p class="ot-big num"><strong id="ot-r-rate">$30.00</strong> an hour</p>
+    <dl class="num">
+      <div><dt id="ot-t-regular">Regular pay, 40 hours</dt><dd id="ot-r-regular">$800.00</dd></div>
+      <div><dt id="ot-t-over">Overtime pay, 5 hours</dt><dd id="ot-r-over">$150.00</dd></div>
+      <div><dt>Total before tax</dt><dd id="ot-r-total">$950.00</dd></div>
+    </dl>
+    <p id="ot-extra">Overtime adds $50.00 on top of your normal rate.</p>
+    <p class="sr-only" id="ot-say" aria-live="polite"></p>
+  </div>
+</section>
+
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>How to calculate time and a half</h2>
+    <p><strong>Time and a half is your normal hourly rate times 1.5.</strong> At $20 an hour, it is $30. Double time is your rate times 2, so it is $40.</p>
+    <p>For a whole week:</p>
+    <ol>
+      <li><strong>Find your overtime rate.</strong> $20 times 1.5 is $30.</li>
+      <li><strong>Multiply it by your overtime hours.</strong> 5 hours at $30 is $150.</li>
+      <li><strong>Add your regular pay.</strong> 40 hours at $20 is $800, so the week pays $950 before tax.</li>
+    </ol>
+    <p>Not sure how many of your hours are overtime? Type your start and finish times into the <a href="/work-hours-calculator/">work hours calculator</a>. It adds up the week and splits the overtime for you.</p>
+
+    <h2>Time and a half chart</h2>
+    <p>Find your hourly rate, then read across.</p>
+    <div class="table-scroll"><table class="mini">
+      <thead><tr>{% for i in [1, 2] %}<th scope="col">Rate</th><th scope="col">Time and a half</th><th scope="col">Double time</th>{% endfor %}</tr></thead>
+      <tbody class="num">
+        {% for r in range(10, 23) %}<tr>{% for n in [r, r + 13] %}<td><strong>${{ n }}</strong></td><td>${{ (n * 1.5) | fixed }}</td><td>${{ (n * 2) | fixed }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+
+    <h2>When do you get overtime pay?</h2>
+    <ul>
+      <li><strong>United States:</strong> after 40 hours in a workweek, at 1.5 times your regular rate or more (<a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" rel="noopener">US Department of Labor</a>). Some states add to that. California also counts the hours after 8 in a day, and pays double time after 12 (<a href="https://www.dir.ca.gov/dlse/faq_overtime.htm" rel="noopener">State of California</a>).</li>
+      <li><strong>Philippines:</strong> after 8 hours in a day. On an ordinary day, overtime pays at least 25% more, so an hour worth ₱100 pays ₱125. On a rest day or holiday it is 30% on top of that day's rate (<a href="https://laborlaw.ph/overtime-pay/" rel="noopener">Labor Law PH</a>).</li>
+      <li><strong>United Kingdom:</strong> when your contract says so. The law sets no extra rate, but your average pay must not fall below the minimum wage (<a href="https://www.gov.uk/overtime-your-rights" rel="noopener">GOV.UK</a>).</li>
+    </ul>
+    <p>Some jobs, contracts and unions have their own rules, so check yours before you rely on a figure.</p>
+
+    <h2>Common questions</h2>
+    <h3>What is time and a half for $15 an hour?</h3>
+    <p>$22.50. Half of $15 is $7.50, and $15 plus $7.50 is $22.50. That shortcut works for any rate: add half of it to itself.</p>
+    <h3>Is double time required by law?</h3>
+    <p>Not by US federal law. The Department of Labor calls it <a href="https://www.dol.gov/agencies/whd/flsa/faq" rel="noopener">a matter of agreement</a> between you and your employer. California is different: it requires double time after 12 hours in a day.</p>
+    <h3>Do I get time and a half on holidays?</h3>
+    <p>In the US, only if your employer or contract offers it, or if the holiday hours take you past 40 that week. Federal law <a href="https://www.dol.gov/agencies/whd/overtime" rel="noopener">does not ask for extra pay</a> on holidays or weekends by themselves.</p>
+    <h3>Is there really no tax on overtime?</h3>
+    <p>Part of it. For 2025 to 2028, US workers can deduct the extra part of overtime pay from their federal taxable income, up to $12,500 a year, or $25,000 on a joint return (<a href="https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors" rel="noopener">IRS</a>). The extra part is the “half” in time and a half. In the example above that is $50 of the $150. The deduction gets smaller above $150,000 of income, or $300,000 for joint returns.</p>
+    <h3>How do I work out overtime on a salary?</h3>
+    <p>Divide your weekly pay by the hours it covers. $1,000 for 40 hours is $25 an hour, so time and a half is $37.50. Many salaried jobs do not get overtime by law, so ask before you count on it.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

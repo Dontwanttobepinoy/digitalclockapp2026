@@ -3,6 +3,7 @@ title: "GMT to EST: Convert UK Time to US Eastern Time"
 description: "GMT to EST is minus 5 hours. See the chart, why the UK and New York are sometimes only 4 hours apart, and the exact weeks it happens in 2027."
 date: 2027-02-09
 category: "Timezones & DST"
+convert: ["London", "New York"]
 ctaLabel: "Compare London and New York"
 ctaUrl: "/time-zone-converter/"
 ---

@@ -1,10 +1,11 @@
 ---
 title: "Minutes to Decimal Hours: Chart for Timesheets"
 description: "Convert minutes to decimal hours with a simple chart. Learn why 1 hour 30 minutes is 1.5 and not 1.30, plus the formula for Excel and Google Sheets."
-date: 2027-02-16
+date: 2026-12-24
 category: "Freelancing"
-ctaLabel: "Let the tracker do the maths"
-ctaUrl: "/time-tracker/"
+convert: minutes
+ctaLabel: "Add up your whole week"
+ctaUrl: "/work-hours-calculator/"
 ---
 
 To turn minutes into decimal hours, **divide the minutes by 60**. So 15 minutes is 0.25, 30 minutes is 0.5 and 45 minutes is 0.75. A shift of 7 hours 45 minutes is 7.75 hours on an invoice.
@@ -46,4 +47,4 @@ If you round, say so before you start and round the same way for every entry. In
 
 Quarter hours are the ones to remember: 0.25, 0.5, 0.75. If the minutes on your timesheet are past the half hour, the decimal must be above 0.5. When it is not, something was typed as minutes.
 
-Or skip the maths. The [time tracker](/time-tracker/) shows decimal hours and can round to 5, 6, 15 or 30 minutes. For what else belongs in the log, read [how to track billable hours](/blog/how-to-track-billable-hours/).
+Or skip the maths. Type your start, finish and break times into the [work hours calculator](/work-hours-calculator/) and it gives the week in hours and minutes and as a decimal. If you would rather press a button when you start and stop, the [time tracker](/time-tracker/) does the same and can round to 5, 6, 15 or 30 minutes.
