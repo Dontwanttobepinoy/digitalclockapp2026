@@ -36,12 +36,21 @@ Article text. Start with the answer, no H1.
 
 ## Writing rules
 
-- Answer the question in the first two sentences. 700 to 1,500 words, only as long as is useful.
+- Answer the question in the first two sentences. 400 to 800 words is plenty. Longer only when the topic needs it.
 - `##` for sections, `###` below. Use the words people search for where they fit naturally. Never stuff keywords.
-- Link to at least one tool on this site and one related post, using descriptive link text.
+- Link to at least one tool on this site and one related post, using descriptive link text. Only link to posts dated the same day or earlier: `npm run check` stops anything else.
 - Write from facts. Check dates, time zone rules, laws, prices and statistics, and link the source. Never invent numbers, quotes, reviews or personal experience.
 - Plain English. Many readers are freelancers working in a second language.
 - If the user pastes an article, keep their words. Fix structure and typos, and list any claims you could not verify.
+
+## Strategy (set by the owner)
+
+- Two posts a week, on Tuesday and Thursday.
+- Each post answers a search people already make, solves a problem or tells a true story. Cover what, why, when and how, with headings written as questions where natural.
+- Mix: time conversions ("EST to IST"), holiday calendars by country, freelancer time problems, everyday time questions. Keep conversions to about a third, each with its own useful angle. Google treats a page for every variation as spam.
+- Link out to good sources and to other tools, including competitors such as World Time Buddy and time-time.net, where it helps the reader. Comparisons must say that we make one of the tools, be fair, and state only what can be checked.
+- Work out time tables with code, never by hand. Say when a holiday depends on the moon or is not confirmed.
+- Examples and made-up people must be called examples.
 
 ## Several scheduled posts
 

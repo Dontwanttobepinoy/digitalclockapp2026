@@ -127,6 +127,7 @@ export default function (config) {
 
   config.amendLibrary("md", (md) => {
     md.set({ html: false, linkify: true, typographer: true });
+    md.linkify.set({ fuzzyLink: false, fuzzyEmail: false }); // only full https:// addresses become links
     md.core.ruler.push("dca_headings", (state) => {
       const used = new Set();
       state.tokens.forEach((t, i) => {

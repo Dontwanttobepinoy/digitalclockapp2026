@@ -19,7 +19,7 @@ body:
   - type: dropdown
     attributes:
       label: Topic
-      options: ["Timezones & DST", "Remote Work", "Productivity", "Freelancing"]
+      options: ["Timezones & DST", "Remote Work", "Productivity", "Freelancing", "Holidays"]
     validations: { required: true }
   - type: input
     attributes:
