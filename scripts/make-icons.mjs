@@ -6,9 +6,12 @@ import sharp from "sharp";
 const dir = fileURLToPath(new URL("../src/assets/brand/", import.meta.url));
 const logo = [`${dir}logo.svg`, `${dir}logo.png`].find(existsSync);
 if (!logo) throw new Error("Put logo.svg or logo.png in src/assets/brand/ first.");
-const BACKGROUND = "#1e2658"; // behind the logo on phone home screens
+const BACKGROUND = "#9fcdfa"; // behind the logo on phone home screens
 
-const png = (size) => sharp(logo, { density: 600 }).resize(size, size, { fit: "contain", background: "#0000" }).png({ compressionLevel: 9 }).toBuffer();
+// Browser tabs are tiny, so they use a simpler drawing when there is one.
+const small = existsSync(`${dir}favicon.svg`) ? `${dir}favicon.svg` : logo;
+
+const png = (size, file = logo) => sharp(file, { density: 600 }).resize(size, size, { fit: "contain", background: "#0000" }).png({ compressionLevel: 9 }).toBuffer();
 const padded = async (size, share) => {
   const inner = await png(Math.round(size * share));
   return sharp({ create: { width: size, height: size, channels: 4, background: BACKGROUND } }).composite([{ input: inner }]).png({ compressionLevel: 9 }).toBuffer();
@@ -23,7 +26,7 @@ const ico = (data, size) => {
   return Buffer.concat([head, data]);
 };
 
-writeFileSync(`${dir}favicon.ico`, ico(await png(32), 32));
+writeFileSync(`${dir}favicon.ico`, ico(await png(32, small), 32));
 writeFileSync(`${dir}icon-192.png`, await png(192));
 writeFileSync(`${dir}icon-512.png`, await png(512));
 writeFileSync(`${dir}apple-touch-icon.png`, await padded(180, 0.86));
@@ -37,7 +40,7 @@ try {
   const data = (file, type) => `data:${type};base64,${readFileSync(file).toString("base64")}`;
   const font = data(fileURLToPath(new URL("../src/assets/fonts/archivo.woff2", import.meta.url)), "font/woff2");
   const html = readFileSync(new URL("./og-image.html", import.meta.url), "utf8")
-    .replace("{{font}}", font).replace("{{logo}}", data(logo, logo.endsWith("svg") ? "image/svg+xml" : "image/png"));
+    .replace("{{font}}", font).replaceAll("{{logo}}", data(logo, logo.endsWith("svg") ? "image/svg+xml" : "image/png"));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.setContent(html);
