@@ -1,0 +1,19 @@
+{
+  "New York": { "zone": "America/New_York", "short": ["EST", "EDT"] },
+  "Chicago": { "zone": "America/Chicago", "short": ["CST", "CDT"] },
+  "Denver": { "zone": "America/Denver", "short": ["MST", "MDT"] },
+  "Los Angeles": { "zone": "America/Los_Angeles", "short": ["PST", "PDT"] },
+  "Honolulu": { "zone": "Pacific/Honolulu", "short": ["HST"] },
+  "UTC": { "zone": "UTC", "short": ["UTC"] },
+  "London": { "zone": "Europe/London", "short": ["GMT", "BST"] },
+  "Berlin": { "zone": "Europe/Berlin", "short": ["CET", "CEST"] },
+  "Riyadh": { "zone": "Asia/Riyadh", "short": ["AST"] },
+  "Dubai": { "zone": "Asia/Dubai", "short": ["GST"] },
+  "India": { "zone": "Asia/Kolkata", "short": ["IST"] },
+  "Singapore": { "zone": "Asia/Singapore", "short": ["SGT"] },
+  "Hong Kong": { "zone": "Asia/Hong_Kong", "short": ["HKT"] },
+  "Manila": { "zone": "Asia/Manila", "short": ["PHT"] },
+  "Tokyo": { "zone": "Asia/Tokyo", "short": ["JST"] },
+  "Sydney": { "zone": "Australia/Sydney", "short": ["AEST", "AEDT"] },
+  "Auckland": { "zone": "Pacific/Auckland", "short": ["NZST", "NZDT"] }
+}

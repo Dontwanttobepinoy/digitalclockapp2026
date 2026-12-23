@@ -1,0 +1,72 @@
+---
+layout: layouts/tool.njk
+permalink: /philippine-time-converter/
+script: philippine
+headInclude: manila-clock.njk
+seoTitle: "Philippine Time Converter: EST, PST, CST & UTC to PHT"
+title: Philippine time now, and a converter for US, UK and other time zones
+heading: Philippine time converter
+appName: DigitalClockApp Philippine time converter
+description: See the time in the Philippines now and convert it from US Eastern, Central or Pacific time, the UK, Dubai, Australia and more. Daylight saving is handled.
+features: ["Philippine time now", "Converts both ways, for any date", "US, UK, Europe, Middle East, Asia and Australia", "Daylight saving time handled", "Office hours of each place in Philippine time"]
+guides: [philippine-holidays-2027, est-to-philippine-time, pst-to-philippine-time, night-shift-daylight-saving-hours, late-night-client-calls, sydney-to-philippine-time, job-interview-in-another-time-zone]
+groups:
+  - ["US and Canada", [["New York", "Eastern"], ["Chicago", "Central"], ["Denver", "Mountain"], ["Los Angeles", "Pacific"], ["Honolulu", "Hawaii"]]]
+  - ["Europe", [["London", "UK"], ["Berlin", "Central Europe"]]]
+  - ["Middle East and Asia", [["Riyadh", "Saudi Arabia"], ["Dubai", "UAE"], ["India", ""], ["Singapore", ""], ["Hong Kong", ""], ["Tokyo", "Japan"]]]
+  - ["Australia and New Zealand", [["Sydney", ""], ["Auckland", ""]]]
+  - ["World standard", [["UTC", ""]]]
+---
+{% set pair = ["New York", "Manila"] | pair %}
+<div class="card ph-tool">
+  <label class="field">Compare the Philippines with
+    <select id="ph-from">{% for group in groups %}<optgroup label="{{ group[0] }}">{% for item in group[1] %}{% set p = places[item[0]] %}<option value="{{ item[0] }}" data-zone="{{ p.zone }}" data-short="{{ p.short }}">{{ item[0] }}{% if item[1] %}, {{ item[1] }}{% endif %}{% if p.short[0] != item[0] %} ({{ p.short | join("/") }}){% endif %}</option>{% endfor %}</optgroup>{% endfor %}</select>
+  </label>
+  {% include "pair.njk" %}
+</div>
+
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>How many hours ahead is the Philippines?</h2>
+    <p><strong>The Philippines is 13 hours ahead of New York in winter and 12 hours ahead in summer.</strong> It is 16 hours ahead of Los Angeles in winter and 15 in summer. So 9:00 am EST is 10:00 pm in Manila, and 9:00 am PST is 1:00 am the next day.</p>
+    <p>The whole country uses one time zone, 8 hours ahead of UTC, and never changes its clocks. The gap only moves when the other place changes its own.</p>
+
+    <h2>Office hours in Philippine time</h2>
+    <p>What a 9 to 5 day abroad looks like on a clock in Manila. Useful before you accept a shift, or offer one.</p>
+    <div class="table-scroll"><table class="office">
+      <thead><tr><th scope="col">Where</th><th scope="col">The Philippines is</th><th scope="col">9 am to 5 pm there</th></tr></thead>
+      <tbody class="num">
+        {% for row in ["New York", "Chicago", "Denver", "Los Angeles", "London", "Berlin", "Riyadh", "Dubai", "India", "Singapore", "Tokyo", "Sydney", "Auckland", "UTC"] | officeRows("Manila") %}<tr><td><strong>{{ row.name }}</strong>{% if row.letters != row.name %} {{ row.letters }}{% endif %}<span>{{ row.when }}</span></td><td>{{ row.gap }}</td><td>{{ row.from }} to {{ row.to }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+
+    <h2>When does the difference change next?</h2>
+    <ul>
+      {% for name in ["New York", "London", "Sydney"] %}{% set next = [name, "Manila"] | pair %}<li>{{ next.view.gapLine }}</li>
+      {% endfor %}
+    </ul>
+    <p>The rest of the US and Canada changes on the same day as New York, apart from places that never do, such as Hawaii and most of Arizona. If your shift follows a US or UK office, your own hours move by one that week.</p>
+
+    <h2>A good time to call the Philippines</h2>
+    <ul>
+      <li><strong>From New York:</strong> 7 to 9 pm. It is the next morning in Manila, 8 to 10 am in winter and 7 to 9 am in summer.</li>
+      <li><strong>From Los Angeles:</strong> 5 to 8 pm. That is 9 am to noon the next day, or an hour earlier in summer.</li>
+      <li><strong>From London:</strong> 10 am to 1 pm. It is early evening in Manila.</li>
+      <li><strong>From Dubai:</strong> 2 to 5 pm, which is 6 to 9 pm in Manila all year.</li>
+    </ul>
+    <p>For more people or more cities, line everyone up in the <a href="/time-zone-converter/">time zone converter</a> and share the hour that works.</p>
+
+    <h2>Common questions</h2>
+    <h3>Does the Philippines have daylight saving time?</h3>
+    <p>No. The clocks stay the same all year. The country last used daylight saving time <a href="https://www.timeanddate.com/time/change/philippines" rel="noopener">in 1990</a>.</p>
+    <h3>Is it PST or PHT?</h3>
+    <p>The official name is Philippine Standard Time, and <a href="https://lawphil.net/statutes/repacts/ra2013/ra_10535_2013.html" rel="noopener">the law shortens it to PST</a>. In the US, PST means Pacific Standard Time, which is 16 hours behind. In a message to someone abroad, write PHT or “Manila time” and nobody has to guess.</p>
+    <h3>Which places share the same time as the Philippines?</h3>
+    <p>Singapore, Malaysia, Hong Kong, Taiwan, mainland China and Western Australia are all on UTC+8 too.</p>
+    <h3>What is 9 am EST in Philippine time?</h3>
+    <p>10:00 pm the same day. Between March and November the US East Coast is on daylight time (EDT), and 9:00 am there is 9:00 pm in Manila.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

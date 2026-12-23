@@ -1,20 +1,21 @@
 import { $, h, toast, download, copyText, track } from "../lib/dom.js";
-import { KEYS, getCities, saveCities, getFormat, onOtherTab } from "../lib/store.js";
-import { searchCities, searchOnline } from "../lib/cities.js";
+import { KEYS, load, getCities, getHome, saveCities, getFormat, onOtherTab, deviceZone } from "../lib/store.js";
+import { searchCities, searchOnline, regionOf } from "../lib/cities.js";
 import {
   MONTH_SHORT, MONTH_LONG, WEEKDAY_SHORT, zonedParts, slotToEpoch, offsetMinutes, relativeLabel, clockTime,
-  shortDate, longDate, slotDuration, shiftDate, parseDate, isRealDate, isValidZone, pad2, dateStr, hourKind } from "../lib/time.js";
-import { parseCityParam, cityParam, icsEvent, utcStamp } from "../lib/share.js";
+  shortDate, longDate, slotDuration, shiftDate, parseDate, isRealDate, isValidZone, pad2, dateStr, hourKind, sameZone, zoneName } from "../lib/time.js";
+import { parseCityParam, cityParam, readableQuery, icsEvent, utcStamp } from "../lib/share.js";
 
 const SLOTS = 48;
 const narrow = matchMedia("(max-width: 1023px)");
 const rowsEl = $("rows");
 
 const params = new URLSearchParams(location.search);
-const sharedCities = parseCityParam(params.get("z"), isValidZone);
+const sharedCities = parseCityParam(params.get("z"), isValidZone)?.map((c) => ({ ...c, region: c.region || regionOf(c.name, c.zone) }));
 const view = {
   cities: sharedCities || getCities(),
   shared: Boolean(sharedCities), // viewing someone's link: do not touch the visitor's own list
+  link: null,     // the moment in that link, and the reader's own city: { from, to, me }
   date: "",
   sel: null,      // { start, end } in half-hour slots, inclusive
   anchor: null,   // first tap of a two-tap selection
@@ -33,7 +34,19 @@ view.date = isRealDate(params.get("date")) ? params.get("date") : today();
 {
   const start = Number(params.get("start") ?? NaN);
   const dur = Number(params.get("dur") ?? NaN);
-  if (Number.isInteger(start) && Number.isInteger(dur) && start >= 0 && start < SLOTS && dur >= 1) view.sel = { start, end: Math.min(SLOTS - 1, start + dur - 1) };
+  if (Number.isInteger(start) && Number.isInteger(dur) && start >= 0 && start < SLOTS && dur >= 1) view.sel = { start, end: start + Math.min(SLOTS, dur) - 1 };
+}
+// Someone who opens a meeting link wants to know when it is for them, so their own city joins the list.
+if (view.shared && view.sel) {
+  const zone = deviceZone();
+  const home = getHome();
+  let me = view.cities.find((c) => sameZone(c.zone, zone));
+  if (!me) {
+    me = { ...(sameZone(home.zone, zone) ? home : { name: zoneName(zone), zone }) };
+    me.region = regionOf(me.name, zone) || me.region || "";
+    view.cities.splice(1, 0, me);
+  }
+  view.link = { ...selTimes(), me };
 }
 
 /* ---------- Rows ---------- */
@@ -66,7 +79,7 @@ function buildRow(city, i, columns) {
   const place = [city.region, city.zone.replace(/_/g, " ")].filter(Boolean).join(", ");
   return h("article", { class: "city-row", data: { row: String(i) }, "aria-label": city.name },
     h("div", { class: "city-meta" },
-      h("div", { class: "city-id" }, h("h2", {}, city.name, " ", h("span", { class: "offset num" })), h("p", { title: place }, place)),
+      h("div", { class: "city-id" }, h("h2", {}, city.name, " ", city === view.link?.me ? [h("span", { class: "you-tag" }, "You"), " "] : null, h("span", { class: "offset num" })), h("p", { title: place }, place)),
       h("p", { class: "city-now" }, h("strong", { class: "num city-time" }), h("span", { class: "city-date" })),
       h("div", { class: "city-actions" },
         i === 0 ? h("span", { class: "home-tag" }, "Home city") : action("Set as home", "Set as home city", false, () => setHome(i)),
@@ -238,48 +251,66 @@ rowsEl.addEventListener("keydown", (e) => {
   }
   if (!step) return;
   const { start, end } = view.sel;
-  if (e.shiftKey) { if (end + step >= start && end + step < SLOTS) select({ start, end: end + step }); }
-  else if (start + step >= 0 && end + step < SLOTS) select({ start: start + step, end: end + step });
+  const fits = step < 0 || end + step < SLOTS;
+  if (e.shiftKey) { if (end + step >= start && fits) select({ start, end: end + step }); }
+  else if (start + step >= 0 && fits) select({ start: start + step, end: end + step });
 });
 
 /* ---------- City list ---------- */
-function citiesChanged(resetDate) {
+/** Changes the list. When another city ends up on top, the picked slot stays the same moment. */
+function changeCities(change) {
+  const home = view.cities[0], at = view.sel && selTimes(), onToday = view.date === today();
+  change();
+  if (view.cities[0] !== home) {
+    if (at) {
+      const p = zonedParts(at.from, homeZone());
+      const start = Math.floor((p.hour * 60 + p.minute) / 30);
+      view.date = p.dateStr;
+      view.sel = { start, end: start + Math.round((at.to - at.from) / 1800000) - 1 };
+    } else if (onToday) view.date = today();
+  }
   persist();
-  if (resetDate) view.date = today();
   renderDates();
   renderRows();
   renderSelection();
 }
+const moveCity = (from, to) => changeCities(() => { const [c] = view.cities.splice(from, 1); view.cities.splice(to, 0, c); });
 function setHome(i) {
-  const [c] = view.cities.splice(i, 1);
-  view.cities.unshift(c);
-  citiesChanged(true);
-  toast(`${c.name} is now your home city.`);
+  moveCity(i, 0);
+  toast(`${view.cities[0].name} is now your home city.`);
 }
-function move(i, by) {
-  const [c] = view.cities.splice(i, 1);
-  view.cities.splice(i + by, 0, c);
-  citiesChanged(false);
-}
+const move = (i, by) => moveCity(i, i + by);
 function removeCity(i) {
-  const [c] = view.cities.splice(i, 1);
-  citiesChanged(false);
-  toast(`Removed ${c.name}.`, { label: "Undo", run: () => { view.cities.splice(i, 0, c); citiesChanged(false); } });
+  const c = view.cities[i];
+  changeCities(() => view.cities.splice(i, 1));
+  toast(`Removed ${c.name}.`, { label: "Undo", run: () => changeCities(() => view.cities.splice(i, 0, c)) });
 }
 function addCity(c) {
   if (view.cities.some((x) => x.name.toLowerCase() === c.name.toLowerCase() && x.zone === c.zone)) return toast(`${c.name} is already in your list.`);
-  view.cities.push({ name: c.name, region: c.region || "", zone: c.zone });
-  citiesChanged(false);
+  changeCities(() => view.cities.push({ name: c.name, region: c.region || "", zone: c.zone }));
   rowsEl.querySelector(".city-row:last-of-type").classList.add("just-added");
   toast(`Added ${c.name}.`);
   track("city_added");
 }
-$("shared-note").hidden = !view.shared;
+/** Tells the reader of a link when the meeting is for them. */
+function renderNote() {
+  document.documentElement.toggleAttribute("data-shared", view.shared);
+  if (!view.shared) return;
+  const l = view.link;
+  $("shared-info").textContent = l ? `That is ${l.me.name} time, going by your device. Your own cities are untouched.` : "Your own cities are untouched.";
+  if (!l) { $("shared-time").textContent = "These cities came with the link."; return; }
+  const a = zonedParts(l.from, l.me.zone), b = zonedParts(l.to, l.me.zone);
+  $("shared-time").textContent = `${l.to < Date.now() ? "This has passed. For you it was" : "For you:"} ${shortDate(a)}, ${time(a)} \u2013 ${a.dateStr === b.dateStr ? "" : `${shortDate(b)}, `}${time(b)}`;
+}
 $("shared-keep").addEventListener("click", () => {
-  view.shared = false;
-  persist();
-  $("shared-note").hidden = true;
-  toast("Saved as your cities.");
+  const mine = load(KEYS.cities, null) ? getCities() : [view.link?.me || getHome()];
+  changeCities(() => {
+    view.shared = false;
+    view.link = null;
+    view.cities = [...mine, ...view.cities.filter((c) => !mine.some((m) => m.name === c.name && sameZone(m.zone, c.zone)))];
+  });
+  renderNote();
+  toast("Added to your cities.");
 });
 $("shared-back").addEventListener("click", () => { location.href = location.pathname; });
 
@@ -415,27 +446,24 @@ function breakdown() {
     return `${c.name}: ${shortDate(a)}, ${time(a)} - ${time(b)}${a.dateStr !== b.dateStr ? ` (${shortDate(b)})` : ""} (${c.zone})`;
   })].join("\n");
 }
+const link = () => `${location.origin}${location.pathname}?${readableQuery({ z: cityParam(view.cities), date: view.date, start: view.sel.start, dur: view.sel.end - view.sel.start + 1 })}`;
+const invite = () => `${breakdown()}\n\nSee it in your own time zone: ${link()}`;
 const copied = (ok, msg) => toast(ok ? msg : "Could not copy. Your browser blocked it.");
-$("ex-copy").addEventListener("click", async () => { copied(await copyText(breakdown()), "Times copied."); track("slot_export", { format: "copy" }); });
+$("ex-copy").addEventListener("click", async () => { copied(await copyText(invite()), "Times copied."); track("slot_export", { format: "copy" }); });
 $("ex-link").addEventListener("click", async () => {
-  const url = new URL(location.origin + location.pathname);
-  url.searchParams.set("z", cityParam(view.cities));
-  url.searchParams.set("date", view.date);
-  url.searchParams.set("start", view.sel.start);
-  url.searchParams.set("dur", view.sel.end - view.sel.start + 1);
-  copied(await copyText(url.href), "Link copied. It opens with this slot and these cities.");
+  copied(await copyText(link()), "Link copied. Everyone who opens it sees their own time.");
   track("slot_export", { format: "link" });
 });
 $("ex-gcal").addEventListener("click", () => {
   const { from, to } = selTimes();
   const url = new URL("https://calendar.google.com/calendar/render");
-  url.search = new URLSearchParams({ action: "TEMPLATE", text: "Team sync", dates: `${utcStamp(from)}/${utcStamp(to)}`, details: breakdown() });
+  url.search = new URLSearchParams({ action: "TEMPLATE", text: "Team sync", dates: `${utcStamp(from)}/${utcStamp(to)}`, details: invite() });
   window.open(url.href, "_blank", "noopener,noreferrer");
   track("slot_export", { format: "google" });
 });
 $("ex-ics").addEventListener("click", () => {
   const { from, to } = selTimes();
-  download(`meeting-${view.date}.ics`, icsEvent({ from, to, title: "Team sync", details: breakdown() }), "text/calendar;charset=utf-8");
+  download(`meeting-${view.date}.ics`, icsEvent({ from, to, title: "Team sync", details: invite() }), "text/calendar;charset=utf-8");
   toast("Calendar file downloaded.");
   track("slot_export", { format: "ics" });
 });
@@ -454,9 +482,10 @@ function refresh() {
   renderLayers();
   renderReadouts();
 }
-window.addEventListener("dca:format", () => { renderRows(); renderSelection(); });
+window.addEventListener("dca:format", () => { renderRows(); renderSelection(); renderNote(); });
 narrow.addEventListener("change", () => { renderRows(); renderSelection(); });
 onOtherTab(KEYS.cities, () => { if (!view.shared) { view.cities = getCities(); renderDates(); renderRows(); renderSelection(); } });
+renderNote();
 renderDates();
 renderRows();
 renderSelection();

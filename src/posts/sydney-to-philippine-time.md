@@ -3,6 +3,7 @@ title: "Sydney to Philippine Time: AEST and AEDT Explained"
 description: "Sydney is 2 hours ahead of Manila on AEST and 3 hours on AEDT. The clock changes on April 4, 2027, so here is the chart and what it does to your shift."
 date: 2027-04-01
 category: "Timezones & DST"
+convert: ["Sydney", "Manila"]
 ctaLabel: "Compare Sydney and Manila"
 ctaUrl: "/time-zone-converter/"
 ---

@@ -3,6 +3,7 @@ title: "IST to UK Time: India to London, GMT and BST"
 description: "India is 4 hours 30 minutes ahead of the UK in summer and 5:30 in winter. See the chart, the long daily overlap, and how to plan a shift for UK clients."
 date: 2027-05-13
 category: "Timezones & DST"
+convert: ["India", "London"]
 ctaLabel: "Compare India and London"
 ctaUrl: "/time-zone-converter/"
 ---

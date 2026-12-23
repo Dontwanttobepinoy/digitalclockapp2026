@@ -3,6 +3,7 @@ title: "UTC vs GMT: The Difference, and the Day With Two Noons"
 description: "UTC and GMT show the same time, but they are not the same thing. The short answer, which one to write, and the story of how railways gave us time zones."
 date: 2027-06-01
 category: "Timezones & DST"
+convert: ["UTC", "London"]
 ctaLabel: "Add UTC to your cities"
 ctaUrl: "/time-zone-converter/"
 ---

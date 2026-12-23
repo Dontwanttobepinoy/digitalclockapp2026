@@ -3,6 +3,7 @@ title: "EST to Philippine Time: Chart, Shifts and Call Times"
 description: "EST to Philippine time is plus 13 hours, and EDT is plus 12. See the chart, what a 9-to-5 US shift looks like in Manila, and the dates your schedule moves."
 date: 2027-01-26
 category: "Timezones & DST"
+convert: ["New York", "Manila"]
 ctaLabel: "Compare New York and Manila"
 ctaUrl: "/time-zone-converter/"
 ---

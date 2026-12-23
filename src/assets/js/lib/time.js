@@ -28,6 +28,16 @@ export function isValidZone(zone) {
   try { partsFormatter(zone); return true; } catch { return false; }
 }
 
+/** True when two names mean the same zone. Some browsers still say Asia/Calcutta for Asia/Kolkata. */
+export const sameZone = (a, b) => a === b || partsFormatter(a).resolvedOptions().timeZone === partsFormatter(b).resolvedOptions().timeZone;
+
+const NEW_SPELLING = { Calcutta: "Kolkata", Katmandu: "Kathmandu", Saigon: "Ho Chi Minh City", "Ho Chi Minh": "Ho Chi Minh City", Rangoon: "Yangon", Kiev: "Kyiv", Dacca: "Dhaka", Macao: "Macau", Godthab: "Nuuk" };
+/** The city in a zone's name: America/New_York becomes New York. */
+export function zoneName(zone) {
+  const name = zone.split("/").pop().replace(/_/g, " ");
+  return NEW_SPELLING[name] || name;
+}
+
 export function parseDate(str) {
   const [year, month, day] = String(str).split("-").map(Number);
   return { year, month, day };
@@ -59,19 +69,22 @@ export function zonedParts(epochMs, timeZone) {
   };
 }
 
-/** The instant when a half-hour slot (0 to 48) starts on a date in the home zone. */
-export function slotToEpoch(date, slot, homeZone) {
+/** The instant when a clock in a zone shows this date and these minutes after midnight. */
+export function wallToEpoch(date, minutes, timeZone) {
   const { year, month, day } = parseDate(date);
-  const target = Date.UTC(year, month - 1, day, 0, slot * 30);
+  const target = Date.UTC(year, month - 1, day, 0, minutes);
   let guess = target;
   for (let i = 0; i < 4; i += 1) {
-    const z = zonedParts(guess, homeZone);
+    const z = zonedParts(guess, timeZone);
     const diff = target - Date.UTC(z.year, z.month - 1, z.day, z.hour, z.minute);
     if (diff === 0) break;
     guess += diff;
   }
   return guess;
 }
+
+/** The instant when a half-hour slot (0 to 48, or past midnight) starts on a date in the home zone. */
+export const slotToEpoch = (date, slot, homeZone) => wallToEpoch(date, slot * 30, homeZone);
 
 export function offsetMinutes(epochMs, timeZone) {
   const z = zonedParts(epochMs, timeZone);
@@ -106,6 +119,13 @@ export const shortDate = (p) => `${WEEKDAY_SHORT[p.weekday]}, ${MONTH_SHORT[p.mo
 export function longDate(str) {
   const { year, month, day } = parseDate(str);
   return `${MONTH_SHORT[month - 1]} ${day}, ${year}`;
+}
+
+/** 90 becomes "1 hour 30 minutes". */
+export function durationText(minutes) {
+  const abs = Math.abs(minutes), h = Math.floor(abs / 60), m = abs % 60;
+  const part = (n, word) => n && `${n} ${word}${n === 1 ? "" : "s"}`;
+  return [part(h, "hour"), part(m, "minute")].filter(Boolean).join(" ") || "0 hours";
 }
 
 export function slotDuration(slots) {

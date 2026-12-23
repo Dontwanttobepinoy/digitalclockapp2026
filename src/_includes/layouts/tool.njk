@@ -26,6 +26,7 @@ overlap: true
   <div class="wrap tool-head">
     <h1>{{ heading or title }}</h1>
     {% if lede %}<p>{{ lede }}</p>{% endif %}
+    {% if headInclude %}{% include headInclude %}{% endif %}
   </div>
 </div>
 <div class="wrap page-body{% if overlap %} is-over{% endif %}">

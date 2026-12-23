@@ -1,7 +1,7 @@
 ---
 title: "Which Country Celebrates New Year First and Last?"
 description: "Kiribati reaches 2027 first, 26 hours before the last places on Earth. See the order country by country, in Manila and New York time, and the story behind it."
-date: 2026-12-31
+date: 2026-12-24
 category: "Timezones & DST"
 ctaLabel: "See the time anywhere right now"
 ctaUrl: "/time-zone-converter/"
@@ -38,7 +38,7 @@ ctaUrl: "/time-zone-converter/"
 | Hawaii | Jan 1, 6:00 pm | Jan 1, 5:00 am |
 | American Samoa | Jan 1, 7:00 pm | Jan 1, 6:00 am |
 
-If you have family or clients abroad, this is a handy way to send the greeting at the right moment instead of eight hours late.
+If you have family or clients abroad, this is a handy way to send the greeting at the right moment instead of eight hours late. To be sure of it, set the [alarm clock](/alarm-clock/) to 12:00 am in their city. It rings at their midnight, not yours.
 
 ## Why is Kiribati first?
 
@@ -66,6 +66,6 @@ The same thing happens every single day, just without fireworks. When a client i
 2. Name the city whose midnight counts.
 3. For anything important, avoid midnight and use 5:00 pm in a named city.
 
-You can line up any cities in the [time zone converter](/time-zone-converter/) to see where the date changes on each row. If you work with India, our [EST to IST guide](/blog/est-to-ist/) shows the times when one side is already in tomorrow.
+You can line up any cities in the [time zone converter](/time-zone-converter/) to see where the date changes on each row. Is your family or team in the Philippines? The [Philippine time converter](/philippine-time-converter/) shows the clock in Manila and the hour where you are.
 
 Happy New Year, whenever it reaches you.

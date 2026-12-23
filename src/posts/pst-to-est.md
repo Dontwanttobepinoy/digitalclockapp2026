@@ -3,6 +3,7 @@ title: "PST to EST: Time Difference, Chart and Meeting Tips"
 description: "PST to EST is plus 3 hours, all year for most of the US. See the chart, the Canadian exceptions new in 2026, and how to avoid the 3-hour deadline trap."
 date: 2027-01-14
 category: "Timezones & DST"
+convert: ["Los Angeles", "New York"]
 ctaLabel: "Compare Los Angeles and New York"
 ctaUrl: "/time-zone-converter/"
 ---

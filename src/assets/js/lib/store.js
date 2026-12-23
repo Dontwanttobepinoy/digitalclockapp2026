@@ -1,6 +1,6 @@
 // Everything the site remembers lives behind these functions.
 // A future sign-in can sync the same keys without changing the tools.
-import { isValidZone } from "./time.js";
+import { isValidZone, zoneName } from "./time.js";
 
 export const KEYS = {
   cities: "dca_saved_cities_v1",
@@ -44,7 +44,7 @@ export function setFormat(value) {
   window.dispatchEvent(new CustomEvent("dca:format"));
 }
 
-const deviceZone = () => {
+export const deviceZone = () => {
   const z = Intl.DateTimeFormat().resolvedOptions().timeZone;
   return isValidZone(z) ? z : "UTC";
 };
@@ -59,7 +59,7 @@ export function defaultCities() {
     { name: "Sydney", region: "Australia", zone: "Australia/Sydney" }
   ];
   const known = starters.find((c) => c.zone === zone);
-  const home = known || { name: zone.split("/").pop().replace(/_/g, " "), region: "Your time zone", zone };
+  const home = known || { name: zoneName(zone), region: "Your time zone", zone };
   return [home, ...starters.filter((c) => c !== known)].slice(0, 4);
 }
 

@@ -1,0 +1,17 @@
+<section class="card pair" id="decimal" aria-label="Minutes to decimal hours converter">
+  <div class="pair-sides">
+    <div class="pair-side pair-two">
+      <label for="dec-hours">Hours</label><label for="dec-minutes">Minutes</label>
+      <input type="text" inputmode="numeric" id="dec-hours" class="num" value="7" maxlength="6" autocomplete="off">
+      <input type="text" inputmode="numeric" id="dec-minutes" class="num" value="45" maxlength="6" autocomplete="off">
+    </div>
+    <span class="pair-is" aria-hidden="true">=</span>
+    <div class="pair-side">
+      <label for="dec-number">Decimal hours</label>
+      <input type="text" inputmode="decimal" id="dec-number" class="num" value="7.75" maxlength="8" autocomplete="off">
+    </div>
+  </div>
+  <p class="pair-say" id="dec-say" aria-live="polite">7 hours 45 minutes is 7.75 hours.</p>
+  <p class="pair-gap" id="dec-how">45 ÷ 60 = 0.75. It works both ways, so type in any box.</p>
+  <div class="pair-tools"><a class="btn" href="/work-hours-calculator/">Add up a whole week</a></div>
+</section>

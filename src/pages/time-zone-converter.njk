@@ -8,11 +8,21 @@ appName: DigitalClockApp time zone converter
 description: Compare time zones hour by hour, drag to pick a meeting time and share it by link, Google Calendar or .ics. Handles daylight saving time. Free, no sign-up.
 lede: Line up any cities, drag across the hours that work, then share the slot.
 features: ["30-minute time zone comparison", "Automatic daylight saving time", "Search by city, country or airport code", "Google Calendar and .ics export", "Shareable links"]
+guides: [est-to-ist, pst-to-est, daylight-saving-time-2027, us-europe-calls-one-hour-off-march, distributed-team-overlap, utc-to-est, pst-to-ist, job-interview-in-another-time-zone, calendar-invite-wrong-time]
 ---
 <section class="card converter" aria-label="Time zone comparison">
-  <div id="shared-note" class="notice shared-note" hidden>
-    <span>You opened a shared time. Your own saved cities are untouched.</span>
-    <span class="btn-row"><button type="button" id="shared-keep" class="btn">Save these cities</button><button type="button" id="shared-back" class="btn">Back to mine</button></span>
+  <script>
+    // Runs before the first paint: makes room for the cities, so nothing jumps when they arrive.
+    (function (root, link) {
+      var rows = 4, z = /[?&]z=([^&]*)/.exec(link);
+      try { rows = JSON.parse(localStorage.getItem("dca_saved_cities_v1")).length || rows; } catch (e) { /* first visit */ }
+      if (z) { root.dataset.shared = ""; rows = z[1].split(/,|%2C/i).length + (/[?&]start=/.test(link) ? 1 : 0); }
+      root.style.setProperty("--rows", rows);
+    })(document.documentElement, location.search);
+  </script>
+  <div id="shared-note" class="notice shared-note">
+    <p><strong id="shared-time" class="num">Opening the shared time</strong> <span id="shared-info">Your own cities are untouched.</span></p>
+    <span class="btn-row"><button type="button" id="shared-keep" class="btn">Add to my cities</button><button type="button" id="shared-back" class="btn">Back to mine</button></span>
   </div>
   <div class="converter-toolbar">
     <div class="search" id="city-search">

@@ -1,10 +1,15 @@
 // Share links and calendar files. Pure functions, covered by tests.
-import { pad2 } from "./time.js";
+import { pad2, zoneName } from "./time.js";
 
-const enc = encodeURIComponent;
 const dec = (s) => { try { return decodeURIComponent(s || "").trim(); } catch { return ""; } };
 
-export const cityParam = (cities) => cities.map((c) => `${enc(c.name)}~${enc(c.region || "")}~${enc(c.zone)}`).join(",");
+const safe = (s) => String(s || "").replace(/[%,~]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+/** The z= part of a link. A city named after its zone needs only the zone. */
+export const cityParam = (cities) => cities.map((c) => (c.name === zoneName(c.zone) ? c.zone : [c.name, c.region, c.zone].map(safe).join("~"))).join(",");
+
+/** A query that stays readable, because people see these links in emails and chats. */
+export const readableQuery = (params) => Object.entries(params).map(([k, v]) => `${k}=${encodeURIComponent(v)
+  .replace(/%2F/g, "/").replace(/%2C/g, ",").replace(/%20/g, "+").replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`).join("&");
 
 /** Reads the z= part of a link. Also accepts plain zones, e.g. z=Asia/Manila,Europe/London */
 export function parseCityParam(raw, isValidZone) {
@@ -14,7 +19,7 @@ export function parseCityParam(raw, isValidZone) {
     const segs = token.trim().split("~");
     const zone = dec(segs.length > 1 ? segs[2] : segs[0]);
     if (!isValidZone(zone)) continue;
-    const name = ((segs.length > 1 && dec(segs[0])) || zone.split("/").pop().replace(/_/g, " ")).slice(0, 80);
+    const name = ((segs.length > 1 && dec(segs[0])) || zoneName(zone)).slice(0, 80);
     const region = (segs.length > 1 ? dec(segs[1]) : "").slice(0, 80);
     if (!out.some((c) => c.name === name && c.zone === zone)) out.push({ name, region, zone });
   }

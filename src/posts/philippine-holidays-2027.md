@@ -1,10 +1,10 @@
 ---
 title: "Philippine Holidays 2027: Dates and Long Weekends"
-description: "All Philippine holidays in 2027 with weekdays, the difference between regular and special days, long weekends, and what they mean if you work with foreign clients."
-date: 2027-01-05
+description: "All Philippine holidays in 2027 with weekdays, long weekends, the best days to file leave, and holiday pay for regular and special non-working days."
+date: 2026-12-24
 category: "Holidays"
 ctaLabel: "Plan a call with Manila"
-ctaUrl: "/time-zone-converter/"
+ctaUrl: "/philippine-time-converter/"
 ---
 
 The Philippines has **10 regular holidays and 8 special non-working days in 2027**, set by [Proclamation No. 1427](https://www.officialgazette.gov.ph/2026/09/08/proclamation-no-1427-s-2026/). The two Eid holidays are extra. Their dates are announced later in the year.
@@ -43,11 +43,22 @@ February 25, the EDSA People Power anniversary, is a special **working** day. Of
 
 Both follow the Islamic calendar, so a separate proclamation sets each one closer to the time. In 2027 they are expected around **March 10** and **May 17**, give or take a day. Treat those as likely, not fixed, until Malacañang announces them. Cities and provinces also have their own local holidays.
 
-## What is the difference between regular and special days?
+## How much is holiday pay on regular and special days?
 
-It matters mostly for pay. In general, employees are paid for a regular holiday even if they do not work. On a special non-working day the usual rule is "no work, no pay", unless the company or contract is kinder. Working on either day normally earns extra. The labor department publishes the exact rates.
+These are the minimum rates in the labor department's [handbook on benefits](https://nwpc.dole.gov.ph/wp-content/uploads/2019/02/2019-Edition-of-Handbook-on-Workers-Statutory-Monetary-Benefits.pdf). They were the same in 2026.
 
-If you are a freelancer or contractor, neither rule applies by itself. You are paid what your contract says, so holidays are something to agree with your client, not something to assume.
+| | Regular holiday | Special non-working day |
+| --- | --- | --- |
+| You do not work | 100% of a day's pay | No work, no pay |
+| You work, first 8 hours | 200% | 130% |
+| You work and it is your rest day | 260% | 150% |
+| Each hour after 8 | 30% more than that day's hourly rate | 30% more than that day's hourly rate |
+
+Two details catch people out. To be paid for a regular holiday you did not work, you must have worked, or been on paid leave, on the last working day before it. And a company policy can be kinder than "no work, no pay", so check yours.
+
+For a normal working day, the [overtime calculator](/overtime-calculator/) has the Philippine rate of 125% ready.
+
+If you are a freelancer or contractor, none of this applies by itself. You are paid what your contract says, so holidays are something to agree with your client, not something to assume.
 
 ## When are the long weekends?
 
@@ -59,6 +70,19 @@ If you are a freelancer or contractor, neither rule applies by itself. You are p
 - **December 30 to January 2:** Rizal Day and New Year, Thursday to Sunday
 
 Labor Day, Independence Day and Ninoy Aquino Day all fall on a Saturday, so 2027 feels a little shorter on time off than the list suggests.
+
+## Which days should you file for leave?
+
+A few well-chosen days turn these into real breaks. This is for a Monday to Friday week:
+
+| Leave | Days used | You are off |
+| --- | --- | --- |
+| March 22 to 24 | 3 | March 20 to 28, 9 days |
+| August 31 to September 3 | 4 | August 28 to September 5, 9 days |
+| November 3 to 5 | 3 | October 30 to November 7, 9 days |
+| November 29 | 1 | November 27 to 30, 4 days |
+| December 9 and 10 | 2 | December 8 to 12, 5 days |
+| December 27 to 29 | 3 | December 24 to January 2, 2028, 10 days |
 
 ## How should you handle this with foreign clients?
 

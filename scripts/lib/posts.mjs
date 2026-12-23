@@ -5,6 +5,7 @@ import matter from "gray-matter";
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 export const site = read("../../src/_data/site.json");
 export const categories = read("../../src/_data/categories.json");
+export const places = read("../../src/_data/places.json");
 export const POSTS_DIR = new URL("../../src/posts/", import.meta.url);
 
 /** Today's date (YYYY-MM-DD) in the time zone the site publishes on. */
@@ -55,6 +56,9 @@ export function validatePost({ slug, data, body }) {
   if (!toDateStr(data.date)) errors.push('The date is missing or wrong. Write it like 2027-01-15.');
   if (data.updated && !toDateStr(data.updated)) errors.push('The "updated" date is wrong. Write it like 2027-01-15.');
   if (!matchCategory(data.category)) errors.push(`The category must be one of: ${categories.join(", ")}.`);
+  if (data.convert !== undefined && data.convert !== "minutes" && !(Array.isArray(data.convert) && data.convert.length === 2 && data.convert.every((n) => Object.hasOwn(places, n)))) {
+    errors.push(`"convert" must be "minutes" or two of these places: ${Object.keys(places).join(", ")}. Example: ["New York", "India"].`);
+  }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`The file name "${slug}" can only use lowercase letters, numbers and dashes.`);
   const words = String(body || "").split(/\s+/).filter(Boolean).length;
   if (words === 0) errors.push("The article text is empty.");

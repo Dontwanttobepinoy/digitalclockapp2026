@@ -1,5 +1,8 @@
 export default {
   layout: "layouts/post.njk",
-  script: "",
-  permalink: (data) => `/blog/${data.page.fileSlug}/`
+  permalink: (data) => `/blog/${data.page.fileSlug}/`,
+  eleventyComputed: {
+    // "convert" in a post's settings puts a live converter at the top. See .claude/skills/new-post.
+    script: (data) => (Array.isArray(data.convert) ? "pair" : data.convert === "minutes" ? "decimal" : "")
+  }
 };

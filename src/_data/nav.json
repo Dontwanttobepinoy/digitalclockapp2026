@@ -6,7 +6,9 @@
     {"url": "/digital-clock/", "label": "Clock", "name": "Digital clock", "blurb": "A full-screen clock for any city, with or without seconds.", "clock": true},
     {"url": "/stopwatch/", "label": "Stopwatch", "name": "Stopwatch", "blurb": "Hundredths of a second, with laps compared for you.", "clock": true},
     {"url": "/countdown-timer/", "label": "Countdown", "name": "Countdown timer", "blurb": "Presets for breaks and focus blocks, or set your own.", "clock": true},
-    {"url": "/alarm-clock/", "label": "Alarm", "name": "Alarm clock", "blurb": "One-time or repeating alarms, right in your browser.", "clock": true}
+    {"url": "/alarm-clock/", "label": "Alarm", "name": "Alarm clock", "blurb": "One-time or repeating alarms, right in your browser.", "clock": true},
+    {"url": "/overtime-calculator/", "label": "Overtime", "name": "Overtime calculator", "blurb": "Time and a half, double time, and what the week pays.", "more": true},
+    {"url": "/philippine-time-converter/", "label": "Philippine Time", "name": "Philippine time converter", "blurb": "Manila time now, next to your own or your client's.", "more": true}
   ],
   "info": [
     {"url": "/blog/", "label": "Blog"},

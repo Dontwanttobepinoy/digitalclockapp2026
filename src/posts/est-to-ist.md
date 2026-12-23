@@ -3,6 +3,7 @@ title: "EST to IST: Convert US Eastern Time to India Time"
 description: "EST to IST is plus 10 hours 30 minutes, and EDT to IST is plus 9 hours 30 minutes. See the table, the best call times and the dates the gap changes in 2027."
 date: 2026-12-29
 category: "Timezones & DST"
+convert: ["New York", "India"]
 ctaLabel: "Compare New York and India"
 ctaUrl: "/time-zone-converter/"
 ---
