@@ -171,7 +171,6 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent);
 .site-header.is-stuck, .site-header.is-open { --h-ink: var(--ink); --h-ink-2: var(--ink-2); --h-hover: var(--sunken); --h-on: var(--accent-soft); --h-line: var(--line-strong); --h-solid: var(--solid); --h-on-solid: var(--on-solid); background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 8px 24px -16px rgb(21 27 51 / .3); }
 .header-inner { display: flex; align-items: center; gap: 12px; height: 100%; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--h-ink); text-decoration: none; font-weight: 700; font-size: 1.12rem; letter-spacing: -.015em; }
-.brand img { border-radius: 8px; box-shadow: 0 0 0 1px rgb(255 255 255 / .18); }
 .site-menu { display: contents; }
 .primary-nav { margin-inline: 14px auto; }
 .primary-nav > ul { display: flex; gap: 2px; }
