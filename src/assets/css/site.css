@@ -402,6 +402,23 @@ body:has(.export-bar:not([hidden])) .toast { bottom: 150px; }
 .clock-stage:fullscreen, .clock-stage.is-full { border-radius: 0; min-height: 100%; width: 100%; }
 .clock-stage.is-full { position: fixed; inset: 0; z-index: 80; }
 .clock-stage:fullscreen .clock-exit, .clock-stage.is-full .clock-exit { display: inline-flex; }
+/* New Year countdown: fewer numbers as midnight gets closer, so each one grows */
+.ny-stage > p { position: relative; }
+.ny-sparks { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
+.ny-digits { --size: min(16cqi, 34vh); display: flex; justify-content: center; gap: .3em; font-size: var(--size); font-weight: 600; font-stretch: 100%; line-height: 1; letter-spacing: -.03em; }
+.ny-digits[data-n="5"] { --size: min(13.5cqi, 34vh); } /* 100 days or more */
+.ny-digits[data-n="3"] { --size: min(19cqi, 38vh); }
+.ny-digits[data-n="2"] { --size: min(24cqi, 44vh); }
+.ny-digits[data-n="1"] { --size: min(34cqi, 52vh); }
+.ny-digits span { display: grid; justify-items: center; }
+.ny-digits b { font-weight: inherit; }
+.ny-digits small { color: var(--sky-text-2); font-size: clamp(.82rem, 2.4cqi, 1.8rem); font-weight: 550; letter-spacing: 0; line-height: 1.5; }
+.ny-happy { font-size: min(11cqi, 26vh); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
+.ny-order td:first-child span { display: block; color: var(--accent); font-size: .88rem; font-weight: 550; }
+.ny-order td:first-child span:empty { display: none; }
+.ny-order td:last-child { white-space: nowrap; }
+.ny-order .is-past td, .ny-order .is-past span { color: var(--ink-3); }
+.ny-order .is-next td { background: var(--accent-soft); }
 .clock-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; }
 .clock-bar select { width: 260px; }
 
@@ -649,6 +666,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
 .player-time { color: var(--ink-3); font-size: .88rem; white-space: nowrap; }
 .home-clocks ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 26px; border-radius: var(--r-lg); background: var(--line); box-shadow: var(--lift); overflow: hidden; }
 .home-clocks li { background: var(--surface); }
+.home-clocks .is-wide { grid-column: 1 / -1; }
 .home-clocks a { display: grid; align-content: start; gap: 4px; height: 100%; padding: 24px; color: var(--ink); text-decoration: none; transition: background-color .14s; }
 .home-clocks a:hover { background: var(--accent-soft); }
 .home-clocks strong { font-size: 1.12rem; font-weight: 650; }

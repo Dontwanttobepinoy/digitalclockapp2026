@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
-import { rmSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import esbuild from "esbuild";
 import { site, categories, places, isPublished, toDateStr, todayStr, slugify, matchCategory } from "./scripts/lib/posts.mjs";
-import { wallToEpoch, pad2 } from "./src/assets/js/lib/time.js";
+import { wallToEpoch, zonedParts, clockTime, shortDate, pad2, WEEKDAY_LONG } from "./src/assets/js/lib/time.js";
 import { pairView, officeRows } from "./src/assets/js/lib/pair.js";
+import { midnights } from "./src/assets/js/lib/new-year.js";
 
 const OUT = "_site";
 const manifest = {};
@@ -140,6 +141,21 @@ export default function (config) {
   // Office hours in each place, as seen from another one. Places that change their clocks get two rows.
   config.addFilter("officeRows", (names, home) => names.flatMap((name) => officeRows(place(name), place(home), Number(todayStr().slice(0, 4)))));
   config.addFilter("clockValue", (p) => `${pad2(p.hour)}:${pad2(p.minute)}`);
+
+  /* ---------- New Year countdown ---------- */
+  const midnightPlaces = JSON.parse(readFileSync("src/_data/midnights.json", "utf8"));
+  config.addFilter("midnights", (year) => ({
+    weekday: WEEKDAY_LONG[new Date(Date.UTC(year, 0, 1)).getUTCDay()],
+    rows: midnights(midnightPlaces, year).map((row) => {
+      const p = zonedParts(row.at, "America/New_York");
+      return { ...row, clock: `${shortDate(p)}, ${clockTime(p.hour, p.minute, 12)}` };
+    })
+  }));
+  // A tool with a "season" (first and last day, MM-DD) is on the home page and in the tool lists only then. The page itself stays online.
+  config.addFilter("inSeason", (items) => {
+    const day = todayStr().slice(5);
+    return items.filter(({ season }) => !season || (season[0] <= season[1] ? day >= season[0] && day <= season[1] : day >= season[0] || day <= season[1]));
+  });
 
   config.amendLibrary("md", (md) => {
     md.set({ html: false, linkify: true, typographer: true });

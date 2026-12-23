@@ -8,7 +8,8 @@
     {"url": "/countdown-timer/", "label": "Countdown", "name": "Countdown timer", "blurb": "Presets for breaks and focus blocks, or set your own.", "clock": true},
     {"url": "/alarm-clock/", "label": "Alarm", "name": "Alarm clock", "blurb": "One-time or repeating alarms, right in your browser.", "clock": true},
     {"url": "/overtime-calculator/", "label": "Overtime", "name": "Overtime calculator", "blurb": "Time and a half, double time, and what the week pays.", "more": true},
-    {"url": "/philippine-time-converter/", "label": "Philippine Time", "name": "Philippine time converter", "blurb": "Manila time now, next to your own or your client's.", "more": true}
+    {"url": "/philippine-time-converter/", "label": "Philippine Time", "name": "Philippine time converter", "blurb": "Manila time now, next to your own or your client's.", "more": true},
+    {"url": "/new-year-countdown/", "label": "New Year", "name": "New Year countdown", "blurb": "How long until midnight, in your city or in theirs.", "more": true, "season": ["11-15", "01-02"]}
   ],
   "info": [
     {"url": "/blog/", "label": "Blog"},

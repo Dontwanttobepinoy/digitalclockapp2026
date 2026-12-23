@@ -1,0 +1,61 @@
+---
+layout: layouts/tool.njk
+permalink: /new-year-countdown/
+script: new-year
+eleventyComputed:
+  seoTitle: "New Year Countdown {{ build.newYear }}: Live Clock for Any City"
+  title: "New Year countdown {{ build.newYear }}"
+  description: "How long until New Year {{ build.newYear }}? A live countdown to midnight where you are or in any other city, with a full-screen view and the order the world celebrates in."
+appName: DigitalClockApp New Year countdown
+lede: Days, hours and seconds until midnight, where you are or where they are.
+image: /assets/images/new-year-countdown.png
+features: ["Countdown to midnight in any city", "The time it will be on your own clock", "Full-screen view for a TV or projector", "Order of midnight around the world", "Link to share the countdown for a city"]
+guides: [which-country-celebrates-new-year-first, working-hours-in-2027, philippine-holidays-2027, international-date-line-explained, us-federal-holidays-2027]
+---
+{% set world = build.newYear | midnights %}
+<section aria-label="Countdown">
+  <div id="ny-stage" class="clock-stage ny-stage" data-sky="night">
+    <canvas id="ny-sparks" class="ny-sparks" aria-hidden="true" hidden></canvas>
+    <button type="button" id="ny-exit" class="btn clock-exit">Exit full screen</button>
+    <p id="ny-title" class="clock-city">Countdown to {{ build.newYear }} where you are</p>
+    <p id="ny-digits" class="ny-digits num" role="timer" data-n="4">{% for word in ["days", "hours", "minutes", "seconds"] %}<span><b>--</b><small>{{ word }}</small></span>{% endfor %}</p>
+    <p id="ny-happy" class="ny-happy" hidden>Happy New Year!</p>
+    <p class="clock-meta"><span id="ny-when">{{ world.weekday }}, January 1, 12:00 am</span><span id="ny-you"></span></p>
+  </div>
+  <div class="clock-bar">
+    <div id="ny-pills" class="pills" role="group" aria-label="Quick choices"></div>
+    <label class="inline-field">City <select id="ny-select"><option>Where I am</option></select></label>
+    <div class="btn-row">
+      <button type="button" id="ny-share" class="btn">Copy link</button>
+      <button type="button" id="ny-full" class="btn btn-solid">Full screen</button>
+    </div>
+  </div>
+</section>
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>Who gets to {{ build.newYear }} first?</h2>
+    <p>The new year starts in the Pacific and takes 25 hours to reach everyone. This is when each place gets to midnight, <span id="ny-note">in New York time</span>.</p>
+    <div class="table-scroll"><table id="ny-order" class="ny-order">
+      <thead><tr><th scope="col">Midnight in</th><th scope="col" id="ny-clock">New York time</th></tr></thead>
+      <tbody>
+        {% for row in world.rows %}<tr data-at="{{ row.at }}"><td>{{ row.names | join(", ") }}<span></span></td><td class="num">{{ row.clock }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <p>Two empty islands, Baker and Howland, are an hour behind American Samoa. Nobody lives there to celebrate.</p>
+
+    <h2>Common questions</h2>
+    <h3>When does {{ build.newYear }} start?</h3>
+    <p>On <strong>{{ world.weekday }}, January 1, {{ build.newYear }}, at 12:00 am</strong>. Every place counts to its own midnight, so the exact moment depends on where you are.</p>
+    <h3>Which country celebrates New Year first?</h3>
+    <p>Kiribati. Its island of Kiritimati is 14 hours ahead of UTC, the earliest clock in the world. American Samoa is the last place with people on it, 25 hours later.</p>
+    <h3>Can I count down to midnight in another city?</h3>
+    <p>Yes. Pick the city above, then send the link to family or friends. Everyone who opens it counts to the same midnight and sees what time that is on their own clock.</p>
+    <h3>How do I show it on a TV?</h3>
+    <p>Open this page in the TV’s browser, or connect a laptop, and press <strong>Full screen</strong>. The numbers grow as midnight gets closer, and the last minute fills the screen with a single one.</p>
+    <h3>Is it exact?</h3>
+    <p>It follows the clock on your device, which normally sets itself over the internet. A live stream can run many seconds late, so do not be surprised if you finish before the TV does.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>
