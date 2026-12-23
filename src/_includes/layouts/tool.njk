@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+ads: true
+---
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": site.url + "/#website", "name": site.name, "url": site.url + "/" },
+    {
+      "@type": "WebApplication",
+      "name": appName or title,
+      "url": site.url + page.url,
+      "description": description,
+      "applicationCategory": appCategory or "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isPartOf": { "@id": site.url + "/#website" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": features
+    }
+  ]
+} | json | safe }}</script>
+<div class="tool-head">
+  <h1>{{ heading or title }}</h1>
+  <p>{{ lede }}</p>
+</div>
+<noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
+{{ content | safe }}

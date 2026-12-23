@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url({{font}});font-weight:400 800;font-stretch:75% 112%}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#161d45;color:#fff;font-family:A;padding:64px 72px 0;position:relative;overflow:hidden}
+.b{display:flex;align-items:center;gap:18px;font-size:34px;font-weight:700}
+.b img{width:60px;height:60px;object-fit:contain;border-radius:14px;box-shadow:0 0 0 2px #3a4580}
+h1{font-size:82px;line-height:1.05;letter-spacing:-.025em;font-weight:700;margin-top:62px;max-width:1000px}
+p{font-size:32px;color:#c3cbff;margin-top:22px}
+.r{position:absolute;left:0;right:0;bottom:0;height:112px;display:grid;grid-template-columns:repeat(24,1fr);font-size:28px;font-weight:600;font-stretch:78%;text-align:center;line-height:112px}
+.n{background:#262e64;color:#cdd4fa}.w{background:#ffdcc7;color:#7d3510}.d{background:#fff4cc;color:#574300}.e{background:#d8d1f4;color:#40327f}
+.now{position:absolute;bottom:0;height:128px;width:6px;background:#ff6a48;left:43%}
+</style>
+<div class="b"><img src="{{logo}}" alt="">DigitalClockApp</div>
+<h1>Time zones, timers and timesheets in one place</h1>
+<p>Free. No sign-up.</p>
+<div class="r" id="r"></div><div class="now"></div>
+<script>for(let h=0;h<24;h++){const s=document.createElement("span");s.textContent=h%12||12;s.className=h<6||h>21?"n":h<9?"w":h<18?"d":"e";r.append(s)}</script>

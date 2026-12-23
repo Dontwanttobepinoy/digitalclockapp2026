@@ -1,0 +1,8 @@
+---
+layout: layouts/base.njk
+---
+<div class="tool-head">
+  <h1>{{ heading or title }}</h1>
+  {% if lede %}<p>{{ lede }}</p>{% endif %}
+</div>
+{{ content | safe }}

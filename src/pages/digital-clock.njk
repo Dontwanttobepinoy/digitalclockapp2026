@@ -1,0 +1,40 @@
+---
+layout: layouts/tool.njk
+permalink: /digital-clock/
+script: clock
+seoTitle: "Digital Clock: Full-Screen Online Clock | DigitalClockApp"
+title: Digital clock
+description: A clean full-screen digital clock for any city in the world. Switch between 12 and 24 hour time, hide the seconds and leave it on a second screen.
+lede: Pick a city, go full screen, and leave it running.
+features: ["Full-screen mode", "12-hour and 24-hour display", "Any world time zone", "Show or hide seconds"]
+---
+<section aria-label="Digital clock">
+  <div id="clock-stage" class="clock-stage">
+    <button type="button" id="clock-exit" class="btn clock-exit">Exit full screen</button>
+    <p id="clock-city" class="clock-city"></p>
+    <p id="clock-digits" class="clock-digits num" role="timer"><span id="clock-hm">--:--</span><span id="clock-sec"></span><span id="clock-mer"></span></p>
+    <p class="clock-meta"><span id="clock-date"></span><span id="clock-zone"></span><span id="clock-offset"></span></p>
+  </div>
+  <div class="clock-bar">
+    <div id="clock-pills" class="pills" role="group" aria-label="Saved cities"></div>
+    <label class="inline-field">City <select id="clock-select"></select></label>
+    <div class="btn-row">
+      <button type="button" id="clock-seconds" class="btn">Hide seconds</button>
+      <button type="button" id="clock-full" class="btn btn-solid">Full screen</button>
+    </div>
+  </div>
+</section>
+{% ad "toolBelow" %}
+<div class="below two-col">
+  <section class="prose">
+    <h2>A clock you can read from across the room</h2>
+    <p>Press <strong>Full screen</strong> and the time fills your monitor, TV or tablet. It suits classrooms, exams, streaming setups, reception desks and a spare screen beside your work. On supported browsers the screen stays awake while the clock is full screen.</p>
+    <h3>How accurate is it?</h3>
+    <p>The clock follows your device, which normally syncs with an internet time server. If your device clock is off, this one will be too.</p>
+    <h3>Can I show the time in another city?</h3>
+    <p>Yes. Choose from the list or tap one of the cities you saved in the <a href="/">time zone converter</a>. The date and UTC offset update with it.</p>
+    <h3>How do I switch to 24-hour time?</h3>
+    <p>Use the 12h and 24h switch at the top of the page. Every tool on the site follows it.</p>
+  </section>
+  {% include "tools-list.njk" %}
+</div>

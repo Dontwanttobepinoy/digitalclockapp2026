@@ -1,0 +1,26 @@
+---
+layout: layouts/page.njk
+permalink: /contact/
+script: contact
+section: contact
+seoTitle: Contact | DigitalClockApp
+title: Contact us
+description: Report a bug, ask for a city or time zone, or suggest a feature for DigitalClockApp. Send us a message with the contact form.
+lede: Found a bug, missing a city, or have an idea? Tell us here.
+---
+{% if site.contact.web3formsAccessKey %}
+<form id="contact-form" class="card stack contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="{{ site.contact.web3formsAccessKey }}">
+  <input type="hidden" name="from_name" value="{{ site.name }} contact form">
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+  <label class="field">Your name <input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+  <label class="field">Your email <input type="email" name="email" required maxlength="140" autocomplete="email"></label>
+  <label class="field">Topic <select name="topic"><option>General feedback</option><option>Bug report</option><option>Time zone or city request</option><option>Feature idea</option><option>Partnership</option></select></label>
+  <label class="field">Message <textarea name="message" rows="7" required maxlength="3000"></textarea></label>
+  <p id="contact-status" class="form-status" role="status"></p>
+  <div class="btn-row"><button type="submit" class="btn btn-solid btn-big">Send message</button></div>
+  <p class="muted">We use your email only to reply. See the <a href="/privacy/">privacy policy</a>.</p>
+</form>
+{% else %}
+<p class="notice">Our contact form is being set up. Please check back soon.</p>
+{% endif %}

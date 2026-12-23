@@ -1,0 +1,16 @@
+---
+layout: layouts/page.njk
+permalink: /blog/
+script: blog
+section: blog
+seoTitle: "Blog: Time Zones, Remote Work and Freelancing | DigitalClockApp"
+title: Blog
+description: Practical guides on time zones, daylight saving time, scheduling remote teams, freelancing by the hour and staying focused.
+lede: Practical guides on time zones, remote work, freelancing and focus.
+---
+<div id="blog-filter" class="pills" role="group" aria-label="Filter by topic">
+  <button type="button" data-filter="" aria-pressed="true">All</button>
+  {% for c in categories %}<button type="button" data-filter="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
+</div>
+<ul id="blog-list" class="post-list">{% for post in collections.posts %}{% include "post-card.njk" %}{% endfor %}</ul>
+<p id="blog-empty" class="muted" hidden>No articles on this topic yet.</p>

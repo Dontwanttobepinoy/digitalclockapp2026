@@ -1,0 +1,48 @@
+---
+name: new-post
+description: Write, add, edit or schedule a blog post for digitalclockapp.com. Use when the user asks for a blog post, article, SEO content, a content calendar, or pastes an article to publish.
+---
+
+# Add a blog post
+
+Posts are Markdown files in `src/posts/`. The file name is the web address: `src/posts/track-billable-hours.md` becomes `/blog/track-billable-hours/`.
+
+## Steps
+
+1. Read the titles and descriptions already in `src/posts/` so the new post does not compete with an existing one for the same search. If it would, suggest improving the old one.
+2. Settle one main search phrase and what the reader wants from it. If the user gave a topic only, choose the phrase yourself and say which one you used.
+3. Write the file:
+
+```markdown
+---
+title: "Under 60 characters, with the search phrase near the front"
+description: "120 to 160 characters. Says what the reader gets."
+date: 2027-01-15
+category: "Freelancing"
+ctaLabel: "Start the time tracker"
+ctaUrl: "/time-tracker/"
+---
+
+Article text. Start with the answer, no H1.
+```
+
+- `date` in the future schedules the post. It goes live just after midnight, Philippine time. No other step is needed.
+- `category` must be one of the names in `src/_data/categories.json`. A new one goes there and in `.github/ISSUE_TEMPLATE/new-blog-post.yml`.
+- `updated: 2027-03-01` is for real rewrites only. `draft: true` keeps a post hidden. `ctaLabel`/`ctaUrl` are optional.
+- Images go in `src/assets/images/` (WebP, under 200 KB, at most 1600px wide) and are used as `![what it shows](/assets/images/name.webp)`.
+
+4. Run `npm run check`. Fix every ERROR. Treat notes as advice.
+5. Show the user the title, address, date and the search phrase, then commit. Follow the session's rules on branches: posts go live only once they are on `main`.
+
+## Writing rules
+
+- Answer the question in the first two sentences. 700 to 1,500 words, only as long as is useful.
+- `##` for sections, `###` below. Use the words people search for where they fit naturally. Never stuff keywords.
+- Link to at least one tool on this site and one related post, using descriptive link text.
+- Write from facts. Check dates, time zone rules, laws, prices and statistics, and link the source. Never invent numbers, quotes, reviews or personal experience.
+- Plain English. Many readers are freelancers working in a second language.
+- If the user pastes an article, keep their words. Fix structure and typos, and list any claims you could not verify.
+
+## Several scheduled posts
+
+One file per post, each with its own future `date`. One or two a week is better than a burst. Finish by listing dates and titles from `npm run check`.

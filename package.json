@@ -1,0 +1,23 @@
+{
+  "name": "digitalclockapp",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "digitalclockapp.com: time zone converter, clock, timers, alarm and freelancer time tracker.",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check-posts.mjs && npm test && npm run build && node scripts/check-site.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "esbuild": "^0.28.2",
+    "gray-matter": "^4.0.3",
+    "sharp": "^0.35.6"
+  }
+}

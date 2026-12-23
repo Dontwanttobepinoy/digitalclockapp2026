@@ -1,0 +1,6 @@
+<section class="more-tools" aria-labelledby="more-tools-h">
+  <h2 id="more-tools-h">More time tools</h2>
+  <ul>
+    {% for item in nav.tools %}{% if item.url != page.url %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}
+  </ul>
+</section>

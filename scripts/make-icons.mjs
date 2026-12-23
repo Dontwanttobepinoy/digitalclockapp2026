@@ -1,0 +1,51 @@
+// Makes every icon from src/assets/brand/logo.svg (or logo.png). Run after changing the logo: npm run icons
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const dir = fileURLToPath(new URL("../src/assets/brand/", import.meta.url));
+const logo = [`${dir}logo.svg`, `${dir}logo.png`].find(existsSync);
+if (!logo) throw new Error("Put logo.svg or logo.png in src/assets/brand/ first.");
+const BACKGROUND = "#1e2658"; // behind the logo on phone home screens
+
+const png = (size) => sharp(logo, { density: 600 }).resize(size, size, { fit: "contain", background: "#0000" }).png({ compressionLevel: 9 }).toBuffer();
+const padded = async (size, share) => {
+  const inner = await png(Math.round(size * share));
+  return sharp({ create: { width: size, height: size, channels: 4, background: BACKGROUND } }).composite([{ input: inner }]).png({ compressionLevel: 9 }).toBuffer();
+};
+/** A .ico file can simply wrap a PNG. */
+const ico = (data, size) => {
+  const head = Buffer.alloc(22);
+  head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
+  head.writeUInt8(size, 6); head.writeUInt8(size, 7);
+  head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12);
+  head.writeUInt32LE(data.length, 14); head.writeUInt32LE(22, 18);
+  return Buffer.concat([head, data]);
+};
+
+writeFileSync(`${dir}favicon.ico`, ico(await png(32), 32));
+writeFileSync(`${dir}icon-192.png`, await png(192));
+writeFileSync(`${dir}icon-512.png`, await png(512));
+writeFileSync(`${dir}apple-touch-icon.png`, await padded(180, 0.86));
+writeFileSync(`${dir}icon-maskable.png`, await padded(512, 0.72));
+console.log("Icons updated.");
+
+// The 1200x630 share image needs a browser to draw text, so it is skipped when Playwright is not installed.
+try {
+  const { createRequire } = await import("node:module");
+  const { chromium } = createRequire(import.meta.url)("playwright");
+  const data = (file, type) => `data:${type};base64,${readFileSync(file).toString("base64")}`;
+  const font = data(fileURLToPath(new URL("../src/assets/fonts/archivo.woff2", import.meta.url)), "font/woff2");
+  const html = readFileSync(new URL("./og-image.html", import.meta.url), "utf8")
+    .replace("{{font}}", font).replace("{{logo}}", data(logo, logo.endsWith("svg") ? "image/svg+xml" : "image/png"));
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.setContent(html);
+  await page.evaluate(() => document.fonts.ready);
+  const shot = await page.screenshot();
+  await browser.close();
+  writeFileSync(`${dir}og-image.png`, await sharp(shot).png({ palette: true, quality: 90 }).toBuffer());
+  console.log("Share image updated.");
+} catch (err) {
+  console.log(`Share image not updated (${String(err.message).split("\n")[0]}).`);
+}

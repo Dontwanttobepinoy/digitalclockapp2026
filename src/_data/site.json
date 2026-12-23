@@ -1,0 +1,17 @@
+{
+  "name": "DigitalClockApp",
+  "url": "https://digitalclockapp.com",
+  "description": "Free time zone converter, full-screen digital clock, stopwatch, alarm, countdown and time tracker. No sign-up.",
+  "publishTimeZone": "Asia/Manila",
+  "contact": {
+    "web3formsAccessKey": ""
+  },
+  "analyticsId": "G-L1GL1QWGBR",
+  "adsense": {
+    "client": "ca-pub-4793428881458974",
+    "slots": {
+      "toolBelow": "",
+      "article": ""
+    }
+  }
+}

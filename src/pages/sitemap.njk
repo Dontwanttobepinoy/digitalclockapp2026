@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in nav.tools %}
+  <url><loc>{{ site.url }}{{ item.url }}</loc></url>
+{%- endfor %}
+{%- for item in nav.info %}
+  <url><loc>{{ site.url }}{{ item.url }}</loc>{% if item.url == "/blog/" and collections.posts.length %}<lastmod>{{ collections.posts[0].data.date | isoDate }}</lastmod>{% endif %}</url>
+{%- endfor %}
+{%- for post in collections.posts %}
+  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ (post.data.updated or post.data.date) | isoDate }}</lastmod></url>
+{%- endfor %}
+</urlset>
