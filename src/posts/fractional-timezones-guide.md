@@ -4,7 +4,7 @@ description: "Scheduling cleanly across India (UTC+5:30), Nepal (UTC+5:45), Adel
 date: 2026-11-22
 category: "Timezones & DST"
 ctaLabel: "Compare fractional zones"
-ctaUrl: "/"
+ctaUrl: "/time-zone-converter/"
 ---
 
 ## Why Whole-Hour Grids Miss Real Workdays
@@ -15,4 +15,4 @@ Traditional converters that only snap to whole-hour blocks force you to do menta
 
 ## Reading Cross-Date Rollovers
 
-When comparing East Coast US evenings with South Asia mornings, local dates often differ by one calendar day. Look for the highlighted date on each city row in the [converter](/) and the weekday label that appears where a new day begins.
+When comparing East Coast US evenings with South Asia mornings, local dates often differ by one calendar day. Look for the highlighted date on each city row in the [converter](/time-zone-converter/) and the weekday label that appears where a new day begins.

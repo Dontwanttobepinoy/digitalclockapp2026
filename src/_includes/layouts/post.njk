@@ -30,8 +30,10 @@ section: blog
     }
   ]
 } | json | safe }}</script>
-<article class="post">
-  <header class="post-head">
+<article>
+  <header class="sky-head">
+  {% include "sky.njk" %}
+  <div class="wrap post-head">
     <p class="crumbs"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {{ cat }}</p>
     <h1>{{ title }}</h1>
     <p class="post-meta">
@@ -39,12 +41,16 @@ section: blog
       {% if updated %}<span>Updated <time datetime="{{ updated | isoDate }}">{{ updated | niceDate }}</time></span>{% endif %}
       <span>{{ content | readTime }}</span>
     </p>
+  </div>
   </header>
+  <div class="wrap page-body post">
   <div class="prose">
     {{ content | safe }}
   </div>
   {% if ctaUrl %}<p class="post-cta"><a class="btn btn-solid" href="{{ ctaUrl }}">{{ ctaLabel or "Open the tool" }}</a></p>{% endif %}
+  </div>
 </article>
+<div class="wrap post-after">
 {% ad "article" %}
 {% set others = collections.posts | related(page.url, cat) %}
 {% if others.length %}
@@ -53,3 +59,4 @@ section: blog
   <ul class="post-list">{% for post in others %}{% set level = 3 %}{% include "post-card.njk" %}{% endfor %}</ul>
 </section>
 {% endif %}
+</div>

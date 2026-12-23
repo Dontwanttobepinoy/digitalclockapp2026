@@ -4,7 +4,7 @@ description: "Why hardcoded UTC offsets break recurring cross-border calls twice
 date: 2026-11-15
 category: "Timezones & DST"
 ctaLabel: "Test a future date in the converter"
-ctaUrl: "/"
+ctaUrl: "/time-zone-converter/"
 ---
 
 ## Why Fixed Offsets Fail During Spring and Fall
@@ -17,4 +17,4 @@ Using fixed numeric offsets from memory introduces a one-hour scheduling error f
 
 DigitalClockApp resolves every selected calendar date through official IANA timezone identifiers (such as America/New_York and Europe/London) in your browser. Stepping forward in the date strip automatically updates relative offsets and day boundaries for that exact date.
 
-Before locking a recurring calendar invite across continents, check both a winter date and a summer date in the [time zone converter](/) and export an .ics or Google Calendar link anchored to exact UTC timestamps.
+Before locking a recurring calendar invite across continents, check both a winter date and a summer date in the [time zone converter](/time-zone-converter/) and export an .ics or Google Calendar link anchored to exact UTC timestamps.

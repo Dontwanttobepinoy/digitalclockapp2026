@@ -1,8 +1,13 @@
 ---
 layout: layouts/base.njk
 ---
-<div class="tool-head">
-  <h1>{{ heading or title }}</h1>
-  {% if lede %}<p>{{ lede }}</p>{% endif %}
+<div class="sky-head{% if overlap %} is-deep{% endif %}">
+  {% include "sky.njk" %}
+  <div class="wrap tool-head">
+    <h1>{{ heading or title }}</h1>
+    {% if lede %}<p>{{ lede }}</p>{% endif %}
+  </div>
 </div>
+<div class="wrap page-body{% if overlap %} is-over{% endif %}">
 {{ content | safe }}
+</div>

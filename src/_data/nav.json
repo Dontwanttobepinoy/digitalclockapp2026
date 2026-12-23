@@ -1,17 +1,17 @@
 {
   "tools": [
-    { "url": "/", "label": "Converter", "name": "Time zone converter", "blurb": "Line up cities hour by hour and share a meeting slot." },
-    { "url": "/digital-clock/", "label": "Clock", "name": "Digital clock", "blurb": "A full-screen clock for any city, with or without seconds." },
-    { "url": "/time-tracker/", "label": "Time Tracker", "name": "Time tracker", "blurb": "Time in, time out, and export your billable hours." },
-    { "url": "/stopwatch/", "label": "Stopwatch", "name": "Stopwatch", "blurb": "Hundredths of a second, with laps compared for you." },
-    { "url": "/countdown-timer/", "label": "Countdown", "name": "Countdown timer", "blurb": "Presets for breaks and focus blocks, or set your own." },
-    { "url": "/alarm-clock/", "label": "Alarm", "name": "Alarm clock", "blurb": "One-time or repeating alarms, right in your browser." }
+    {"url": "/time-zone-converter/", "label": "Converter", "name": "Time zone converter", "blurb": "Line up cities hour by hour and share a meeting slot."},
+    {"url": "/time-tracker/", "label": "Time Tracker", "name": "Time tracker", "blurb": "Time in, time out, and export your billable hours."},
+    {"url": "/digital-clock/", "label": "Clock", "name": "Digital clock", "blurb": "A full-screen clock for any city, with or without seconds.", "clock": true},
+    {"url": "/stopwatch/", "label": "Stopwatch", "name": "Stopwatch", "blurb": "Hundredths of a second, with laps compared for you.", "clock": true},
+    {"url": "/countdown-timer/", "label": "Countdown", "name": "Countdown timer", "blurb": "Presets for breaks and focus blocks, or set your own.", "clock": true},
+    {"url": "/alarm-clock/", "label": "Alarm", "name": "Alarm clock", "blurb": "One-time or repeating alarms, right in your browser.", "clock": true}
   ],
   "info": [
-    { "url": "/blog/", "label": "Blog" },
-    { "url": "/about/", "label": "About" },
-    { "url": "/contact/", "label": "Contact" },
-    { "url": "/privacy/", "label": "Privacy" },
-    { "url": "/terms/", "label": "Terms" }
+    {"url": "/blog/", "label": "Blog"},
+    {"url": "/about/", "label": "About"},
+    {"url": "/contact/", "label": "Contact"},
+    {"url": "/privacy/", "label": "Privacy"},
+    {"url": "/terms/", "label": "Terms"}
   ]
 }

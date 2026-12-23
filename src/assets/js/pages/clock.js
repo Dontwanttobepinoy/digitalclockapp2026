@@ -1,7 +1,7 @@
 import { $, h } from "../lib/dom.js";
 import { getCities, getFormat, onOtherTab, KEYS } from "../lib/store.js";
 import { cityIndex } from "../lib/cities.js";
-import { zonedParts, offsetMinutes, utcLabel, isValidZone, pad2, WEEKDAY_LONG, MONTH_LONG } from "../lib/time.js";
+import { zonedParts, offsetMinutes, utcLabel, isValidZone, pad2, hourKind, WEEKDAY_LONG, MONTH_LONG } from "../lib/time.js";
 
 let cities = getCities();
 let current = { name: cities[0].name, zone: cities[0].zone };
@@ -24,6 +24,7 @@ function paint() {
   const now = Date.now();
   const p = zonedParts(now, current.zone);
   const f = getFormat();
+  stage.dataset.sky = hourKind(p.hour);
   $("clock-city").textContent = current.name;
   $("clock-hm").textContent = `${f === 24 ? pad2(p.hour) : p.hour % 12 || 12}:${pad2(p.minute)}`;
   $("clock-sec").textContent = seconds ? `:${pad2(p.second)}` : "";

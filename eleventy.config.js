@@ -1,18 +1,22 @@
 import { createHash } from "node:crypto";
 import { rmSync } from "node:fs";
 import esbuild from "esbuild";
-import { site, isPublished, toDateStr, slugify, matchCategory } from "./scripts/lib/posts.mjs";
+import { site, categories, isPublished, toDateStr, slugify, matchCategory } from "./scripts/lib/posts.mjs";
 
 const OUT = "_site";
 const manifest = {};
 
-/* ---------- Small inline script in <head>: theme, old-link redirects, analytics ---------- */
+/* ---------- Small inline script in <head>: theme, sky for the hour, old-link redirects, analytics ---------- */
 const REGIONS = JSON.stringify("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" "));
 const headSource = (live) => `
 (function(d,w,l){
   try{var t=localStorage.getItem("dca_theme_v1");if(t==="light"||t==="dark")d.documentElement.dataset.theme=t}catch(e){}
+  var n=new Date(),q=n.getHours()+n.getMinutes()/60,e=d.documentElement;
+  e.dataset.sky=q<6||q>=22?"night":q<9?"dawn":q<18?"day":"evening";
+  q=((q+18)%12)/12;e.style.setProperty("--orb",q.toFixed(3));e.style.setProperty("--orb-up",Math.sin(q*Math.PI).toFixed(3));
+  if(l.pathname==="/"&&/[?&]z=/.test(l.search))return l.replace("/time-zone-converter/"+l.search);
   if(l.pathname==="/"&&l.hash.length>1){
-    var h=l.hash.slice(1).toLowerCase().split("/"),m={clock:"/digital-clock/",timer:"/stopwatch/",alarm:"/alarm-clock/",countdown:"/countdown-timer/",blog:"/blog/",about:"/about/",contact:"/contact/",privacy:"/privacy/",terms:"/terms/"};
+    var h=l.hash.slice(1).toLowerCase().split("/"),m={converter:"/time-zone-converter/",clock:"/digital-clock/",timer:"/stopwatch/",alarm:"/alarm-clock/",countdown:"/countdown-timer/",blog:"/blog/",about:"/about/",contact:"/contact/",privacy:"/privacy/",terms:"/terms/"};
     if(m.hasOwnProperty(h[0]))l.replace(h[0]==="blog"&&/^[a-z0-9-]+$/.test(h[1]||"")?"/blog/"+h[1]+"/":m[h[0]]);
   }
   ${live ? `w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments)};
@@ -111,6 +115,7 @@ export default function (config) {
   config.addFilter("niceDate", (v) => new Date(`${toDateStr(v)}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" }));
   config.addFilter("rfcDate", (v) => new Date(`${toDateStr(v)}T00:00:00Z`).toUTCString());
   config.addFilter("category", (v) => matchCategory(v));
+  config.addFilter("sky", (cat) => ["day", "evening", "dawn", "night"][categories.indexOf(cat) % 4] || "day"); // picture on blog cards
   config.addFilter("readTime", (html) => `${Math.max(1, Math.round(String(html).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220))} min read`);
   config.addFilter("related", (posts, url, category) => {
     const others = posts.filter((p) => p.url !== url);

@@ -2,7 +2,7 @@
 layout: layouts/page.njk
 permalink: /contact/
 script: contact
-section: contact
+overlap: true
 seoTitle: Contact | DigitalClockApp
 title: Contact us
 description: Report a bug, ask for a city or time zone, or suggest a feature for DigitalClockApp. Send us a message with the contact form.
@@ -22,5 +22,5 @@ lede: Found a bug, missing a city, or have an idea? Tell us here.
   <p class="muted">We use your email only to reply. See the <a href="/privacy/">privacy policy</a>.</p>
 </form>
 {% else %}
-<p class="notice">Our contact form is being set up. Please check back soon.</p>
+<p class="card">Our contact form is being set up. Please check back soon.</p>
 {% endif %}

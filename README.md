@@ -42,7 +42,7 @@ Claude follows the rules in `.claude/skills/new-post`. Posts go live only after 
 
 ## Change the logo
 
-Put your logo in `src/assets/brand/` as `logo.svg`, or delete that file and add a square `logo.png` of at least 512 px. Then ask Claude Code to "make the icons from the new logo", which runs `npm run icons`. Brand colors are at the top of `src/assets/css/site.css`.
+Put your logo in `src/assets/brand/` as `logo.svg`, or delete that file and add a square `logo.png` of at least 512 px. Then ask Claude Code to "make the icons from the new logo", which runs `npm run icons`. The site takes its colors from the sky at the visitor's own time of day. All colors are at the top of `src/assets/css/site.css`.
 
 ## If something looks wrong
 

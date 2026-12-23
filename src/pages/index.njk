@@ -1,81 +1,101 @@
 ---
-layout: layouts/tool.njk
+layout: layouts/base.njk
 permalink: /
-script: converter
-seoTitle: "Time Zone Converter & World Clock | DigitalClockApp"
-title: Time zone converter
-appName: DigitalClockApp time zone converter
-description: Compare time zones hour by hour, drag to pick a meeting time and share it by link, Google Calendar or .ics. Handles daylight saving time. Free, no sign-up.
-lede: Line up any cities, drag across the hours that work, then share the slot.
-features: ["30-minute time zone comparison", "Automatic daylight saving time", "Search by city, country or airport code", "Google Calendar and .ics export", "Shareable links"]
+script: home
+seoTitle: "Time Zone Converter & Time Tracker for Freelancers | DigitalClockApp"
+title: Meeting times and work hours, sorted
+description: See what a meeting time means in every city, and track your hours for clean invoices. A free time zone converter and time tracker for freelancers. No sign-up.
+steps:
+  zones:
+    - ["Someone says 3 pm.", "They mean their 3 pm. You find out later."]
+    - ["Line up the cities.", "Every column is the same moment, so 3 pm in New York sits right above 4 am in Manila."]
+    - ["Drag a better slot.", "The times for each city change as you go."]
+    - ["Send it.", "Copy the times for every city, share a link, or add it to your calendar."]
+  tracker:
+    - ["Guessed hours are hard to bill.", "Notes get lost and start times get fuzzy."]
+    - ["Time in, break, time out.", "One button each. Breaks are not counted."]
+    - ["The week adds itself up.", "Every session joins your timesheet, with the amount worked out from your rate."]
+    - ["Send the timesheet.", "Save a PDF for your client, or a CSV for Excel and Google Sheets."]
 ---
-<section class="card converter" aria-label="Time zone comparison">
-  <div id="shared-note" class="notice shared-note" hidden>
-    <span>You opened a shared time. Your own saved cities are untouched.</span>
-    <span class="btn-row"><button type="button" id="shared-keep" class="btn">Save these cities</button><button type="button" id="shared-back" class="btn">Back to mine</button></span>
-  </div>
-  <div class="converter-toolbar">
-    <div class="search" id="city-search">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input type="text" id="city-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-results" aria-label="Add a city, country, airport code or time zone" placeholder="Add a city, country or airport code" autocomplete="off" spellcheck="false" enterkeyhint="done">
-      <button type="button" id="city-clear" class="icon-btn" aria-label="Clear search" hidden>&times;</button>
-      <div id="city-results" class="popover search-results" role="listbox" aria-label="Matching cities" hidden></div>
-    </div>
-    <div class="date-controls">
-      <div class="date-strip" role="group" aria-label="Choose a date">
-        <button type="button" id="date-prev" aria-label="Previous day">&lsaquo;</button>
-        <span id="date-tabs"></span>
-        <button type="button" id="date-next" aria-label="Next day">&rsaquo;</button>
-      </div>
-      <div class="calendar" id="calendar">
-        <button type="button" id="cal-open" class="btn" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="cal-label">Pick a date</span></button>
-        <button type="button" id="date-today" class="btn" disabled>Today</button>
-        <div id="cal-pop" class="popover cal-pop" role="dialog" aria-label="Choose a date" hidden>
-          <div class="cal-head">
-            <button type="button" id="cal-prev" class="icon-btn" aria-label="Previous month">&lsaquo;</button>
-            <strong id="cal-month" aria-live="polite"></strong>
-            <button type="button" id="cal-next" class="icon-btn" aria-label="Next month">&rsaquo;</button>
-          </div>
-          <div class="cal-grid cal-week" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
-          <div id="cal-days" class="cal-grid"></div>
-        </div>
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": site.url + "/#website", "name": site.name, "url": site.url + "/", "description": site.description, "publisher": { "@id": site.url + "/#org" } },
+    { "@type": "Organization", "@id": site.url + "/#org", "name": site.name, "url": site.url + "/", "logo": site.url + "/assets/brand/icon-512.png" }
+  ]
+} | json | safe }}</script>
+<div class="sky-head home-hero">
+  {% include "sky.njk" %}
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>{{ title }}</h1>
+      <p>See what 3 pm means in every city, and log your hours for clean invoices. Free, with no sign-up.</p>
+      <div class="btn-row">
+        <a class="btn btn-sun btn-big" href="/time-zone-converter/">Convert a time</a>
+        <a class="btn btn-sky btn-big" href="/time-tracker/">Track my hours</a>
       </div>
     </div>
+    <section class="day-panel" aria-labelledby="day-h">
+      <div class="day-top">
+        <h2 id="day-h">Where everyone is in their day</h2>
+        <p id="day-when" class="num" aria-live="off">Right now</p>
+      </div>
+      <div class="day-strip">
+        <ul id="day-cities"></ul>
+        <div class="day-axis" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span></span></div>
+      </div>
+      <div class="day-controls">
+        <label for="day-slider">Look ahead</label>
+        <input type="range" id="day-slider" min="0" max="1440" step="15" value="0">
+        <button type="button" id="day-reset" class="btn" disabled>Now</button>
+      </div>
+    </section>
   </div>
-  <div id="rows" class="rows"></div>
-  <div id="export-bar" class="export-bar" hidden>
-    <p aria-live="polite"><strong id="sel-duration" class="num"></strong> <span id="sel-text"></span></p>
-    <div class="btn-row">
-      <button type="button" id="ex-copy" class="btn">Copy times</button>
-      <button type="button" id="ex-link" class="btn">Copy link</button>
-      <button type="button" id="ex-gcal" class="btn">Google Calendar</button>
-      <button type="button" id="ex-ics" class="btn">Download .ics</button>
-      <button type="button" id="ex-clear" class="btn btn-quiet">Clear</button>
-    </div>
-  </div>
-  <ul class="legend" aria-label="Hour colors"><li class="night">Night</li><li class="dawn">Early morning</li><li class="day">Working day</li><li class="evening">Evening</li><li class="now">Now</li></ul>
-</section>
-{% ad "toolBelow" %}
-<div class="below two-col">
-  <section class="prose">
-    <h2>How to compare time zones</h2>
-    <ol>
-      <li><strong>Add your cities.</strong> Search by city, country, airport code such as MNL or JFK, or abbreviation such as EST. The first row is your home city. Press <strong>Set as home</strong> on any row to move it to the top.</li>
-      <li><strong>Read across.</strong> Every column is the same moment everywhere. Point at an hour to see the exact time and date in each city.</li>
-      <li><strong>Pick a slot.</strong> Drag across the hours you want, or tap a start and then an end. Slide or stretch the frame in 30-minute steps.</li>
-      <li><strong>Send it.</strong> Copy the times as text, share a link, open Google Calendar, or download an .ics invite.</li>
-    </ol>
-    <h2>Common questions</h2>
-    <h3>Does it handle daylight saving time?</h3>
-    <p>Yes. Pick any date and the converter uses the rules in force on that day, so a call between Manila and New York is right in both January and July. The rules come from the IANA time zone database built into your browser.</p>
-    <h3>What about half-hour time zones?</h3>
-    <p>India, Nepal, Newfoundland and central Australia are offset by 30 or 45 minutes. The grid works in half-hour steps and shows the real local minutes. <a href="/blog/fractional-timezones-guide/">Here is how those zones work</a>.</p>
-    <h3>Are my cities saved?</h3>
-    <p>They stay in this browser, so they are here next time you visit. Opening a link someone shared with you does not change your own list.</p>
-  </section>
-  {% include "tools-list.njk" %}
 </div>
-{% if collections.posts.length %}<section class="below" aria-labelledby="latest-h">
-  <h2 id="latest-h">From the blog</h2>
-  <ul class="post-list">{% for post in collections.posts | limit(3) %}{% set level = 3 %}{% include "post-card.njk" %}{% endfor %}</ul>
-</section>{% endif %}
+
+{% macro chapters(items) %}<ol class="chapters">{% for item in items %}<li><button type="button" class="chapter"><strong>{{ item[0] }}</strong> <span>{{ item[1] }}</span></button></li>{% endfor %}</ol>{% endmacro %}
+<div class="wrap home-body">
+  <section class="explain" id="explain-zones" aria-labelledby="zones-h">
+    <div class="explain-text">
+      <h2 id="zones-h">Whose 3 pm is it?</h2>
+      <p>The <a href="/time-zone-converter/">time zone converter</a> puts every city's day side by side.</p>
+      {{ chapters(steps.zones) }}
+      <a class="btn btn-solid btn-big" href="/time-zone-converter/">Open the converter</a>
+    </div>
+    {% include "player.njk" %}
+  </section>
+
+  <section class="explain is-flipped" id="explain-tracker" aria-labelledby="tracker-h">
+    <div class="explain-text">
+      <h2 id="tracker-h">Hours you can put on an invoice</h2>
+      <p>The <a href="/time-tracker/">time tracker</a> is for freelancers who are paid by the hour.</p>
+      {{ chapters(steps.tracker) }}
+      <a class="btn btn-solid btn-big" href="/time-tracker/">Start tracking</a>
+    </div>
+    {% include "player.njk" %}
+  </section>
+
+  <section class="home-clocks" aria-labelledby="clocks-h">
+    <h2 id="clocks-h">And the everyday clocks</h2>
+    <ul>{% for item in nav.tools %}{% if item.clock %}<li><a href="{{ item.url }}"><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>{% endif %}{% endfor %}</ul>
+  </section>
+
+  <section class="home-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Good to know</h2>
+    <div>
+      <h3>Is it free?</h3>
+      <p>Yes, all of it. Ads on the tool pages pay for the site.</p>
+      <h3>Do I need an account?</h3>
+      <p>No. Your cities and time log are saved in the browser you use. They do not move to another device by themselves, so the time tracker has a backup button.</p>
+      <h3>Does it know about daylight saving time?</h3>
+      <p>Yes. Pick a date and the converter uses the rules in force on that day, for every city.</p>
+      <h3>Can I use it on my phone?</h3>
+      <p>Yes, every tool works on phones, tablets and computers.</p>
+    </div>
+  </section>
+
+  {% if collections.posts.length %}<section class="below" aria-labelledby="latest-h">
+    <h2 id="latest-h">From the blog</h2>
+    <ul class="post-list">{% for post in collections.posts | limit(3) %}{% set level = 3 %}{% include "post-card.njk" %}{% endfor %}</ul>
+  </section>{% endif %}
+</div>

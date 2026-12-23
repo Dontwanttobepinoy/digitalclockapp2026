@@ -3,8 +3,7 @@ import { KEYS, getCities, saveCities, getFormat, onOtherTab } from "../lib/store
 import { searchCities, searchOnline } from "../lib/cities.js";
 import {
   MONTH_SHORT, MONTH_LONG, WEEKDAY_SHORT, zonedParts, slotToEpoch, offsetMinutes, relativeLabel, clockTime,
-  shortDate, longDate, slotDuration, shiftDate, parseDate, isRealDate, isValidZone, pad2, dateStr
-} from "../lib/time.js";
+  shortDate, longDate, slotDuration, shiftDate, parseDate, isRealDate, isValidZone, pad2, dateStr, hourKind } from "../lib/time.js";
 import { parseCityParam, cityParam, icsEvent, utcStamp } from "../lib/share.js";
 
 const SLOTS = 48;
@@ -38,7 +37,6 @@ view.date = isRealDate(params.get("date")) ? params.get("date") : today();
 }
 
 /* ---------- Rows ---------- */
-const hourKind = (hr) => (hr < 6 || hr >= 22 ? "night" : hr < 9 ? "dawn" : hr < 18 ? "day" : "evening");
 
 function renderRows() {
   const columns = Array.from({ length: 24 }, (_, col) => slotToEpoch(view.date, col * 2, homeZone()));
@@ -272,6 +270,7 @@ function addCity(c) {
   if (view.cities.some((x) => x.name.toLowerCase() === c.name.toLowerCase() && x.zone === c.zone)) return toast(`${c.name} is already in your list.`);
   view.cities.push({ name: c.name, region: c.region || "", zone: c.zone });
   citiesChanged(false);
+  rowsEl.querySelector(".city-row:last-of-type").classList.add("just-added");
   toast(`Added ${c.name}.`);
   track("city_added");
 }
@@ -282,7 +281,7 @@ $("shared-keep").addEventListener("click", () => {
   $("shared-note").hidden = true;
   toast("Saved as your cities.");
 });
-$("shared-back").addEventListener("click", () => { location.href = "/"; });
+$("shared-back").addEventListener("click", () => { location.href = location.pathname; });
 
 /* ---------- Search ---------- */
 const input = $("city-input");

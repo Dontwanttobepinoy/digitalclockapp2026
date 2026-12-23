@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.njk
 ads: true
+overlap: true
 ---
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
@@ -20,9 +21,14 @@ ads: true
     }
   ]
 } | json | safe }}</script>
-<div class="tool-head">
-  <h1>{{ heading or title }}</h1>
-  <p>{{ lede }}</p>
+<div class="sky-head{% if overlap %} is-deep{% endif %}">
+  {% include "sky.njk" %}
+  <div class="wrap tool-head">
+    <h1>{{ heading or title }}</h1>
+    {% if lede %}<p>{{ lede }}</p>{% endif %}
+  </div>
 </div>
+<div class="wrap page-body{% if overlap %} is-over{% endif %}">
 <noscript><p class="notice">This tool runs in your browser and needs JavaScript turned on.</p></noscript>
 {{ content | safe }}
+</div>

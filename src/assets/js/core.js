@@ -1,7 +1,7 @@
-// Runs on every page: header controls, the day ribbon, alarms, countdown finish and "running" chips.
+// Runs on every page: header and menus, the sky, alarms, countdown finish and "running" chips.
 import { $, toast } from "./lib/dom.js";
 import { KEYS, load, save, getFormat, setFormat, getHome, onOtherTab } from "./lib/store.js";
-import { zonedParts, clockTime, countdownLabel } from "./lib/time.js";
+import { zonedParts, clockTime, countdownLabel, hourKind } from "./lib/time.js";
 import { startRinging, stopRinging, unlockAudioOnFirstClick } from "./lib/chime.js";
 import { findDueAlarm } from "./lib/alarms.js";
 import { workedMs, hms } from "./lib/tracker-core.js";
@@ -99,7 +99,7 @@ function checkCountdown(now) {
   if (late < 60 * 60 * 1000) ring({ text: `${cd.title || "Countdown"} is done` }, () => {});
 }
 
-/* ---------- Chips and ribbon ---------- */
+/* ---------- Chips and sky ---------- */
 function paintChips(now) {
   const tracker = load(KEYS.tracker, null);
   const active = tracker && tracker.active;
@@ -113,18 +113,24 @@ function paintChips(now) {
   $("countdown-chip").hidden = !running || page === "countdown";
   if (running) $("countdown-chip-time").textContent = countdownLabel(cd.endAt - now);
 }
-function paintRibbon(now) {
-  const p = zonedParts(now, getHome().zone);
-  $("day-now").style.left = `${((p.hour * 60 + p.minute) / 1440) * 100}%`;
+/** Moves the sky with the clock. The script in <head> does the same before the first paint. */
+function paintSky(now) {
+  const d = new Date(now);
+  const hour = d.getHours() + d.getMinutes() / 60;
+  const orb = ((hour + 18) % 12) / 12; // 0 rises at 6, 1 sets twelve hours later: the sun by day, the moon by night
+  const root = document.documentElement;
+  root.dataset.sky = hourKind(hour);
+  root.style.setProperty("--orb", orb.toFixed(3));
+  root.style.setProperty("--orb-up", Math.sin(orb * Math.PI).toFixed(3));
 }
 
-let lastRibbon = 0;
+let lastSky = 0;
 function tick() {
   const now = Date.now();
   checkCountdown(now);
   checkAlarms(now);
   paintChips(now);
-  if (now - lastRibbon > 20000) { paintRibbon(now); lastRibbon = now; }
+  if (now - lastSky > 60000) { paintSky(now); lastSky = now; }
 }
 paintBanner();
 if (!banner.hidden) startRinging(30000);
@@ -137,9 +143,31 @@ document.querySelectorAll("ins.adsbygoogle").forEach(() => {
   try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* ad blocker */ }
 });
 
-/* Keep the current tab visible in the scrolling menu on phones */
-const current = document.querySelector('.primary-nav [aria-current]');
-if (current) {
-  const list = current.closest("ul");
-  list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
-}
+/* ---------- Menus ---------- */
+const header = $("site-header");
+const menus = [$("menu-btn"), $("clocks-btn")];
+const openMenu = (btn, open) => {
+  btn.setAttribute("aria-expanded", String(open));
+  if (btn.id === "menu-btn") header.classList.toggle("is-open", open);
+};
+menus.forEach((btn) => btn.addEventListener("click", () => openMenu(btn, btn.getAttribute("aria-expanded") !== "true")));
+document.addEventListener("pointerdown", (e) => {
+  if (!header.contains(e.target)) openMenu(menus[0], false);
+  if (!e.target.closest(".has-drop")) openMenu(menus[1], false);
+});
+header.addEventListener("focusout", (e) => {
+  if (e.relatedTarget && !e.relatedTarget.closest(".has-drop")) openMenu(menus[1], false);
+  if (e.relatedTarget && !header.contains(e.relatedTarget)) openMenu(menus[0], false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const btn = [...menus].reverse().find((b) => b.getAttribute("aria-expanded") === "true");
+  if (!btn) return;
+  openMenu(btn, false);
+  if (btn.offsetParent) btn.focus();
+});
+
+/* The header is see-through over the sky and turns solid once you scroll. */
+const stick = () => header.classList.toggle("is-stuck", scrollY > 24);
+addEventListener("scroll", stick, { passive: true });
+stick();

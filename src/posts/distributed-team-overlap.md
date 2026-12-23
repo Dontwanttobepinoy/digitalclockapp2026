@@ -4,12 +4,12 @@ description: "Practical techniques for balancing synchronous standups across Asi
 date: 2026-11-29
 category: "Remote Work"
 ctaLabel: "Open the multi-city grid"
-ctaUrl: "/"
+ctaUrl: "/time-zone-converter/"
 ---
 
 ## Spotlighting Shared Core Hours
 
-When teammates span Manila, Moscow, Cairo, and London, color-coded day, dawn, evening, and night tiles make reasonable overlap windows visible in seconds. Dragging across a 60-minute or 90-minute selection in the [converter](/) dims non-selected slots so everyone can verify the local start and end times immediately.
+When teammates span Manila, Moscow, Cairo, and London, color-coded day, dawn, evening, and night tiles make reasonable overlap windows visible in seconds. Dragging across a 60-minute or 90-minute selection in the [converter](/time-zone-converter/) dims non-selected slots so everyone can verify the local start and end times immediately.
 
 ## Rotate Uncomfortable Slots and Export Cleanly
 

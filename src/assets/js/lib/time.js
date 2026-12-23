@@ -20,6 +20,9 @@ function partsFormatter(timeZone) {
 export const pad2 = (n) => String(n).padStart(2, "0");
 export const dateStr = (y, m, d) => `${y}-${pad2(m)}-${pad2(d)}`;
 
+/** Part of the day, used for colors everywhere. The small script in eleventy.config.js uses the same hours. */
+export const hourKind = (hr) => (hr < 6 || hr >= 22 ? "night" : hr < 9 ? "dawn" : hr < 18 ? "day" : "evening");
+
 export function isValidZone(zone) {
   if (!zone || typeof zone !== "string") return false;
   try { partsFormatter(zone); return true; } catch { return false; }

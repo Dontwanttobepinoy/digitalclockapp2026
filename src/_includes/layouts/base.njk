@@ -47,31 +47,44 @@
     </div>
   </div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="{{ site.name }} home">{% include "logo.njk" %}</a>
-      <div class="header-controls">
+      <div class="chips">
         <a id="tracker-chip" class="live-chip" href="/time-tracker/" hidden><span class="live-dot" aria-hidden="true"></span><span class="sr-only">Time tracker running: </span><span id="tracker-chip-time" class="num"></span></a>
         <a id="countdown-chip" class="live-chip" href="/countdown-timer/" hidden><span class="sr-only">Countdown running: </span><span id="countdown-chip-time" class="num"></span></a>
-        <div class="segmented" role="group" aria-label="Time format">
-          <button type="button" data-format="12" aria-pressed="true">12h</button>
-          <button type="button" data-format="24" aria-pressed="false">24h</button>
-        </div>
-        <button type="button" id="theme-btn" class="icon-btn" aria-label="Switch between light and dark">
-          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
-        </button>
       </div>
-      <nav class="primary-nav" aria-label="Main">
-        <ul>
-          {% for item in nav.tools %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-          {% endfor %}<li><a href="/blog/"{% if section == "blog" %} aria-current="{{ 'page' if page.url == '/blog/' else 'true' }}"{% endif %}>Blog</a></li>
-        </ul>
-      </nav>
+      <button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
+      <div class="site-menu" id="site-menu">
+        <nav class="primary-nav" aria-label="Main">
+          <ul>
+            {% for item in nav.tools %}{% if not item.clock %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+            {% endif %}{% endfor %}{% set inClocks = false %}{% for item in nav.tools %}{% if item.clock and page.url == item.url %}{% set inClocks = true %}{% endif %}{% endfor %}<li class="has-drop">
+              <button type="button" id="clocks-btn" class="drop-btn{% if inClocks %} is-current{% endif %}" aria-expanded="false" aria-controls="clocks-menu">Clocks <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+              <ul id="clocks-menu" class="drop-menu">
+                {% for item in nav.tools %}{% if item.clock %}<li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}><strong>{{ item.name }}</strong><span>{{ item.blurb }}</span></a></li>
+                {% endif %}{% endfor %}
+              </ul>
+            </li>
+            <li><a href="/blog/"{% if section == "blog" %} aria-current="{{ 'page' if page.url == '/blog/' else 'true' }}"{% endif %}>Blog</a></li>
+            <li><a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a></li>
+            <li><a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-controls">
+          <div class="segmented" role="group" aria-label="Time format">
+            <button type="button" data-format="12" aria-pressed="true">12h</button>
+            <button type="button" data-format="24" aria-pressed="false">24h</button>
+          </div>
+          <button type="button" id="theme-btn" class="icon-btn" aria-label="Switch between light and dark">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
-    <div class="day-ribbon" aria-hidden="true"><i id="day-now"></i></div>
   </header>
 
-  <main id="main" class="wrap" tabindex="-1">
+  <main id="main" tabindex="-1">
     {{ content | safe }}
   </main>
 
