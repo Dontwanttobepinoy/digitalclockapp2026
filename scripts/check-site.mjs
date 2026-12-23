@@ -42,6 +42,8 @@ const site = JSON.parse(readFileSync("src/_data/site.json", "utf8"));
 if (!site.contact.web3formsAccessKey) console.log("note    The contact form is off until contact.web3formsAccessKey is filled in (src/_data/site.json).");
 else if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(site.contact.web3formsAccessKey)) errors.push("site.json: the Web3Forms access key does not look right. It should look like 1a2b3c4d-1234-1234-1234-1a2b3c4d5e6f.");
 
+if (!existsSync(join(ROOT, `${site.indexNowKey}.txt`)) || readFileSync(join(ROOT, `${site.indexNowKey}.txt`), "utf8").trim() !== site.indexNowKey) errors.push("The IndexNow key file is missing, so search engines would ignore our messages.");
+
 if (errors.length) {
   errors.forEach((e) => console.error(`ERROR   ${e}`));
   process.exit(1);
