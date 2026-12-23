@@ -1,12 +1,12 @@
 import { $, h } from "../lib/dom.js";
 import { getCities, getFormat, onOtherTab, KEYS } from "../lib/store.js";
 import { cityIndex } from "../lib/cities.js";
+import { setupFullScreen } from "../lib/full-screen.js";
 import { zonedParts, offsetMinutes, utcLabel, isValidZone, pad2, hourKind, WEEKDAY_LONG, MONTH_LONG } from "../lib/time.js";
 
 let cities = getCities();
 let current = { name: cities[0].name, zone: cities[0].zone };
 let seconds = true;
-let wakeLock = null;
 const stage = $("clock-stage");
 const select = $("clock-select");
 const valueOf = (c) => `${c.name}|${c.zone}`;
@@ -50,30 +50,7 @@ $("clock-seconds").addEventListener("click", (e) => {
   paint();
 });
 
-async function keepAwake(on) {
-  try {
-    if (on && "wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
-    else if (wakeLock) { await wakeLock.release(); wakeLock = null; }
-  } catch { /* the device may refuse, for example on low battery */ }
-}
-function enter() {
-  const fallback = () => stage.classList.add("is-full"); // iPhones cannot full-screen a page element
-  if (stage.requestFullscreen) stage.requestFullscreen().catch(fallback);
-  else fallback();
-  keepAwake(true);
-}
-function exit() {
-  stage.classList.remove("is-full");
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  keepAwake(false);
-}
-$("clock-full").addEventListener("click", enter);
-$("clock-exit").addEventListener("click", exit);
-document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) keepAwake(false); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && stage.classList.contains("is-full")) exit(); });
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && (document.fullscreenElement || stage.classList.contains("is-full"))) keepAwake(true);
-});
+setupFullScreen(stage, $("clock-full"), $("clock-exit"));
 
 window.addEventListener("dca:format", paint);
 onOtherTab(KEYS.cities, () => { cities = getCities(); choose(current); });
