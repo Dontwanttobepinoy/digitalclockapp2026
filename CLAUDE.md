@@ -37,4 +37,3 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - Timers store timestamps, not counts, so they survive refreshes and sleeping tabs.
 - Timesheets count whole minutes, so hours times rate always equals the amount shown.
 - All data stays in the browser. When sign-in is added, sync the state in `src/assets/js/lib/store.js`. Tracker items have `id` and `updatedAt`, and `mergeStates` in `tracker-core.js` combines two copies.
-- The root `index.html` is the old site. It is not part of the build. Delete it once the new site is live.

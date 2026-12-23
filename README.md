@@ -4,9 +4,9 @@ The website and its blog. This page is the owner's guide. No coding needed.
 
 ## One-time setup
 
-Do these in order. Step 1 comes before the new site is merged into `main`.
+Do these in order.
 
-1. **Let GitHub build the site.** On GitHub: Settings, Pages, Source, choose **GitHub Actions**. If Pages stays on "Deploy from a branch", visitors keep seeing the old site. After switching, check that the custom domain still says `digitalclockapp.com`.
+1. **Let GitHub build the site.** Done. On GitHub, Settings, Pages, Source must stay on **GitHub Actions**, with the custom domain `digitalclockapp.com`. If it is changed back to a branch, the site stops working.
 2. **Turn on the contact form.** Go to [web3forms.com](https://web3forms.com), type the inbox that should receive messages, and copy the access key they email you. Paste it between the quotes after `web3formsAccessKey` in [`src/_data/site.json`](src/_data/site.json). The key is meant to be public and does not reveal your address. Then send yourself a test message.
 3. **Turn on ads.** In AdSense, turn on Auto ads for the site, and publish the European consent message under Privacy & messaging.
 4. **Tell Google about the pages.** In Search Console, open Sitemaps and submit `https://digitalclockapp.com/sitemap.xml`.
