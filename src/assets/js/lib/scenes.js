@@ -1,4 +1,4 @@
-// The two explainers on the home page, drawn on a 480 by 360 stage. Colors are fixed so they look the same in dark mode.
+// The three explainers on the home page, drawn on a 480 by 360 stage. Colors are fixed so they look the same in dark mode.
 import { s, ease, line, mix, during, place, pointer, clamp } from "./player.js";
 import { hourKind } from "./time.js";
 
@@ -102,7 +102,122 @@ export function zonesScene() {
   };
 }
 
-/* ---------- 2. Hours you can invoice ---------- */
+/* ---------- 2. How many hours? ---------- */
+const WEEK = [["Mon", "9:10 am", "5:40 pm", "45 min", 465], ["Tue", "8:55 am", "6:05 pm", "30 min", 520], ["Wed", "9:00 am", "6:00 pm", "30 min", 510], ["Thu", "8:30 am", "6:05 pm", "45 min", 530], ["Fri", "9:00 am", "6:15 pm", "30 min", 525]];
+const hoursText = (min) => `${Math.floor(Math.round(min) / 60)}h ${String(Math.round(min) % 60).padStart(2, "0")}m`;
+
+export function hoursScene() {
+  const noon = s("g", {}, sky("sky-h", "#9fcdfa", "#dff0ff"));
+  const dusk = s("g", {}, sky("sky-k", "#2a2160", "#7d3f7c"), stars());
+  const sun = s("circle", { r: 34, fill: SUN });
+
+  // By hand: a paper card and a sum that goes wrong
+  const slip = s("g", {}, box(-104, -118, 212, 250, 10, "#0c1233", { opacity: 0.16 }), box(-106, -126, 212, 250, 10, "#fff"), s("circle", { cx: 0, cy: -106, r: 7, fill: "#aed5fb" }), text("Monday", -84, -62, 24, { "font-weight": 750 }),
+    [["In", "9:10 am"], ["Out", "5:40 pm"], ["Lunch", "45 min"]].map(([k, v], i) => [text(k, -84, -14 + i * 46, 19, { fill: SOFT }), text(v, 84, -14 + i * 46, 21, { ...right, "font-weight": 600 }), box(-84, 2 + i * 46, 168, 1, 0, "#dde1ec")]));
+  const strike = box(6, 24, 0, 4, 2, RED);
+  const good = text("7.75", 6, 66, 27, { fill: GREEN, "font-weight": 750 });
+  const note = s("g", {}, box(-84, -78, 172, 172, 4, "#0c1233", { opacity: 0.18 }), box(-86, -84, 172, 172, 4, "#ffe48a"), text("7h 45m", -66, -28, 27, { "font-weight": 700 }), text("so that is", -66, 4, 19), text("7.45 ?", 6, 35, 27, { "font-weight": 700 }), strike, good);
+  const short = s("g", {}, box(-92, -22, 184, 44, 22, RED), text("18 minutes lost", 0, 7, 20, { ...middle, fill: "#fff", "font-weight": 700 }));
+
+  // The calculator
+  const TOP = 92, ROW = 38, COL = [82, 184, 286], WIDE = [94, 94, 78];
+  const rows = WEEK.map(([day, ...cells], r) => {
+    const y = TOP + r * ROW;
+    const values = COL.map((x) => text("", x + 10, y + 21, 17, { "font-variant-numeric": "tabular-nums" }));
+    const sum = text("", 448, y + 21, 18, { ...right, "font-weight": 700 });
+    return { values, sum, cells, el: s("g", {}, text(day, 34, y + 21, 18, { "font-weight": 650 }), COL.map((x, i) => box(x, y, WIDE[i], 30, 7, "#fff", { stroke: "#b9c0d3", "stroke-width": 1.4 })), values, sum) };
+  });
+  const focus = box(0, TOP - 1, 10, 32, 8, "none", { stroke: BLUE, "stroke-width": 3 });
+  const caret = box(0, TOP + 7, 2, 17, 0, BLUE);
+  const totalText = text("", 446, 317, 27, { ...right, fill: "#fff", "font-weight": 750, "font-variant-numeric": "tabular-nums" });
+  const total = s("g", {}, box(16, 286, 448, 42, 0, NAVY), box(16, 306, 448, 42, 20, NAVY), text("Total", 34, 317, 20, { fill: "#fff", "font-weight": 650 }), totalText);
+  const sheet = s("g", {}, card(16, 44, 448, 304, 20), ["Time in", "Time out", "Break"].map((v, i) => text(v, COL[i] + 2, 76, 16, { fill: SOFT, "font-weight": 600 })), text("Hours", 448, 76, 16, { ...right, fill: SOFT, "font-weight": 600 }), rows.map((r) => r.el), total, focus, caret);
+
+  // The week as columns, with the last hours in another color
+  const BASE = 288, H = 18 / 60, bar = (i) => 44 + i * 76;
+  const bars = WEEK.map(([day, , , , min], i) => ({ min, fill: box(bar(i), BASE, 52, 0, 7, BLUE), tag: text(hoursText(min), bar(i) + 26, BASE - min * H - 9, 16, { ...middle, "font-weight": 650 }), day: text(day, bar(i) + 26, BASE + 24, 18, { ...middle, fill: SOFT, "font-weight": 600 }) }));
+  const EXTRA = 150, last = bars[4], cut = BASE - (last.min - EXTRA) * H;
+  const extra = box(bar(4), cut, 52, 0, 7, SUN), mark = box(bar(4) - 8, cut - 1.5, 66, 3, 1.5, RED), markText = text("40 h", bar(4) + 63, cut + 6, 17, { fill: RED, "font-weight": 700 });
+  const run = text("", 40, 96, 30, { "font-weight": 750, "font-variant-numeric": "tabular-nums" });
+  const pill = s("g", {}, box(-93, -20, 186, 40, 20, SUN), text("2h 30m overtime", 0, 6, 18, { ...middle, "font-weight": 700 }));
+  const chart = s("g", {}, card(16, 24, 448, 312, 20), text("This week", 40, 62, 20, { fill: SOFT, "font-weight": 650 }), run, box(34, BASE, 412, 1.5, 0, "#b9c0d3"), bars.map((b) => [b.fill, b.tag, b.day]), extra, mark, markText, pill);
+
+  // The pay slip rolls out of a slot
+  const teeth = `M0 0H260V236${Array.from({ length: 13 }, (_, i) => `l-10 ${i % 2 ? -9 : 9}l-10 ${i % 2 ? 9 : -9}`).join("")}Z`;
+  const paid = [["Regular", "40 h \u00d7 $20", "$800.00"], ["Overtime", "2.5 h \u00d7 $30", "$75.00"]];
+  const slipOut = s("g", {}, s("path", { d: teeth, fill: "#fff" }), text("Time card", 22, 52, 23, { "font-weight": 750 }), text("42h 30m", 238, 52, 19, { ...right, fill: SOFT, "font-weight": 600 }),
+    paid.map(([k, how, v], i) => [text(k, 22, 90 + i * 50, 18, { "font-weight": 650 }), text(how, 22, 110 + i * 50, 16, { fill: SOFT }), text(v, 238, 98 + i * 50, 20, { ...right, "font-weight": 600 }), box(22, 120 + i * 50, 216, 1, 0, "#dde1ec")]),
+    text("Total", 22, 208, 21, { "font-weight": 750 }), text("$875.00", 238, 210, 31, { ...right, "font-weight": 750 }));
+  const slot = box(92, 38, 296, 22, 11, "#120d33");
+  const printer = s("g", {}, s("defs", {}, s("clipPath", { id: "slot-clip" }, s("rect", { x: 0, y: 49, width: 480, height: 311 }))), slot, s("g", { "clip-path": "url(#slot-clip)" }, slipOut));
+  const exact = s("g", {}, box(-112, -22, 224, 44, 22, GREEN), s("path", { d: "m-92 0 6 6 11-13", fill: "none", stroke: "#fff", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }), text("Right to the minute", 12, 6, 18, { ...middle, fill: "#fff", "font-weight": 650 }));
+
+  // Monday is typed key by key, the other days follow
+  const KEYS = [["910", 5, "9:10 am"], ["540", 5.9, "5:40 pm"], ["45", 6.8, "45 min"]];
+  const done = (r) => (r ? 7.5 + r * 0.36 : 7.3);
+  return {
+    el: stage("Animation: a day from 9:10 to 5:40 minus lunch is added up by hand and written as 7.45 hours, which loses 18 minutes. In the calculator the times are typed in, the week comes to 42 hours 30 minutes, the time past 40 hours becomes overtime, and the pay is 875 dollars.", noon, sun, dusk, slip, note, short, sheet, chart, printer, exact),
+    duration: 18, starts: [0, 4.4, 9.7, 13.6], poster: 9.5,
+    draw(t) {
+      dusk.setAttribute("opacity", ease(t, 13.4, 1.4).toFixed(3));
+      place(sun, { x: mix(90, 420, t / 16), y: 74 - 40 * Math.sin((t / 16) * Math.PI) + 60 * ease(t, 12.6, 2) });
+
+      const leave = ease(t, 4.1, 0.4);
+      place(slip, { x: 146 - 40 * leave, y: mix(214, 184, ease(t, 0.2)), turn: -4 * ease(t, 0.2), show: ease(t, 0.2, 0.4) * (1 - leave) });
+      place(note, { x: 350 + 40 * leave, y: mix(130, 162, ease(t, 1.2)), turn: 4 * ease(t, 1.2), show: ease(t, 1.2, 0.4) * (1 - leave) });
+      strike.setAttribute("width", (58 * ease(t, 2.4, 0.3)).toFixed(1));
+      good.setAttribute("opacity", ease(t, 2.7, 0.3).toFixed(3));
+      place(short, { x: 360, y: 298, scale: mix(0.6, 1, ease(t, 3.1, 0.35)), show: ease(t, 3.1, 0.25) * (1 - leave) });
+
+      const away = ease(t, 9.7, 0.5);
+      place(sheet, { y: mix(60, 0, ease(t, 4.5, 0.6)) - 60 * away, show: ease(t, 4.5, 0.5) * (1 - away) });
+      rows.forEach(({ values, sum, cells }, r) => {
+        const at = done(r);
+        values.forEach((v, i) => {
+          if (r) return setText(v, t >= at + i * 0.07 ? cells[i] : "");
+          const [keys, from, read] = KEYS[i];
+          setText(v, t >= from + 0.7 ? read : keys.slice(0, Math.max(0, Math.floor((t - from) / 0.16) + 1)));
+        });
+        setText(sum, t >= at + 0.2 ? hoursText(cells[3]) : "");
+      });
+      const box3 = KEYS.reduce((n, k, i) => (t >= k[1] - 0.2 ? i : n), 0);
+      const typing = t >= 4.8 && t < 7.4;
+      focus.setAttribute("x", String(COL[box3] - 1));
+      focus.setAttribute("width", String(WIDE[box3] + 2));
+      const typed = rows[0].values[box3].textContent;
+      caret.setAttribute("x", String(COL[box3] + 11 + typed.length * 9.6));
+      focus.setAttribute("opacity", typing ? "1" : "0");
+      caret.setAttribute("opacity", typing && typed.length < 4 && t % 0.8 < 0.55 ? "1" : "0");
+      setText(totalText, hoursText(WEEK.reduce((n, d, r) => n + d[4] * ease(t, done(r) + 0.2, 0.3), 0)));
+
+      const out = ease(t, 13.6, 0.5);
+      place(chart, { y: mix(60, 0, ease(t, 9.9, 0.6)) - 60 * out, show: ease(t, 9.9, 0.5) * (1 - out) });
+      let sum = 0;
+      bars.forEach((b, i) => {
+        const p = ease(t, 10.3 + i * 0.28, 0.45);
+        const min = (i === 4 ? b.min - EXTRA : b.min) * p;
+        sum += min;
+        b.fill.setAttribute("y", (BASE - min * H).toFixed(2));
+        b.fill.setAttribute("height", (min * H).toFixed(2));
+        b.tag.setAttribute("opacity", ease(t, i === 4 ? 12.4 : 10.6 + i * 0.28, 0.3).toFixed(3));
+      });
+      const over = ease(t, 12.2, 0.5);
+      extra.setAttribute("y", (cut - EXTRA * H * over).toFixed(2));
+      extra.setAttribute("height", (EXTRA * H * over).toFixed(2));
+      const line40 = ease(t, 11.8, 0.3).toFixed(3);
+      mark.setAttribute("opacity", line40);
+      markText.setAttribute("opacity", line40);
+      setText(run, hoursText(sum + EXTRA * over));
+      place(pill, { x: 356, y: 78, scale: mix(0.6, 1, ease(t, 12.5, 0.35)), show: ease(t, 12.5, 0.25) });
+
+      place(printer, { y: mix(-40, 0, ease(t, 13.8, 0.4)), show: ease(t, 13.8, 0.3) });
+      place(slipOut, { x: 110, y: mix(-200, 48, line(t, 14.2, 1.5)) });
+      place(exact, { x: 240, y: 322, scale: mix(0.6, 1, ease(t, 15.9, 0.4)), show: ease(t, 15.9, 0.25) });
+    }
+  };
+}
+
+/* ---------- 3. Hours you can invoice ---------- */
 export function trackerScene() {
   const dusk = s("g", {}, sky("sky-e", "#2a2160", "#7d3f7c"), stars().slice(0, 6));
   const dawn = s("g", {}, sky("sky-w", "#ffc39b", "#ffecd6"));

@@ -1,6 +1,7 @@
 {
   "tools": [
     {"url": "/time-zone-converter/", "label": "Converter", "name": "Time zone converter", "blurb": "Line up cities hour by hour and share a meeting slot."},
+    {"url": "/work-hours-calculator/", "label": "Hours Calculator", "name": "Work hours calculator", "blurb": "Add up your week with breaks, overtime and pay."},
     {"url": "/time-tracker/", "label": "Time Tracker", "name": "Time tracker", "blurb": "Time in, time out, and export your billable hours."},
     {"url": "/digital-clock/", "label": "Clock", "name": "Digital clock", "blurb": "A full-screen clock for any city, with or without seconds.", "clock": true},
     {"url": "/stopwatch/", "label": "Stopwatch", "name": "Stopwatch", "blurb": "Hundredths of a second, with laps compared for you.", "clock": true},

@@ -195,16 +195,23 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent);
 .menu-btn { display: none; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border: 1px solid var(--h-line); border-radius: var(--r); background: transparent; color: var(--h-ink); font-size: .95rem; font-weight: 600; }
 .menu-icon { width: 16px; height: 10px; border-block: 2px solid currentColor; transition: height .16s; }
 .menu-btn[aria-expanded="true"] .menu-icon { height: 2px; border-bottom-color: transparent; }
-@media (min-width: 1000px) {
-  .drop-menu { position: absolute; top: calc(100% + 8px); left: 0; width: 390px; padding: 7px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .16s, transform .16s, visibility .16s; }
+@media (min-width: 1100px) {
+  .drop-menu { position: absolute; top: calc(100% + 8px); left: 0; width: 390px; padding: 7px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); visibility: hidden; opacity: 0; transform: translateY(-6px); }
   .drop-btn[aria-expanded="true"] + .drop-menu { visibility: visible; opacity: 1; transform: none; }
 }
-@media (max-width: 999px) {
+/* Only after the first click, so turning a tablet does not make a menu flash */
+.menus-used :is(.drop-menu, .site-menu) { transition: opacity .16s, transform .16s, visibility .16s; }
+/* The bar needs about 1240px at full size. Below that the links sit closer, and with two timers running the name makes room. */
+@media (min-width: 1100px) and (max-width: 1239px) {
+  .primary-nav > ul > li > a, .drop-btn { padding-inline: 9px; }
+  .site-header:has(#tracker-chip:not([hidden])):has(#countdown-chip:not([hidden])) .brand span { display: none; }
+}
+@media (max-width: 1099px) {
   .chips { margin-left: auto; }
   .chips:not(:has(> :not([hidden]))) { margin-left: 0; }
   .menu-btn { display: inline-flex; order: 3; margin-left: auto; }
   .chips:has(> :not([hidden])) + .menu-btn { margin-left: 0; }
-  .site-menu { display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - var(--header)); overflow-y: auto; padding: 8px max(var(--pad), env(safe-area-inset-right)) 20px max(var(--pad), env(safe-area-inset-left)); background: var(--surface); box-shadow: 0 24px 40px -20px rgb(21 27 51 / .45); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .16s, transform .16s, visibility .16s; }
+  .site-menu { display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - var(--header)); overflow-y: auto; padding: 8px max(var(--pad), env(safe-area-inset-right)) 20px max(var(--pad), env(safe-area-inset-left)); background: var(--surface); box-shadow: 0 24px 40px -20px rgb(21 27 51 / .45); visibility: hidden; opacity: 0; transform: translateY(-8px); }
   .is-open .site-menu { visibility: visible; opacity: 1; transform: none; }
   .primary-nav { margin: 0; }
   .primary-nav > ul { display: grid; gap: 0; }
@@ -463,6 +470,59 @@ dialog h3 { font-size: 1.05rem; }
 .project-list li > span:first-child { display: grid; overflow-wrap: anywhere; }
 .project-list .is-archived { opacity: .7; }
 
+/* ---------- Work hours calculator ---------- */
+.hours { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start; padding: 24px; }
+.hours-tip { margin-bottom: 14px; color: var(--ink-2); }
+.hrs-cols, .hrs-day { display: grid; grid-template-columns: 104px minmax(0, 1fr) 78px; gap: 0 14px; align-items: start; }
+.hrs-cols { padding-bottom: 6px; color: var(--ink-3); font-size: .88rem; font-weight: 600; }
+.hrs-cols > :last-child, .hrs-sum { text-align: right; }
+.hrs-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px 40px; gap: 0 8px; }
+.hrs-day { padding: 5px 0; }
+.hrs-name { padding-top: 10px; line-height: 1.45; }
+.hrs-name strong { font-weight: 600; }
+.hrs-name span { display: block; color: var(--ink-3); font-size: .85rem; }
+.hrs-name span:empty { display: none; }
+.hrs-shifts { display: grid; gap: 8px; }
+.hrs-box { display: flex; align-items: center; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
+.hours .hrs-box input:not([type="checkbox"]):not([type="file"]) { flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0 4px 0 12px; border: 0; background: none; font-variant-numeric: tabular-nums; }
+.hours .hrs-box input:focus-visible { outline: none; }
+.hrs-box:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+.hrs-box:has([aria-invalid]) { border-color: var(--live); }
+.half { flex: none; height: 34px; margin-right: 4px; padding: 0 8px; border: 0; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: .88rem; font-weight: 650; }
+.shift-btn { height: 44px; padding: 0; border: 0; border-radius: var(--r); background: transparent; color: var(--ink-3); font-size: 1.4rem; line-height: 1; }
+.shift-btn:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+.shift-btn:disabled { opacity: .3; }
+.hrs-note { grid-column: 1 / -1; padding-top: 4px; color: var(--ink-3); font-size: .9rem; }
+.hrs-note:empty { display: none; }
+.hrs-note.form-error { color: var(--live); }
+.hrs-sum { line-height: 1.3; padding-top: 3px; }
+.hrs-sum strong { display: block; font-weight: 650; }
+.hrs-sum span { color: var(--ink-3); font-size: .88rem; }
+.week + .week { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+.week-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 4px; }
+.week-head h2 { font-size: 1.1rem; }
+.week-head p { color: var(--ink-2); }
+.week-head .btn { margin-left: auto; min-height: 36px; }
+.hours-tools { margin-top: 14px; }
+.hours-more { margin-top: 14px; }
+.hours-more summary { width: max-content; padding: 6px 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.hours-more .field-row { padding-top: 8px; }
+.hours-side { position: sticky; top: calc(var(--header) + 16px); display: grid; gap: 14px; }
+.hours-total { display: grid; align-content: start; padding: 16px 20px; border-radius: 16px; background: var(--solid); color: var(--on-solid); }
+.hours-big { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; }
+.hours-big strong { font-size: 2.3rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
+.hours-pay { font-size: 1.35rem; font-weight: 650; min-height: 1.55em; }
+.hours-hint { font-size: .92rem; min-height: 1.55em; }
+.hours .field-row { align-items: start; }
+.hours-lines { font-size: .95rem; }
+.hours-lines:empty { display: none; }
+.hours-lines div { display: grid; grid-template-columns: 1fr auto 6.2em; gap: 0 12px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.hours-lines dt { color: var(--ink-2); }
+.hours-lines dd { text-align: right; }
+.hours-lines dd:last-child { font-weight: 600; }
+.hours-export .btn { flex: 1 1 auto; min-height: 44px; }
+.mini { max-width: 520px; }
+
 /* ---------- Contact and blog ---------- */
 .contact-form { max-width: 620px; padding: 28px; }
 .form-status:empty { display: none; }
@@ -563,6 +623,16 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   :root:not([data-theme="light"]) .sky-art .orb { opacity: .25; }
 }
 @media (max-width: 1023px) {
+  .hours { display: block; }
+  .hours-side { display: contents; }
+  .hours-side > * { margin-top: 14px; }
+  /* The total stays in view at the bottom while the rows scroll by */
+  .hours-total { position: sticky; z-index: 10; bottom: max(8px, env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) auto; padding: 10px 16px; box-shadow: var(--shadow); }
+  .hours-total .hours-big { justify-content: flex-start; }
+  .hours-big strong { font-size: 1.6rem; }
+  .hours-pay { min-height: 0; align-self: center; }
+  .hours-hint { grid-column: 1 / -1; min-height: 0; }
+  [data-page="hours"] .toast { bottom: 104px; }
   .two-col, .explain, .home-faq { grid-template-columns: minmax(0, 1fr); }
   .is-flipped .explain-text { order: 0; }
   .explain .player { order: -1; }
@@ -590,12 +660,24 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
 }
 @media (max-width: 760px) {
   :root { --pad: 16px; --header: 60px; }
+  .home-hero .btn-big { padding-inline: 16px; }
   .sky-head { padding: calc(var(--header) + 20px) 0 28px; }
   .sky-head.is-deep { padding-bottom: 88px; }
   .page-body { padding-top: 24px; }
   .page-body.is-over { margin-top: -64px; }
   .sky-art .orb { left: calc(66% + var(--orb, .5) * 16%); top: calc(62% - var(--orb-up, 1) * 34%); }
   .card, .punch, .sheet { padding: 16px; }
+  .hrs-cols { display: none; }
+  .hrs-day { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 7px 0; }
+  .hrs-shifts { grid-row: 2; grid-column: 1 / -1; }
+  .hrs-name { padding: 0; }
+  .hrs-name span { display: inline; margin-left: 4px; }
+  .hrs-sum { padding: 0; line-height: 1.45; }
+  .hrs-sum strong { display: inline; margin-right: 6px; }
+  .hrs-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 70px 34px; gap: 0 6px; }
+  .hours .hrs-box input:not([type="checkbox"]):not([type="file"]) { padding-left: 10px; }
+  .half { padding: 0 6px; }
+  .mini :is(th, td) { padding: 9px 4px; }
   .converter-toolbar { display: grid; }
   .search { max-width: none; }
   .date-controls { flex-wrap: wrap; }
@@ -636,6 +718,12 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .home-clocks a { padding: 18px 16px; }
   .player { border-radius: 18px; }
 }
+@media (max-width: 380px) {
+  .hours { padding: 12px; }
+  .hrs-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 60px 28px; gap: 0 4px; }
+  .hours .hrs-box input:not([type="checkbox"]):not([type="file"]) { padding: 0 0 0 7px; }
+  .half { margin-right: 3px; padding: 0 4px; font-size: .82rem; }
+}
 @media (max-width: 400px) {
   .brand span { font-size: 1.02rem; }
   .date-strip .far { display: none; }
@@ -662,6 +750,10 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   #print-sheet th, #print-sheet td { padding: 5pt 6pt 5pt 0; border-bottom: .5pt solid #bbb; vertical-align: top; color: #000; }
   #print-sheet .right { text-align: right; }
   #print-sheet tr { break-inside: avoid; }
+  #print-sheet .print-sums { width: auto; min-width: 50%; margin: 14pt 0 0 auto; }
+  .print-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 30pt 24pt; margin-top: 44pt; font-size: 9pt; }
+  .print-sign p { padding-top: 4pt; border-top: .5pt solid #000; }
+  .print-made { margin-top: 28pt; color: #555; font-size: 8pt; }
   .print-total { margin-top: 14pt; font-size: 13pt; font-weight: 700; text-align: right; }
   @page { margin: 16mm; }
 }

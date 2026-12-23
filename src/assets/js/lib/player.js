@@ -46,6 +46,7 @@ export function pointer(stops, clicks) {
 }
 
 const clock = (sec) => `0:${String(Math.round(sec)).padStart(2, "0")}`;
+let stopCurrent = null; // pauses the player that is running, so two never move at once
 
 export function createPlayer(root, scene, onPlay) {
   const button = root.querySelector(".player-play");
@@ -84,6 +85,8 @@ export function createPlayer(root, scene, onPlay) {
     frame = requestAnimationFrame(tick);
   }
   function play() {
+    if (stopCurrent !== pause) stopCurrent?.();
+    stopCurrent = pause;
     if (t >= duration) t = 0;
     playing = true;
     last = performance.now();
@@ -92,6 +95,7 @@ export function createPlayer(root, scene, onPlay) {
     paintButton();
   }
   function pause() {
+    if (stopCurrent === pause) stopCurrent = null;
     playing = false;
     cancelAnimationFrame(frame);
     paintButton();
@@ -107,13 +111,14 @@ export function createPlayer(root, scene, onPlay) {
   paint();
   paintButton();
 
-  // Plays once when it comes into view, unless the visitor prefers less motion or has used the controls.
+  // Plays once when most of it is in view, unless the visitor prefers less motion or has used the controls.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let started = false, resume = false;
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
+  new IntersectionObserver((entries) => {
+    const seen = entries.at(-1).intersectionRatio;
+    if (seen >= 0.6) {
       if (!started && !touched) { started = true; t = 0; play(); } else if (resume) play();
       resume = false;
-    } else if (playing && entry.intersectionRatio < 0.2) { resume = true; pause(); }
-  }, { threshold: [0, 0.2, 0.65] }).observe(root.querySelector(".player-stage"));
+    } else if (playing && seen < 0.2) { resume = true; pause(); }
+  }, { threshold: [0, 0.2, 0.6] }).observe(root.querySelector(".player-stage"));
 }

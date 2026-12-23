@@ -2,15 +2,20 @@
 layout: layouts/base.njk
 permalink: /
 script: home
-seoTitle: "Time Zone Converter & Time Tracker for Freelancers | DigitalClockApp"
+seoTitle: "Time Zone Converter & Work Hours Calculator | DigitalClockApp"
 title: Meeting times and work hours, sorted
-description: See what a meeting time means in every city, and track your hours for clean invoices. A free time zone converter and time tracker for freelancers. No sign-up.
+description: Free time tools for freelancers and remote teams. See a meeting time in every city, add up your work hours and pay, and track time for invoices. No sign-up.
 steps:
   zones:
     - ["Someone says 3 pm.", "They mean their 3 pm. You find out later."]
     - ["Line up the cities.", "Every column is the same moment, so 3 pm in New York sits right above 4 am in Manila."]
     - ["Drag a better slot.", "The times for each city change as you go."]
     - ["Send it.", "Copy the times for every city, share a link, or add it to your calendar."]
+  hours:
+    - ["9:10 to 5:40, minus lunch.", "By hand it is slow and easy to get wrong. 7h 45m is not 7.45 hours. It is 7.75."]
+    - ["Type your times.", "Short is fine: 9, 930 or 5p. Breaks come off by themselves."]
+    - ["Overtime gets its own line.", "Hours past 40 count at time and a half. You can change the rule."]
+    - ["There is your pay.", "Print it, save a PDF or copy it. Every minute is counted."]
   tracker:
     - ["Guessed hours are hard to bill.", "Notes get lost and start times get fuzzy."]
     - ["Time in, break, time out.", "One button each. Breaks are not counted."]
@@ -29,10 +34,11 @@ steps:
   <div class="wrap">
     <div class="hero-copy">
       <h1>{{ title }}</h1>
-      <p>See what 3 pm means in every city, and log your hours for clean invoices. Free, with no sign-up.</p>
+      <p>See what 3 pm means in every city, add up your work week, and log hours for clean invoices. Free, with no sign-up.</p>
       <div class="btn-row">
         <a class="btn btn-sun btn-big" href="/time-zone-converter/">Convert a time</a>
-        <a class="btn btn-sky btn-big" href="/time-tracker/">Track my hours</a>
+        <a class="btn btn-sky btn-big" href="/work-hours-calculator/">Add up my hours</a>
+        <a class="btn btn-sky btn-big" href="/time-tracker/">Track my time</a>
       </div>
     </div>
     <section class="day-panel" aria-labelledby="day-h">
@@ -65,7 +71,17 @@ steps:
     {% include "player.njk" %}
   </section>
 
-  <section class="explain is-flipped" id="explain-tracker" aria-labelledby="tracker-h">
+  <section class="explain is-flipped" id="explain-hours" aria-labelledby="hours-h">
+    <div class="explain-text">
+      <h2 id="hours-h">How many hours did you work?</h2>
+      <p>The <a href="/work-hours-calculator/">work hours calculator</a> adds up your week, with breaks, overtime and pay.</p>
+      {{ chapters(steps.hours) }}
+      <a class="btn btn-solid btn-big" href="/work-hours-calculator/">Add up my hours</a>
+    </div>
+    {% include "player.njk" %}
+  </section>
+
+  <section class="explain" id="explain-tracker" aria-labelledby="tracker-h">
     <div class="explain-text">
       <h2 id="tracker-h">Hours you can put on an invoice</h2>
       <p>The <a href="/time-tracker/">time tracker</a> is for freelancers who are paid by the hour.</p>
@@ -86,7 +102,7 @@ steps:
       <h3>Is it free?</h3>
       <p>Yes, all of it. Ads on the tool pages pay for the site.</p>
       <h3>Do I need an account?</h3>
-      <p>No. Your cities and time log are saved in the browser you use. They do not move to another device by themselves, so the time tracker has a backup button.</p>
+      <p>No. Your cities, time card and time log are saved in the browser you use. They do not move to another device by themselves, so the time tracker has a backup button.</p>
       <h3>Does it know about daylight saving time?</h3>
       <p>Yes. Pick a date and the converter uses the rules in force on that day, for every city.</p>
       <h3>Can I use it on my phone?</h3>
