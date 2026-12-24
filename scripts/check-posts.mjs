@@ -1,5 +1,5 @@
 // Checks every blog post and lists what is scheduled. Run: npm run check
-import { loadPosts, validatePost, earlyLinks, isPublished, toDateStr, todayStr, site } from "./lib/posts.mjs";
+import { loadPosts, validatePost, deadLinks, isPublished, toDateStr, todayStr, site } from "./lib/posts.mjs";
 
 let failed = 0;
 const scheduled = [];
@@ -7,7 +7,7 @@ let live = 0;
 const posts = loadPosts();
 for (const post of posts) {
   const { errors, warnings } = post.parseError ? { errors: [post.parseError], warnings: [] } : validatePost(post);
-  if (!post.parseError && !post.data.draft) errors.push(...earlyLinks(post, posts));
+  if (!post.parseError && !post.data.draft) errors.push(...deadLinks(post, posts));
   if (errors.length) failed += 1;
   errors.forEach((m) => console.error(`ERROR   src/posts/${post.file}: ${m}`));
   warnings.forEach((m) => console.log(`note    src/posts/${post.file}: ${m}`));

@@ -1,6 +1,7 @@
 // Shared rules for blog posts. Used by the site build, the checker and the "New blog post" form.
 import { readFileSync, readdirSync } from "node:fs";
 import matter from "gray-matter";
+import { readEvents, untilView } from "../../src/assets/js/lib/until.js";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 export const site = read("../../src/_data/site.json");
@@ -42,7 +43,7 @@ export function matchCategory(value) {
 }
 
 /** Returns { errors, warnings } in plain language. */
-export function validatePost({ slug, data, body }) {
+export function validatePost({ slug, data, body }, now = Date.now()) {
   const errors = [];
   const warnings = [];
   if (!data.title || !String(data.title).trim()) errors.push("The title is missing.");
@@ -59,6 +60,16 @@ export function validatePost({ slug, data, body }) {
   if (data.convert !== undefined && data.convert !== "minutes" && !(Array.isArray(data.convert) && data.convert.length === 2 && data.convert.every((n) => Object.hasOwn(places, n)))) {
     errors.push(`"convert" must be "minutes" or two of these places: ${Object.keys(places).join(", ")}. Example: ["New York", "India"].`);
   }
+  if (data.countdown !== undefined) {
+    if (data.convert !== undefined) errors.push('"convert" and "countdown" both fill the box at the top. Use one of them.');
+    try {
+      const { left, when } = untilView(readEvents(data.countdown), now, site.publishTimeZone);
+      const next = when.match(/\b20\d\d\b/)[0];
+      const says = `${data.title} ${data.description}`.match(/\b20\d\d\b/)?.[0];
+      if (left < 0) warnings.push('Every date in "countdown" has passed. Add the next ones, and check the year in the title.');
+      else if (says && says < next) warnings.push(`The next date is in ${next}, but the title or description says ${says}. Update the article for ${next}.`);
+    } catch (err) { errors.push(err.message); }
+  }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`The file name "${slug}" can only use lowercase letters, numbers and dashes.`);
   const words = String(body || "").split(/\s+/).filter(Boolean).length;
   if (words === 0) errors.push("The article text is empty.");
@@ -67,17 +78,29 @@ export function validatePost({ slug, data, body }) {
   return { errors, warnings };
 }
 
-/** Links to articles that will not be online yet on the day this post goes live. They would stop that day's publish. A post that is already live may link to anything that is live today. */
-export function earlyLinks(post, posts, today = todayStr()) {
-  const date = toDateStr(post.data.date);
-  const day = date > today ? date : today;
+/** Whether an article belongs beside a tool today. One about an event is there in the ten weeks before its next date, so the list never shows an event that is over. */
+export function fitsNow({ countdown }, now = Date.now()) {
+  if (!countdown) return true;
+  const { left } = untilView(readEvents(countdown), now, site.publishTimeZone);
+  return left >= 0 && left <= 70;
+}
+
+/** Links that would never work. A link to a later article is fine, see withoutWaitingLinks. */
+export function deadLinks(post, posts) {
   const slugs = [...String(post.body || "").matchAll(/\]\(\/blog\/([a-z0-9-]+)\/?(?:#[^)]*)?\)/g)].map((m) => m[1]);
   return [...new Set(slugs)].flatMap((slug) => {
     const target = posts.find((p) => p.slug === slug);
     if (!target) return [`It links to /blog/${slug}/, which does not exist.`];
-    if (target.data.draft) return [`It links to /blog/${slug}/, which is a draft.`];
-    const live = toDateStr(target.data.date);
-    return live > day ? [`It links to /blog/${slug}/, which only goes live on ${live}. Link to an earlier article instead.`] : [];
+    return target.data.draft ? [`It links to /blog/${slug}/, which is a draft.`] : [];
+  });
+}
+
+/** A link to an article that is not online yet becomes plain text. The site is built every night, so the link comes back the day that article goes live. */
+export function withoutWaitingLinks(tokens, waiting) {
+  let off = false;
+  return tokens.filter(({ type, attrs }) => {
+    if (type === "link_open") off = waiting.has(attrs.find(([name]) => name === "href")[1].match(/^\/blog\/([a-z0-9-]+)\/?(?:#|$)/)?.[1]);
+    return !(off && type.startsWith("link_"));
   });
 }
 

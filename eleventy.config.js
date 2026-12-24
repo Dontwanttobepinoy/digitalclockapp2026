@@ -1,12 +1,14 @@
 import { createHash } from "node:crypto";
 import { readFileSync, rmSync } from "node:fs";
 import esbuild from "esbuild";
-import { site, categories, places, isPublished, toDateStr, todayStr, slugify, matchCategory } from "./scripts/lib/posts.mjs";
+import { categories, fitsNow, isPublished, loadPosts, matchCategory, places, site, slugify, toDateStr, todayStr, withoutWaitingLinks } from "./scripts/lib/posts.mjs";
 import { wallToEpoch, zonedParts, clockTime, shortDate, pad2, WEEKDAY_LONG } from "./src/assets/js/lib/time.js";
 import { pairView, officeRows } from "./src/assets/js/lib/pair.js";
 import { midnights } from "./src/assets/js/lib/new-year.js";
 import { hoursText } from "./src/assets/js/lib/hours.js";
 import { lengthWords } from "./src/assets/js/lib/duration.js";
+import { readEvents, builtView, calendarEntry } from "./src/assets/js/lib/until.js";
+import { googleEvent } from "./src/assets/js/lib/share.js";
 
 const OUT = "_site";
 const manifest = {};
@@ -53,11 +55,18 @@ function buildCsp(allowAds, inlineHash) {
   return [...rules, "object-src 'none'", "base-uri 'self'"].join("; ");
 }
 
+// Dates, times and short amounts never break over two lines: "March 14", "9:00 am", "3.5 hours", "next day".
+const TOGETHER = [/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?) (\d{1,2})\b/g, /(\d) (am|pm|hours?|minutes?)\b/g, /\b(next) (day)\b/g];
+const keepTogether = (text) => TOGETHER.reduce((t, pattern) => t.replace(pattern, "$1\u00a0$2"), text);
+const goesOnline = (data) => isPublished(data) || Boolean(process.env.PREVIEW_SCHEDULED);
+
 export default function (config) {
   let live = true;
+  let waiting = new Set(); // articles that are not online yet
 
   config.on("eleventy.before", async ({ runMode }) => {
     live = runMode === "build";
+    waiting = new Set(loadPosts().filter((p) => !goesOnline(p.data)).map((p) => p.slug));
     rmSync(`${OUT}/assets/build`, { recursive: true, force: true });
     const result = await esbuild.build({
       entryPoints: ["src/assets/js/core.js", "src/assets/js/pages/*.js", "src/assets/css/site.css"],
@@ -112,7 +121,7 @@ export default function (config) {
   /* ---------- Blog ---------- */
   config.addPreprocessor("schedule", "md", (data) => {
     if (!data.page.inputPath.includes("/src/posts/")) return;
-    if (!isPublished(data) && !process.env.PREVIEW_SCHEDULED) return false; // not due yet: leave it out of the site
+    if (!goesOnline(data)) return false; // not due yet: leave it out of the site
   });
   config.addCollection("posts", (api) => api.getFilteredByGlob("src/posts/*.md").sort((a, b) =>
     toDateStr(b.data.date).localeCompare(toDateStr(a.data.date)) || a.fileSlug.localeCompare(b.fileSlug)));
@@ -120,6 +129,7 @@ export default function (config) {
   config.addFilter("niceDate", (v) => new Date(`${toDateStr(v)}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" }));
   config.addFilter("rfcDate", (v) => new Date(`${toDateStr(v)}T00:00:00Z`).toUTCString());
   config.addFilter("category", (v) => matchCategory(v));
+  config.addFilter("keepTogether", keepTogether);
   config.addFilter("sky", (cat) => ["day", "evening", "dawn", "night"][categories.indexOf(cat) % 4] || "day"); // picture on blog cards
   config.addFilter("readTime", (html) => `${Math.max(1, Math.round(String(html).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220))} min read`);
   config.addFilter("related", (posts, url, category) => {
@@ -130,8 +140,8 @@ export default function (config) {
   config.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
   config.addFilter("limit", (arr, n) => arr.slice(0, n));
   config.addFilter("fixed", (n) => Number(n).toFixed(2));
-  // The articles named in a page's "guides" that are already online, in that order. Later ones join by themselves.
-  config.addFilter("pick", (posts, slugs = []) => slugs.map((slug) => posts.find((p) => p.fileSlug === slug)).filter(Boolean));
+  // The articles named in a page's "guides" that are already online, in that order. Later ones join by themselves, and event articles only when their event is near.
+  config.addFilter("pick", (posts, slugs = []) => slugs.map((slug) => posts.find((p) => p.fileSlug === slug)).filter((p) => p && fitsNow(p.data)));
 
   // The day a tool page last changed, from "updated" in its front matter, for the sitemap.
   config.addFilter("lastmod", (pages, url) => { const day = toDateStr(pages.find((p) => p.url === url)?.data.updated); return day ? `<lastmod>${day}</lastmod>` : ""; });
@@ -146,6 +156,14 @@ export default function (config) {
   // Office hours in each place, as seen from another one. Places that change their clocks get two rows.
   config.addFilter("officeRows", (names, home) => names.flatMap((name) => officeRows(place(name), place(home), Number(todayStr().slice(0, 4)))));
   config.addFilter("clockValue", (p) => `${pad2(p.hour)}:${pad2(p.minute)}`);
+
+  /* ---------- Days until an event ---------- */
+  // "countdown" from an article's settings becomes everything _includes/until.njk needs. Built again every night, so the number is right without a script too.
+  config.addFilter("until", (lines, url) => {
+    const events = readEvents(lines);
+    const view = builtView(events, Date.now(), site.publishTimeZone);
+    return { events, view, google: googleEvent(calendarEntry(view.event, site.url + url)) };
+  });
 
   /* ---------- Time calculators ---------- */
   config.addFilter("hoursText", hoursText); // 200 (minutes) is 3h 20m
@@ -185,11 +203,12 @@ export default function (config) {
         }
       });
     });
-    // Dates, times and short amounts never break over two lines: "March 14", "9:00 am", "3.5 hours", "next day", "UTC−5".
-    const together = [/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?) (\d{1,2})\b/g, /(\d) (am|pm|hours?|minutes?)\b/g, /\b(next) (day)\b/g];
+    md.core.ruler.push("dca_waiting", (state) => {
+      for (const token of state.tokens) if (token.children) token.children = withoutWaitingLinks(token.children, waiting);
+    });
     md.core.ruler.push("dca_together", (state) => {
       for (const { children } of state.tokens) for (const t of children || []) if (t.type === "text") {
-        for (const pattern of together) t.content = t.content.replace(pattern, "$1\u00a0$2");
+        t.content = keepTogether(t.content);
         t.content = t.content.replace(/\b(UTC|GMT)-(?=\d)/g, "$1\u2212"); // a real minus sign
       }
     });

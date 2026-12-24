@@ -1,0 +1,14 @@
+{# Days until an event. Needs until: { events, view, google } from the "until" filter. #}
+<section class="card until" id="until" data-events="{{ until.events | json }}" aria-label="Countdown">
+  <p class="until-sheet" aria-hidden="true"><span id="until-month">{{ until.view.month }}</span><b id="until-day" class="num">{{ until.view.day }}</b><span id="until-weekday">{{ until.view.weekday }}</span></p>
+  <div class="until-text">
+    <p class="until-say"><strong id="until-big">{{ until.view.big }}</strong> <span id="until-rest">{{ until.view.rest }}</span></p>
+    <p class="until-when" id="until-when">{{ until.view.when }}</p>
+    <p class="until-more" id="until-more">{{ until.view.more }}</p>
+  </div>
+  <div class="btn-row" role="group" aria-labelledby="until-save">
+    <span id="until-save">Save the date:</span>
+    <a class="btn" id="until-google" href="{{ until.google }}" target="_blank" rel="noopener">Google Calendar</a>
+    <button type="button" class="btn" id="until-ics">Other calendar</button>
+  </div>
+</section>

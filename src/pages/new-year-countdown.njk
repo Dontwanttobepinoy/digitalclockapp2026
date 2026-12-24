@@ -5,7 +5,7 @@ shared:
   description: Open the link to see how long until midnight, and what time that is where you are.
 pagination: { data: addresses, size: 1, alias: address }
 permalink: "{{ address }}"
-updated: 2026-12-24
+updated: 2026-12-25
 script: new-year
 eleventyComputed:
   seoTitle: "New Year Countdown {{ build.newYear }}: Live Clock for Any City"
@@ -15,7 +15,7 @@ appName: DigitalClockApp New Year countdown
 lede: Days, hours and seconds until midnight, where you are or where they are.
 image: /assets/images/new-year-countdown.png
 features: ["Countdown to midnight in any city", "The time it will be on your own clock", "Full-screen view for a TV or projector", "Order of midnight around the world", "Link to share the countdown for a city"]
-guides: [which-country-celebrates-new-year-first, holidays-2027, working-hours-in-2027, philippine-holidays-2027, us-federal-holidays-2027, international-date-line-explained]
+guides: [which-country-celebrates-new-year-first, when-is-chinese-new-year, days-until-christmas, holidays-2027, working-hours-in-2027, philippine-holidays-2027, us-federal-holidays-2027, international-date-line-explained]
 ---
 {% set world = build.newYear | midnights %}
 <section aria-label="Countdown">

@@ -4,7 +4,7 @@ import { searchCities, searchOnline, regionOf } from "../lib/cities.js";
 import {
   MONTH_SHORT, MONTH_LONG, WEEKDAY_SHORT, zonedParts, slotToEpoch, offsetMinutes, relativeLabel, clockTime,
   shortDate, longDate, slotDuration, shiftDate, parseDate, isRealDate, isValidZone, pad2, dateStr, hourKind, sameZone, zoneName } from "../lib/time.js";
-import { parseCityParam, cityParam, readableQuery, icsEvent, utcStamp } from "../lib/share.js";
+import { parseCityParam, cityParam, readableQuery, icsEvent, googleEvent } from "../lib/share.js";
 
 const SLOTS = 48;
 const narrow = matchMedia("(max-width: 1023px)");
@@ -456,15 +456,11 @@ $("ex-link").addEventListener("click", async () => {
   track("slot_export", { format: "link" });
 });
 $("ex-gcal").addEventListener("click", () => {
-  const { from, to } = selTimes();
-  const url = new URL("https://calendar.google.com/calendar/render");
-  url.search = new URLSearchParams({ action: "TEMPLATE", text: "Team sync", dates: `${utcStamp(from)}/${utcStamp(to)}`, details: invite() });
-  window.open(url.href, "_blank", "noopener,noreferrer");
+  window.open(googleEvent({ ...selTimes(), title: "Team sync", details: invite() }), "_blank", "noopener,noreferrer");
   track("slot_export", { format: "google" });
 });
 $("ex-ics").addEventListener("click", () => {
-  const { from, to } = selTimes();
-  download(`meeting-${view.date}.ics`, icsEvent({ from, to, title: "Team sync", details: invite() }), "text/calendar;charset=utf-8");
+  download(`meeting-${view.date}.ics`, icsEvent({ ...selTimes(), title: "Team sync", details: invite() }), "text/calendar;charset=utf-8");
   toast("Calendar file downloaded.");
   track("slot_export", { format: "ics" });
 });

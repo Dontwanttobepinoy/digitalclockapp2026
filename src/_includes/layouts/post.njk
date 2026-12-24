@@ -6,6 +6,7 @@ section: blog
 ---
 {% set cat = category | category %}
 {% if convert and convert != "minutes" %}{% set pair = convert | pair %}{% endif %}
+{% if countdown %}{% set until = countdown | until(page.url) %}{% endif %}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
   "@graph": [
@@ -32,11 +33,11 @@ section: blog
   ]
 } | json | safe }}</script>
 <article>
-  <header class="sky-head{% if convert %} is-deep{% endif %}">
+  <header class="sky-head{% if convert or countdown %} is-deep{% endif %}">
   {% include "sky.njk" %}
   <div class="wrap post-head">
     <p class="crumbs"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {{ cat }}</p>
-    <h1>{{ title }}</h1>
+    <h1>{{ title | keepTogether }}</h1>
     <p class="post-meta">
       <time datetime="{{ date | isoDate }}">{{ date | niceDate }}</time>
       {% if updated %}<span>Updated <time datetime="{{ updated | isoDate }}">{{ updated | niceDate }}</time></span>{% endif %}
@@ -44,8 +45,8 @@ section: blog
     </p>
   </div>
   </header>
-  <div class="wrap page-body post{% if convert %} is-over{% endif %}">
-  {% if pair %}{% include "pair.njk" %}{% elif convert %}{% include "decimal.njk" %}{% endif %}
+  <div class="wrap page-body post{% if convert or countdown %} is-over{% endif %}">
+  {% if until %}{% include "until.njk" %}{% elif pair %}{% include "pair.njk" %}{% elif convert %}{% include "decimal.njk" %}{% endif %}
   <div class="prose">
     {{ content | safe }}
   </div>
