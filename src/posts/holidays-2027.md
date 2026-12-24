@@ -16,29 +16,29 @@ ctaUrl: "/time-zone-converter/"
 | January 1 | Friday | New Year's Day |
 | January 18 | Monday | Martin Luther King Jr. Day (US) |
 | February 6 | Saturday | [Chinese New Year](/blog/when-is-chinese-new-year/) |
-| February 8\* | Monday | Ramadan begins |
-| February 14 | Sunday | Valentine's Day |
+| February 8\* | Monday | [Ramadan](/blog/when-is-ramadan/) begins |
+| February 14 | Sunday | [Valentine's Day](/blog/days-until-valentines-day/) |
 | February 15 | Monday | Presidents' Day (US) |
 | March 9 or 10\* | Tuesday or Wednesday | Eid al-Fitr |
 | March 17 | Wednesday | St. Patrick's Day |
 | March 26 | Friday | Good Friday |
-| March 28 | Sunday | Easter |
+| March 28 | Sunday | [Easter](/blog/when-is-easter/) |
 | April 21 | Wednesday, at sunset | Passover begins |
-| May 9 | Sunday | Mother's Day (US, Canada, Australia, Philippines) |
+| May 9 | Sunday | [Mother's Day](/blog/when-is-mothers-day/) (US, Canada, Australia, Philippines) |
 | May 16 or 17\* | Sunday or Monday | Eid al-Adha |
 | May 31 | Monday | Memorial Day (US) |
 | June 19 | Saturday | Juneteenth (US) |
-| June 20 | Sunday | Father's Day (US, UK, Canada, Philippines) |
+| June 20 | Sunday | [Father's Day](/blog/when-is-fathers-day/) (US, UK, Canada, Philippines) |
 | July 4 | Sunday | Independence Day (US) |
 | September 6 | Monday | Labor Day (US, Canada) |
 | October 11 | Monday | Columbus Day (US), Thanksgiving (Canada) |
-| October 29 | Friday | Diwali |
-| October 31 | Sunday | Halloween |
+| October 29 | Friday | [Diwali](/blog/when-is-diwali/) (India) |
+| October 31 | Sunday | [Halloween](/blog/days-until-halloween/) |
 | November 11 | Thursday | Veterans Day (US) |
-| November 25 | Thursday | Thanksgiving (US) |
+| November 25 | Thursday | [Thanksgiving](/blog/days-until-thanksgiving-and-black-friday/) (US) |
 | November 26 | Friday | Black Friday |
 | December 24 | Friday, at sunset | Hanukkah begins |
-| December 25 | Saturday | Christmas Day |
+| December 25 | Saturday | [Christmas Day](/blog/days-until-christmas/) |
 
 \* Follows the moon, so it can move by a day.
 
