@@ -57,6 +57,8 @@ function paint() {
 function paintSlow(now, target) {
   const next = rows.find((r) => r.at > now);
   const elsewhere = city !== here && !sameZone(city.zone, here.zone);
+  // The page is built for one year. On January 2 a city can already be counting to the next one.
+  for (const [el, text] of [[document.querySelector("h1"), "textContent"], [document, "title"]]) el[text] = el[text].replace(/\d{4}/, target.year);
   $("ny-when").textContent = !target.isDay ? `${longWhen(target.at, city.zone)}${city === here ? "" : ` in ${city.name}`}`
     : next ? `Next: ${next.names}, in ${roughly(next.at - now)}` : "";
   $("ny-you").textContent = !target.isDay && elsewhere ? `${longWhen(target.at, here.zone)} where you are` : "";

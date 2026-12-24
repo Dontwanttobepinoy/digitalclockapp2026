@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import matter from "gray-matter";
-import { earlyLinks, isPublished, slugify, todayStr, toDateStr } from "../scripts/lib/posts.mjs";
+import { deadLinks, isPublished, slugify, todayStr, toDateStr, validatePost, withoutWaitingLinks } from "../scripts/lib/posts.mjs";
 import { buildPost, toFile } from "../scripts/issue-to-post.mjs";
 
 const form = (o = {}) => {
@@ -37,17 +37,24 @@ test("AI chat code fences are removed and addresses are safe", () => {
   assert.equal(slugify("../../Évil & Co's Post!"), "evil-and-cos-post");
   assert.equal(buildPost(form({ "Web address": "../../x" }), 1).slug, "x");
 });
-test("a post may only link to articles that are already out on its day", () => {
+test("links to missing articles and drafts are caught, links to later ones are fine", () => {
   const post = (slug, date, body = "", extra = {}) => ({ slug, body, data: { date, ...extra } });
-  const old = post("old", "2027-01-05");
-  const later = post("later", "2027-02-02");
-  const all = [old, later, post("hidden", "2027-01-01", "", { draft: true })];
-  const links = (body, today = "2027-01-01") => earlyLinks(post("new", "2027-01-12", body), all, today);
-  assert.deepEqual(links("See [this](/blog/old/) and [tool](/time-tracker/)."), []);
-  assert.match(links("[x](/blog/later/)")[0], /2027-02-02/);
+  const all = [post("later", "2027-02-02"), post("hidden", "2027-01-01", "", { draft: true })];
+  const links = (body) => deadLinks(post("new", "2027-01-12", body), all);
+  assert.deepEqual(links("See [this](/blog/later/) and [tool](/time-tracker/)."), []);
   assert.match(links("[x](/blog/nope/#part)")[0], /does not exist/);
   assert.match(links("[x](/blog/hidden/)")[0], /draft/);
-  // Once the post is live, what counts is today, so an old post can be updated with links to newer ones.
-  assert.match(links("[x](/blog/later/)", "2027-02-01")[0], /2027-02-02/);
-  assert.deepEqual(links("[x](/blog/later/)", "2027-02-02"), []);
+});
+test("a link to an article that is not online yet is plain text", () => {
+  const line = (href) => [{ type: "text", content: "See " }, { type: "link_open", attrs: [["href", href]] }, { type: "text", content: "Easter" }, { type: "link_close" }, { type: "text", content: "." }];
+  const left = (href) => withoutWaitingLinks(line(href), new Set(["when-is-easter"])).map((t) => t.content || t.type).join("|");
+  for (const href of ["/blog/when-is-easter/", "/blog/when-is-easter", "/blog/when-is-easter/#dates"]) assert.equal(left(href), "See |Easter|.");
+  for (const href of ["/blog/when-is-easter-monday/", "/time-tracker/", "https://example.com/blog/when-is-easter/"]) assert.equal(left(href), "See |link_open|Easter|link_close|.");
+});
+test("the countdown in a post's settings is checked", () => {
+  const check = (data) => validatePost({ slug: "x", body: "word ".repeat(400), data: { title: "T", description: "d".repeat(130), date: "2027-01-05", category: "Holidays", ...data } });
+  assert.deepEqual(check({ countdown: { "2099-12-25": "Christmas Day" } }), { errors: [], warnings: [] });
+  assert.match(check({ countdown: { "25 December": "Christmas Day" } }).errors[0], /cannot be read/);
+  assert.match(check({ countdown: { "2099-12-25": "Christmas Day" }, convert: "minutes" }).errors[0], /Use one of them/);
+  assert.match(check({ countdown: { "2020-12-25": "Christmas Day" } }).warnings[0], /has passed/);
 });

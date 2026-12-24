@@ -274,6 +274,17 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent);
 .pair-gap { color: var(--ink-2); }
 .pair-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
 .pair-tools .inline-field { margin-right: auto; white-space: nowrap; }
+/* Days until an event, with the date as a page from a tear-off calendar */
+.until { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 18px 26px; max-width: 780px; margin-bottom: 40px; }
+.until-sheet { display: grid; justify-items: center; width: 116px; padding-bottom: 10px; border-radius: 16px; overflow: hidden; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-2); font-size: .92rem; font-weight: 600; }
+.until-sheet span:first-child { justify-self: stretch; padding: 5px 0; background: var(--solid); color: var(--on-solid); font-size: 1rem; text-align: center; }
+.until-sheet b { color: var(--ink); font-size: 3.1rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+.until-say { font-size: 1.2rem; font-weight: 650; line-height: 1.35; }
+.until-say strong { display: block; font-size: clamp(2.1rem, 1.6rem + 2.2vw, 3rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
+.until-when { margin-top: 4px; color: var(--ink-2); }
+.until-more { color: var(--ink-3); font-size: .95rem; }
+.until .btn-row { grid-column: 1 / -1; }
+#until-save { margin-right: 4px; color: var(--ink-2); }
 .prose { max-width: 68ch; }
 .prose > * + * { margin-top: 1em; }
 .prose h2 { font-size: 1.4rem; margin-top: 1.7em; }
@@ -786,6 +797,15 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .calc-note { padding-top: 8px; font-size: .92rem; }
   .calc-row { grid-template-columns: 44px repeat(3, minmax(0, 1fr)) 28px; gap: 6px; }
   .office :is(th, td) { padding: 9px 8px 9px 0; }
+  .until { gap: 0 16px; }
+  .until-sheet { width: 88px; padding-bottom: 7px; border-radius: 13px; font-size: .8rem; }
+  .until-sheet span:first-child { padding: 3px 0; font-size: .88rem; }
+  .until-sheet b { font-size: 2.3rem; }
+  .until-text { display: contents; }
+  .until-when, .until-more { grid-column: 1 / -1; }
+  .until-when { margin-top: 12px; }
+  .until .btn-row { margin-top: 16px; }
+  #until-save { flex-basis: 100%; margin: 0; }
   .pair-sides { gap: 8px; }
   .pair-side input:not([type="checkbox"]):not([type="file"]) { min-height: 54px; padding: 4px 10px; font-size: 1.32rem; }
   .pair-side input::-webkit-calendar-picker-indicator { display: none; }

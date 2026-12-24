@@ -15,7 +15,7 @@ ctaUrl: "/time-zone-converter/"
 | --- | --- | --- |
 | January 1 | Friday | New Year's Day |
 | January 18 | Monday | Martin Luther King Jr. Day (US) |
-| February 6 | Saturday | Chinese New Year |
+| February 6 | Saturday | [Chinese New Year](/blog/when-is-chinese-new-year/) |
 | February 8\* | Monday | Ramadan begins |
 | February 14 | Sunday | Valentine's Day |
 | February 15 | Monday | Presidents' Day (US) |

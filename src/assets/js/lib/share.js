@@ -1,5 +1,5 @@
 // Share links and calendar files. Pure functions, covered by tests.
-import { pad2, zoneName } from "./time.js";
+import { pad2, shiftDate, zoneName } from "./time.js";
 
 const dec = (s) => { try { return decodeURIComponent(s || "").trim(); } catch { return ""; } };
 
@@ -44,11 +44,15 @@ function fold(line) {
   }
   return [...out, cur].join("\r\n");
 }
-export function icsEvent({ from, to, title, details, now = Date.now() }) {
+const stamps = ({ from, to, day }) => (day ? [day, shiftDate(day, 1)].map((d) => d.replace(/-/g, "")) : [from, to].map(utcStamp));
+/** Both take { title, details } and either { from, to } in milliseconds or { day } for a whole day. */
+export function icsEvent({ title, details, now = Date.now(), ...when }) {
+  const [start, end] = stamps(when).map((s) => (when.day ? `;VALUE=DATE:${s}` : `:${s}`));
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DigitalClockApp//Time Zone Converter//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DigitalClockApp//Calendar//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
     `UID:dca-${now}-${Math.random().toString(36).slice(2, 8)}@digitalclockapp.com`,
-    `DTSTAMP:${utcStamp(now)}`, `DTSTART:${utcStamp(from)}`, `DTEND:${utcStamp(to)}`,
+    `DTSTAMP:${utcStamp(now)}`, `DTSTART${start}`, `DTEND${end}`,
     `SUMMARY:${esc(title)}`, `DESCRIPTION:${esc(details)}`, "END:VEVENT", "END:VCALENDAR"
   ].map(fold).join("\r\n") + "\r\n";
 }
+export const googleEvent = ({ title, details, ...when }) => `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: "TEMPLATE", text: title, dates: stamps(when).join("/"), details })}`;
