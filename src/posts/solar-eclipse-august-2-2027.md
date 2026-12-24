@@ -51,13 +51,13 @@ There you see a partial eclipse. The moon covers only a part of the sun.
 | Athens | 12:33 pm | 78% |
 | Istanbul | 12:39 pm | 59% |
 | Cairo | 12:56 pm | 95% |
-| Riyadh | 1:32 pm | 76% |
+| Riyadh | 1:33 pm | 76% |
 | Doha | 1:39 pm | 62% |
 | Dubai | 2:44 pm | 53% |
 | Karachi | 3:58 pm | 30% |
 | Delhi | 4:29 pm | 8% |
 | Mumbai | 4:42 pm | 32% |
-| Bengaluru | 4:53 pm | 39% |
+| Bengaluru | 4:54 pm | 39% |
 
 It cannot be seen from the Philippines. Nearly all of the United States misses it too. Only the eastern tip of Maine sees the very end of it, at sunrise.
 

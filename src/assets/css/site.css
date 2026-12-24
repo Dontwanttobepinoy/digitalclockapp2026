@@ -797,6 +797,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .calc-note { padding-top: 8px; font-size: .92rem; }
   .calc-row { grid-template-columns: 44px repeat(3, minmax(0, 1fr)) 28px; gap: 6px; }
   .office :is(th, td) { padding: 9px 8px 9px 0; }
+  .prose table:not([class]) :is(th, td) { padding-inline: 0 14px; }
+  .prose table:not([class]) :is(th, td):last-child { padding-right: 0; }
   .until { gap: 0 16px; }
   .until-sheet { width: 88px; padding-bottom: 7px; border-radius: 13px; font-size: .8rem; }
   .until-sheet span:first-child { padding: 3px 0; font-size: .88rem; }

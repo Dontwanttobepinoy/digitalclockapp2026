@@ -17,11 +17,11 @@ ctaUrl: "/time-zone-converter/?z=Asia/Manila,America/Sao_Paulo,America/New_York&
 
 ## When do the Filipinas play?
 
-| Match | Philippine time | In Brazil | City |
-| --- | --- | --- | --- |
-| Philippines v United States | **Tuesday, June 29, 8:00 am** | Monday, June 28, 9:00 pm | Porto Alegre |
-| Philippines v Sweden | **Monday, July 5, 12:00 am** | Sunday, July 4, 1:00 pm | Fortaleza |
-| Philippines v Ireland | **Friday, July 9, 8:00 am** | Thursday, July 8, 9:00 pm | Porto Alegre |
+| The Filipinas play | Philippine time | City in Brazil |
+| --- | --- | --- |
+| United States | **Tuesday, June 29, 8:00 am** | Porto Alegre |
+| Sweden | **Monday, July 5, 12:00 am** | Fortaleza |
+| Ireland | **Friday, July 9, 8:00 am** | Porto Alegre |
 
 If they finish second in group H, they play the winner of group G on Tuesday, July 13 at 7:00 am. If they win the group, they play the runner-up of group G on Wednesday, July 14 at 5:00 am.
 

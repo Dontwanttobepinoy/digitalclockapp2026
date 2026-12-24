@@ -54,7 +54,7 @@ This time, for many Americans, yes. Monday, February 15 is Presidents' Day. It i
 
 - **Check Monday before you plan it.** Federal offices, banks and the stock market are closed. Many private companies stay open. If your shift in Manila starts on Monday evening, that is Presidents' Day in the US. Ask your client now.
 - **Expect slow replies on Sunday evening, US time.** That is Monday morning in Asia.
-- **Watch the date when you plan posts.** 6:30 pm in New York is already the next day in Europe, Asia and Australia. Set the tool to New York time first, then choose the hour.
+- **Watch the date when you plan posts.** 6:30 pm in New York is already Monday in most of Europe, Asia and Australia. Set your scheduling tool to New York time first, then choose the hour.
 
 The other days US clients are away are in our list of [US federal holidays in 2027](/blog/us-federal-holidays-2027/).
 

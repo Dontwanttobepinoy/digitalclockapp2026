@@ -43,7 +43,7 @@ export function matchCategory(value) {
 }
 
 /** Returns { errors, warnings } in plain language. */
-export function validatePost({ slug, data, body }) {
+export function validatePost({ slug, data, body }, now = Date.now()) {
   const errors = [];
   const warnings = [];
   if (!data.title || !String(data.title).trim()) errors.push("The title is missing.");
@@ -63,7 +63,11 @@ export function validatePost({ slug, data, body }) {
   if (data.countdown !== undefined) {
     if (data.convert !== undefined) errors.push('"convert" and "countdown" both fill the box at the top. Use one of them.');
     try {
-      if (untilView(readEvents(data.countdown), Date.now(), site.publishTimeZone).left < 0) warnings.push('Every date in "countdown" has passed. Add the next ones, and check the year in the title.');
+      const { left, when } = untilView(readEvents(data.countdown), now, site.publishTimeZone);
+      const next = when.match(/\b20\d\d\b/)[0];
+      const says = `${data.title} ${data.description}`.match(/\b20\d\d\b/)?.[0];
+      if (left < 0) warnings.push('Every date in "countdown" has passed. Add the next ones, and check the year in the title.');
+      else if (says && says < next) warnings.push(`The next date is in ${next}, but the title or description says ${says}. Update the article for ${next}.`);
     } catch (err) { errors.push(err.message); }
   }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`The file name "${slug}" can only use lowercase letters, numbers and dashes.`);
@@ -72,6 +76,13 @@ export function validatePost({ slug, data, body }) {
   else if (words < 300) warnings.push(`The article is only ${words} words. Very short posts rarely rank; aim for 400 or more.`);
   if (/!\[\s*\]\(/.test(body || "")) warnings.push("An image has no description (alt text).");
   return { errors, warnings };
+}
+
+/** Whether an article belongs beside a tool today. One about an event is there in the ten weeks before its next date, so the list never shows an event that is over. */
+export function fitsNow({ countdown }, now = Date.now()) {
+  if (!countdown) return true;
+  const { left } = untilView(readEvents(countdown), now, site.publishTimeZone);
+  return left >= 0 && left <= 70;
 }
 
 /** Links that would never work. A link to a later article is fine, see withoutWaitingLinks. */

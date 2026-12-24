@@ -50,15 +50,15 @@ These are worked out for the middle of each city. Prayer timetables can differ b
 
 Between late morning and early afternoon, local time. For a team in Dubai:
 
-| Dubai | London | India | Philippines | New York |
-| --- | --- | --- | --- | --- |
-| 9:00 am | 5:00 am | 10:30 am | 1:00 pm | 12:00 am |
-| 10:00 am | 6:00 am | 11:30 am | 2:00 pm | 1:00 am |
-| 11:00 am | 7:00 am | 12:30 pm | 3:00 pm | 2:00 am |
-| 12:00 pm | 8:00 am | 1:30 pm | 4:00 pm | 3:00 am |
-| 1:00 pm | 9:00 am | 2:30 pm | 5:00 pm | 4:00 am |
-| 2:00 pm | 10:00 am | 3:30 pm | 6:00 pm | 5:00 am |
-| 3:00 pm | 11:00 am | 4:30 pm | 7:00 pm | 6:00 am |
+| Dubai | London | India | Philippines |
+| --- | --- | --- | --- |
+| 9:00 am | 5:00 am | 10:30 am | 1:00 pm |
+| 10:00 am | 6:00 am | 11:30 am | 2:00 pm |
+| 11:00 am | 7:00 am | 12:30 pm | 3:00 pm |
+| 12:00 pm | 8:00 am | 1:30 pm | 4:00 pm |
+| 1:00 pm | 9:00 am | 2:30 pm | 5:00 pm |
+| 2:00 pm | 10:00 am | 3:30 pm | 6:00 pm |
+| 3:00 pm | 11:00 am | 4:30 pm | 7:00 pm |
 
 India and the Philippines share nearly the whole day with them. London shares the last two hours, from 9:00 to 11:00 am. In New York the day has not begun yet. Use email, or ask if a call after the evening meal suits them: 9:00 pm in Dubai is 12:00 pm in New York.
 

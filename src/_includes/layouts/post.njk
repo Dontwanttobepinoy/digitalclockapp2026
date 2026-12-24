@@ -37,7 +37,7 @@ section: blog
   {% include "sky.njk" %}
   <div class="wrap post-head">
     <p class="crumbs"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> {{ cat }}</p>
-    <h1>{{ title }}</h1>
+    <h1>{{ title | keepTogether }}</h1>
     <p class="post-meta">
       <time datetime="{{ date | isoDate }}">{{ date | niceDate }}</time>
       {% if updated %}<span>Updated <time datetime="{{ updated | isoDate }}">{{ updated | niceDate }}</time></span>{% endif %}

@@ -36,7 +36,7 @@ So a deal that starts at midnight in New York is there from 1:00 pm on Friday in
 
 ## Why is Thanksgiving on the fourth Thursday?
 
-Because [a law from 1941](https://www.archives.gov/legislative/features/thanksgiving) says so. Before that it was usually the last Thursday of November, and some years have five. The date moves between November 22 and 28:
+Because [a law from 1941](https://www.archives.gov/legislative/features/thanksgiving) says so. Before that it was usually the last Thursday, and in some years November has five of them. The date moves between November 22 and 28:
 
 | Year | Thanksgiving | Black Friday | Cyber Monday |
 | --- | --- | --- | --- |

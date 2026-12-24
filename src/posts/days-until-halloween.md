@@ -41,7 +41,7 @@ Usually [around sunset](https://www.rd.com/article/what-time-does-trick-or-treat
 
 **In Europe, yes.** In 2027, the UK and the EU move their clocks one hour back in the early hours of Halloween itself. So it gets dark an hour earlier than on the evening before. In London, the sun sets at 4:36 pm.
 
-**In the US and Canada, no.** They change a week later, on November 7. That is no accident. Since 2007, daylight time in the US runs into November, which gives children [an extra hour of light](https://archive.nytimes.com/cityroom.blogs.nytimes.com/2007/10/31/an-extra-hour-of-daylight-thank-the-candy-lobby/) on Halloween.
+**In the US and eastern Canada, no.** They change a week later, on November 7. That is no accident. Since 2007, daylight time in the US runs into November, which gives children [an extra hour of light](https://archive.nytimes.com/cityroom.blogs.nytimes.com/2007/10/31/an-extra-hour-of-daylight-thank-the-candy-lobby/) on Halloween.
 
 For one week, from October 31 to November 6, New York and London are four hours apart instead of five. If you have calls between the two, check that week. All dates are in the [clock changes of 2027](/blog/daylight-saving-time-2027/).
 
