@@ -5,7 +5,8 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 ## Commands
 
 - `npm start` previews, `npm run check` runs everything CI runs. Run the check before every commit.
-- `npm run icons` rebuilds icons from `src/assets/brand/logo.svg` or `.png`.
+- `npm run pictures` draws the pictures that are missing. `-- pictures/hourglass` redraws one, `-- sky` (or `pictures`, `places`, `brand`) a whole folder.
+- `npm run icons` rebuilds the icons and the share image. Run it after redrawing the logo (`npm run pictures -- brand`).
 
 ## Rules
 
@@ -22,7 +23,9 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - `src/_data/site.json`: keys and IDs. `nav.json`: menus. `categories.json`: blog topics, repeated in `.github/ISSUE_TEMPLATE/new-blog-post.yml`.
 - `src/pages/`: one file per page. `script:` in the front matter names the file in `src/assets/js/pages/`. `guides:` lists posts to show beside a tool; only live ones appear, four at most, and event posts only in the ten weeks before their next date. Set `updated:` to today when a tool page changes: it goes into the sitemap and out through IndexNow.
 - `nav.json`: a tool with a `group` is in the More Tools menu, on the home page and in the tool lists. One without is in the bar itself, which is full. With `season` (first and last day, MM-DD) a tool is in those places only in that part of the year. The page itself stays online.
-- `src/_data/places.json`: places a post can name in `convert: ["New York", "India"]` to get a live converter above the text (`_includes/pair.njk`, `lib/pair.js`, `lib/pair-box.js`). `convert: "minutes"` gives the minutes to decimal one.
+- `scripts/pictures/`: draws every picture on the site as layers of cut paper with real shadows. `pictures.mjs` has the article thumbnails, `places.mjs` the landmarks, `sky.mjs` the clouds, sun and moon, `logo.mjs` the logo. `kit.mjs` has the shapes, `paper.mjs` the light.
+- `src/assets/js/lib/sky.js`: decides what the sky shows at a given moment. The build puts the same function into `<head>`.
+- `src/_data/places.json`: places a post can name in `convert: ["New York", "India"]` to get a live converter above the text (`_includes/pair.njk`, `lib/pair.js`, `lib/pair-box.js`). `convert: "minutes"` gives the minutes to decimal one. A new place needs a landmark in `scripts/pictures/places.mjs`.
 - `countdown:` in a post gives the "days until" box (`_includes/until.njk`, `lib/until.js`). The form is in the `new-post` skill.
 - `scripts/indexnow.mjs`: after each publish, tells Bing and others which addresses changed today. Its key in `site.json` is public by design.
 - `src/assets/js/core.js`: on every page (theme, 12/24 hour, ringing alarms and countdowns, header chips).
@@ -32,7 +35,11 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 
 ## Decisions worth knowing
 
-- The look is the sky at the visitor's own hour. `data-sky` (dawn, day, evening, night) is set in `<head>` before the first paint and updated by `core.js`. Hours live in `hourKind` in `time.js` and are repeated in the head script. Text on every sky must keep a contrast of 4.5 or more.
+- The look is the sky at the visitor's own hour, cut from paper. `data-sky` (dawn, day, evening, night), `data-weather` and `data-moon` are set in `<head>` before the first paint and updated by `core.js`. Text on every sky must keep a contrast of 4.5 or more, so clouds, sun and moon stay out of the way of the headings: on computers clouds start at 50% + 84px.
+- The weather is made up from the date, the same for everybody that day. The moon has its real phase, in 16 steps. Real weather would need an outside service, so ask the owner first.
+- No stock photos and no AI-made images. New pictures are drawn in the same paper style, and show what the page is about.
+- Article thumbnails: `picture:` in the front matter. Posts with two places in `convert` show those two cities at their real hours instead. A post with neither gets a spare picture of its topic (`sparePictures` in `scripts/lib/posts.mjs`).
+- The logo is an alarm clock, half day and half night. `logo-bar.webp` (menu bar) and `favicon.svg` (browser tab) are simpler drawings of it for small sizes.
 - Motion must explain or confirm something. It switches off for visitors who ask their device for less motion.
 - The home page has no ads (`ads` is not set in `src/pages/index.njk`). The tools and articles do.
 - The New Year countdown moves on to the next year by itself on January 3. `src/_data/midnights.json` is its list of places. Western Canada and Morocco are left out because older devices still have their old clock rules.

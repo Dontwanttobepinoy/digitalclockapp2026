@@ -13,12 +13,12 @@ const BACKGROUND = "#9fcdfa"; // behind the logo on phone home screens
 const pick = (name) => (existsSync(dir + name) ? dir + name : logo);
 const small = pick("favicon.svg");
 
-const png = (size, file = logo) => sharp(file, { density: 600 }).resize(size, size, { fit: "contain", background: "#0000" }).png({ palette: true, quality: 95, effort: 10 }).toBuffer();
+const png = (size, file = logo, palette = true) => sharp(file, { density: 600 }).resize(size, size, { fit: "contain", background: "#0000" }).png(palette ? { palette, quality: 95, effort: 10 } : { compressionLevel: 9 }).toBuffer();
 const padded = async (size, share) => {
   const inner = await png(Math.round(size * share));
   return sharp({ create: { width: size, height: size, channels: 4, background: BACKGROUND } }).composite([{ input: inner }]).png({ palette: true, quality: 95, effort: 10 }).toBuffer();
 };
-/** A .ico file can simply wrap a PNG. */
+/** A .ico file can simply wrap a PNG, but not one with a palette: some programs then show a square behind the clock. */
 const ico = (data, size) => {
   const head = Buffer.alloc(22);
   head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
@@ -28,8 +28,8 @@ const ico = (data, size) => {
   return Buffer.concat([head, data]);
 };
 
-writeFileSync(`${dir}favicon.ico`, ico(await png(32, small), 32));
-writeFileSync(`${dir}logo-bar.webp`, await sharp(await png(126, pick("logo-small.png"))).webp({ quality: 90, alphaQuality: 95, effort: 6 }).toBuffer());
+writeFileSync(`${dir}favicon.ico`, ico(await png(32, small, false), 32));
+writeFileSync(`${dir}logo-bar.webp`, await sharp(await png(126, pick("logo-small.png"), false)).webp({ quality: 90, alphaQuality: 95, effort: 6 }).toBuffer());
 writeFileSync(`${dir}icon-192.png`, await png(192));
 writeFileSync(`${dir}icon-512.png`, await png(512));
 writeFileSync(`${dir}apple-touch-icon.png`, await padded(180, 0.86));
