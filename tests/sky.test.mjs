@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { skyAt } from "../src/assets/js/lib/sky.js";
 import { hourKind } from "../src/assets/js/lib/time.js";
 
@@ -19,8 +20,10 @@ test("the sun rises at 6, stands highest at noon and hands over to the moon at 1
 
 test("the moon has its real phase", () => {
   assert.equal(utc("2027-02-06T16:00:00Z").moon, 0); // new moon, Chinese New Year
-  assert.equal(utc("2027-02-20T23:00:00Z").moon, 4); // full moon
-  assert.equal(utc("2026-12-30T19:00:00Z").moon, 6); // last quarter
+  assert.equal(utc("2027-02-20T23:00:00Z").moon, 8); // full moon
+  assert.equal(utc("2027-01-03T12:00:00Z").moon, 14); // a crescent, four days before the new moon
+  assert.equal(utc("2027-01-11T12:00:00Z").moon, 2); // and one four days after it
+  assert.equal(utc("2026-12-30T19:00:00Z").moon, 12); // last quarter
   assert.equal(utc("2027-08-02T10:00:00Z").moon, 0); // a solar eclipse needs a new moon
 });
 
@@ -35,7 +38,7 @@ test("the weather stays the same all day and changes with the date", () => {
 test("clouds move a little, never far", () => {
   for (let i = 0; i < 2000; i += 1) {
     const s = at(2027, 0, 1, i * 5);
-    assert.ok(Math.abs(s.lean) <= 1 && Math.abs(s.drift) <= 1 && s.orb >= 0 && s.orb < 1 && s.up >= 0 && s.up <= 1 && s.moon >= 0 && s.moon < 8);
+    assert.ok(Math.abs(s.lean) <= 1 && Math.abs(s.drift) <= 1 && s.orb >= 0 && s.orb < 1 && s.up >= 0 && s.up <= 1 && existsSync(`src/assets/sky/moon-${s.moon}.webp`));
   }
   assert.ok(at(2027, 0, 5, 10).drift < at(2027, 0, 5, 11).drift);
 });

@@ -2,7 +2,7 @@
 
 /**
  * hour: part of the day. orb: 0 rising to 1 setting, the sun by day and the moon by night. up: its height.
- * weather: made up from the date, one kind for the whole day. moon: its real phase, 0 new, 4 full.
+ * weather: made up from the date, one kind for the whole day. moon: its real phase, 0 new, 4 half, 8 full, 12 half.
  * lean: -1 to 1, different every day. drift: -1 at midnight to 1 at the next, so clouds move on with the hours.
  */
 export function skyAt(now, hourKind) {
@@ -14,7 +14,7 @@ export function skyAt(now, hourKind) {
   return {
     hour: hourKind(now.getHours()), orb, up: Math.sin(orb * Math.PI),
     weather: kinds[Math.floor(roll(1) * kinds.length)],
-    moon: Math.round((((now.getTime() / 86400000 - 10962.76) / 29.530589) % 1) * 8) % 8, // days since the new moon of January 6, 2000
+    moon: Math.round((((now.getTime() / 86400000 - 10962.76) / 29.530589) % 1) * 16) % 16, // days since the new moon of January 6, 2000
     lean: roll(2) * 2 - 1, drift: hour / 12 - 1
   };
 }

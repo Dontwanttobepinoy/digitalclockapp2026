@@ -62,7 +62,7 @@
     --night: #0a0e20; --night-ink: #8e99cf; --dawn: #5b3727; --dawn-ink: #ffd6c0; --day: #665722; --day-ink: #fff1bd; --evening: #3a3167; --evening-ink: #d9d0ff; --tile-line: rgb(255 255 255 / .08);
     --dawn-a: #3a2148; --dawn-b: #8a4636; --dawn-text: #ffffff; --dawn-text-2: #ffdcc9;
     --noon-a: #10346a; --noon-b: #235f9d; --noon-text: #ffffff; --noon-text-2: #d3e6fb;
-    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp);
+    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp); --phone-orb: none;
     --shadow: 0 10px 30px rgb(0 0 0 / .5);
   }
 }
@@ -73,15 +73,15 @@
   --night: #0a0e20; --night-ink: #8e99cf; --dawn: #5b3727; --dawn-ink: #ffd6c0; --day: #665722; --day-ink: #fff1bd; --evening: #3a3167; --evening-ink: #d9d0ff; --tile-line: rgb(255 255 255 / .08);
   --dawn-a: #3a2148; --dawn-b: #8a4636; --dawn-text: #ffffff; --dawn-text-2: #ffdcc9;
   --noon-a: #10346a; --noon-b: #235f9d; --noon-text: #ffffff; --noon-text-2: #d3e6fb;
-    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp);
+    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp); --phone-orb: none;
   --shadow: 0 10px 30px rgb(0 0 0 / .5);
 }
 
 /* ---------- Sky: data-sky is set from the clock ---------- */
 [data-sky="dawn"] { --sky-a: var(--dawn-a); --sky-b: var(--dawn-b); --sky-text: var(--dawn-text); --sky-text-2: var(--dawn-text-2); --clouds: var(--clouds-dawn); --orb-art: url(/assets/sky/sun-dawn.webp); --stars: 0; }
 [data-sky="day"] { --sky-a: var(--noon-a); --sky-b: var(--noon-b); --sky-text: var(--noon-text); --sky-text-2: var(--noon-text-2); --clouds: var(--clouds-day); --orb-art: url(/assets/sky/sun-day.webp); --stars: 0; }
-[data-sky="evening"] { --sky-a: #2a2160; --sky-b: #7d3f7c; --sky-text: #ffffff; --sky-text-2: #ecdcf7; --clouds: url(/assets/sky/clouds-evening.webp); --orb-art: var(--moon); --stars: .5; }
-[data-sky="night"], :root:not([data-sky]) { --sky-a: #0c1233; --sky-b: #2b3777; --sky-text: #ffffff; --sky-text-2: #cfd6fb; --clouds: url(/assets/sky/clouds-night.webp); --orb-art: var(--moon); --stars: 1; }
+[data-sky="evening"] { --sky-a: #2a2160; --sky-b: #7d3f7c; --sky-text: #ffffff; --sky-text-2: #ecdcf7; --clouds: url(/assets/sky/clouds-evening.webp); --orb-art: var(--moon); --stars: .5; --phone-orb: none; }
+[data-sky="night"], :root:not([data-sky]) { --sky-a: #0c1233; --sky-b: #2b3777; --sky-text: #ffffff; --sky-text-2: #cfd6fb; --clouds: url(/assets/sky/clouds-night.webp); --orb-art: var(--moon); --stars: 1; --phone-orb: none; }
 
 .sky-head { position: relative; isolation: isolate; margin-top: calc(-1 * var(--header)); padding: calc(var(--header) + 34px) 0 40px; background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); color: var(--sky-text); }
 .sky-head.is-deep { padding-bottom: 104px; }
@@ -91,12 +91,13 @@
 .orb { position: absolute; width: calc(clamp(64px, 9vw, 124px) / .477); aspect-ratio: 1; background: var(--orb-art) center / contain no-repeat; transform: translate(-26.1%, -26.1%); }
 .sky-art .orb { left: calc(58% + var(--orb, .5) * 32%); top: calc(74% - var(--orb-up, 1) * 48%); }
 :root { --moon: url(/assets/sky/moon-0.webp); }
-[data-moon="1"] { --moon: url(/assets/sky/moon-1.webp); } [data-moon="2"] { --moon: url(/assets/sky/moon-2.webp); } [data-moon="3"] { --moon: url(/assets/sky/moon-3.webp); } [data-moon="4"] { --moon: url(/assets/sky/moon-4.webp); }
-[data-moon="5"] { --moon: url(/assets/sky/moon-5.webp); } [data-moon="6"] { --moon: url(/assets/sky/moon-6.webp); } [data-moon="7"] { --moon: url(/assets/sky/moon-7.webp); }
+[data-moon="1"] { --moon: url(/assets/sky/moon-1.webp); } [data-moon="2"] { --moon: url(/assets/sky/moon-2.webp); } [data-moon="3"] { --moon: url(/assets/sky/moon-3.webp); } [data-moon="4"] { --moon: url(/assets/sky/moon-4.webp); } [data-moon="5"] { --moon: url(/assets/sky/moon-5.webp); }
+[data-moon="6"] { --moon: url(/assets/sky/moon-6.webp); } [data-moon="7"] { --moon: url(/assets/sky/moon-7.webp); } [data-moon="8"] { --moon: url(/assets/sky/moon-8.webp); } [data-moon="9"] { --moon: url(/assets/sky/moon-9.webp); } [data-moon="10"] { --moon: url(/assets/sky/moon-10.webp); }
+[data-moon="11"] { --moon: url(/assets/sky/moon-11.webp); } [data-moon="12"] { --moon: url(/assets/sky/moon-12.webp); } [data-moon="13"] { --moon: url(/assets/sky/moon-13.webp); } [data-moon="14"] { --moon: url(/assets/sky/moon-14.webp); } [data-moon="15"] { --moon: url(/assets/sky/moon-15.webp); }
 
 /* Paper clouds. One picture holds all six kinds (scripts/pictures/sky.mjs has the same numbers). The day's weather decides which ones show.
-   --x and --y place a cloud in percent, --k sizes it. --lean moves it a little every day, --drift with the hours. */
-.cloud { position: absolute; display: none; left: calc((var(--x) + var(--lean, 0) * 4 + var(--drift, 0) * 5) * 1%); top: calc(var(--y) * 1%); width: calc(var(--wide) * var(--k, 1)); background: var(--clouds) no-repeat; }
+   --x and --y place a cloud in percent, --k sizes it. --lean moves it a little every day, --drift with the hours. Headings end before 50% + 84px. */
+.cloud { position: absolute; display: none; left: max(50% + 84px, calc((var(--x) + var(--lean, 0) * 3 + var(--drift, 0) * 4) * 1%)); top: calc(var(--y) * 1%); width: calc(var(--wide) * var(--k, 1)); background: var(--clouds) no-repeat; }
 .cover { --wide: clamp(320px, 38vw, 560px); aspect-ratio: 640 / 210; background-size: 100%; }
 .heap { --wide: clamp(200px, 24vw, 350px); aspect-ratio: 2; background-size: 160%; background-position: 0 35%; }
 .rain { --wide: clamp(200px, 24vw, 350px); aspect-ratio: 400 / 220; background-size: 160%; background-position: 0 70.69%; }
@@ -104,11 +105,11 @@
 .loaf { --wide: clamp(120px, 14.5vw, 210px); aspect-ratio: 2; background-size: 266.667%; background-position: 100% 30.882%; }
 .puff { --wide: clamp(100px, 12vw, 175px); aspect-ratio: 2; background-size: 320%; background-position: 100% 90%; }
 [data-weather="clear"] :is(.loaf, .puff), [data-weather="fair"] :is(.heap, .loaf, .puff), [data-weather="high"] :is(.high, .puff), [data-weather="cloudy"] :is(.cover, .heap, .loaf), [data-weather="rain"] :is(.rain, .cover, .loaf) { display: block; }
-[data-weather="clear"] { .loaf { --x: 82; --y: 46; } .puff { --x: 50; --y: 30; } }
-[data-weather="fair"] { .heap { --x: 63; --y: 38; --k: .9; } .loaf { --x: 86; --y: 24; } .puff { --x: 48; --y: 28; } }
-[data-weather="high"] { .high { --x: 62; --y: 30; } .puff { --x: 48; --y: 40; } }
-[data-weather="cloudy"] { .cover { --x: 52; --y: 36; --k: .85; } .heap { --x: 81; --y: 24; --k: .8; } .loaf { --x: 45; --y: 24; --k: .8; } }
-[data-weather="rain"] { .cover { --x: 63; --y: 26; --k: .85; } .rain { --x: 52; --y: 28; --k: .9; } .loaf { --x: 88; --y: 46; } }
+[data-weather="clear"] { .loaf { --x: 82; --y: 46; } .puff { --x: 59; --y: 26; } }
+[data-weather="fair"] { .heap { --x: 68; --y: 36; --k: .9; } .loaf { --x: 87; --y: 22; } .puff { --x: 58; --y: 20; } }
+[data-weather="high"] { .high { --x: 66; --y: 28; } .puff { --x: 58; --y: 46; } }
+[data-weather="cloudy"] { .cover { --x: 62; --y: 36; --k: .85; } .heap { --x: 84; --y: 20; --k: .8; } .loaf { --x: 58; --y: 16; --k: .8; } }
+[data-weather="rain"] { .cover { --x: 69; --y: 22; --k: .85; } .rain { --x: 59; --y: 27; --k: .9; } .loaf { --x: 89; --y: 46; } }
 [data-weather="rain"] .sky-art::after { content: ""; position: absolute; inset: 0; background: rgb(48 66 104 / .15); }
 [data-sky="dawn"][data-weather="rain"] .sky-art::after { background: rgb(112 84 128 / .13); }
 .sky-head :focus-visible, .site-header:not(.is-stuck, .is-open) :focus-visible { outline-color: currentColor; }
@@ -760,10 +761,16 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
 .home-faq p:last-child { margin-bottom: 0; }
 
 /* ---------- Smaller screens ---------- */
-/* On tablets the sun and moon keep to the right, where no heading reaches them. Article headings can be long, so there they are left out. */
+/* On tablets the sun, moon and clouds keep to the right, where no heading reaches them. Article headings can be long, so there the sun is left out. */
 @media (max-width: 1100px) {
   header.sky-head .orb { display: none; }
-  .sky-art .orb { left: calc(76% + var(--orb, .5) * 12%); }
+  .sky-art .orb { left: max(644px, calc(77% + var(--orb, .5) * 11%)); }
+  .sky-art .cloud { left: calc((var(--x) + var(--lean, 0) * 2 + var(--drift, 0) * 2) * 1%); }
+  [data-weather="clear"] .puff { --x: 58; --y: 20; }
+  [data-weather="fair"] { .heap { --x: 70; --y: 28; --k: .74; } .puff { --x: 58; --y: 16; } }
+  [data-weather="high"] { .high { --x: 69; --y: 24; --k: .86; } .puff { --x: 58; --y: 14; } }
+  [data-weather="cloudy"] { .cover { --x: 66; --y: 28; --k: .74; } .heap { --x: 84; --y: 16; --k: .74; } .loaf { --x: 58; --y: 14; --k: .7; } }
+  [data-weather="rain"] { .cover { --x: 72; --y: 17; --k: .74; } .rain { --x: 64; --y: 24; --k: .74; } .loaf { --x: 90; --y: 42; --k: .8; } }
 }
 @media (max-width: 760px) {
   :root { --pad: 16px; --header: 60px; }
@@ -773,10 +780,11 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .page-body { padding-top: 24px; }
   .page-body.is-over { margin-top: -64px; }
   /* One cloud with the sun or moon, in the free corner beside the heading, never behind the small text */
-  .sky-art .orb { left: calc(79% + var(--orb, .5) * 6%); top: calc(82px - var(--orb-up, 1) * 12px); width: 118px; }
-  .sky-art .cloud { left: calc((var(--x) + var(--lean, 0) * 2 + var(--drift, 0) * 2) * 1%); top: calc(var(--y) * 1px); width: calc(var(--wide) * .62); }
-  [data-weather] .sky-art { .loaf { display: none; } .puff { --x: 70; --y: 92; --wide: 110px; } .heap { --x: 71; --y: 74; } .high { --x: 66; --y: 74; --wide: 230px; } .cover { --x: 62; --y: 76; --wide: 300px; } .rain { --x: 70; --y: 72; } }
-  :is([data-sky="evening"], [data-sky="night"], [data-theme="dark"]) .sky-head:not(.home-hero) .orb { display: none; } /* white letters on a white moon */
+  .sky-art .orb { left: calc(79% + var(--orb, .5) * 6%); top: calc(65px - var(--orb-up, 1) * 9px); width: 118px; }
+  .sky-art .cloud { left: calc((var(--x) + var(--lean, 0) * 2 + var(--drift, 0) * 2) * 1%); top: calc(var(--y) * 1px); width: calc(var(--wide) * .54); opacity: .86; }
+  [data-weather] .sky-art { .loaf { display: none; } .puff { --x: 72; --y: 82; --wide: 110px; } .heap { --x: 72; --y: 61; } .high { --x: 67; --y: 62; --wide: 230px; } .cover { --x: 64; --y: 62; --wide: 300px; } .rain { --x: 72; --y: 49; } }
+  .sky-head:not(.home-hero) .orb { display: var(--phone-orb, block); } /* none where the letters are white: they would stand on a bright disc */
+  [data-weather="rain"] .sky-head:not(.home-hero) .orb { display: none; }
   :is([data-weather="fair"], [data-weather="high"]) .sky-art .puff, [data-weather="cloudy"] .sky-art .heap, [data-weather="rain"] .sky-art .cover, header.sky-head .cloud { display: none; }
   .card, .punch, .sheet { padding: 16px; }
   .ot { grid-template-columns: minmax(0, 1fr); }
@@ -861,8 +869,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .tile b { font-size: .95rem; }
   dialog { padding: 18px; }
   .home-hero { padding-bottom: 32px; }
-  .home-hero .sky-art .orb { left: calc(74% + var(--orb, .5) * 8%); top: calc(146px - var(--orb-up, 1) * 14px); width: 134px; }
-  .home-hero .sky-art .cloud { top: calc(var(--y) * 1px + 92px); width: calc(var(--wide) * .8); }
+  .home-hero .sky-art .orb { left: max(268px, calc(74% + var(--orb, .5) * 8%)); top: calc(134px - var(--orb-up, 1) * 14px); width: 134px; }
+  .home-hero .sky-art .cloud { left: max(264px, calc((var(--x) + var(--lean, 0) * 2 + var(--drift, 0) * 2) * 1%)); top: calc(var(--y) * 1px + 89px); width: calc(var(--wide) * .72); opacity: 1; }
   .day-panel { margin-top: 32px; padding: 16px; border-radius: 20px; }
   .day-controls { gap: 12px; }
   .home-clocks a { padding: 18px 16px; }

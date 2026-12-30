@@ -1,4 +1,4 @@
-// The paper sky behind the headings: six kinds of cloud on one sheet per light, a sun, and the moon in its eight phases.
+// The paper sky behind the headings: six kinds of cloud on one sheet per light, a sun, and the moon in its phases.
 import { lightPaper } from "./paper.mjs";
 import { cut, disc, glue, slab, strip, move, turn } from "./kit.mjs";
 
@@ -59,9 +59,10 @@ export async function sunPicture(name) {
   ] });
 }
 
-/** The lit part of the moon in phase p, 0 to 7: new, crescent, half, nearly full, full and back again. */
+/** The lit part of the moon in phase p, 0 to 15: 0 new, 4 half, 8 full, 12 half on the other side. skyAt in lib/sky.js counts the same way. */
+export const MOONS = 16;
 function litPart(p, c, r) {
-  const lit = (1 - Math.cos((p / 8) * Math.PI * 2)) / 2, right = p <= 4, bulge = Math.abs(1 - 2 * lit) * r;
+  const lit = (1 - Math.cos((p / MOONS) * Math.PI * 2)) / 2, right = p <= MOONS / 2, bulge = Math.abs(1 - 2 * lit) * r;
   const outer = `M${c} ${c - r}A${r} ${r} 0 0 ${right ? 1 : 0} ${c} ${c + r}`;
   return `${outer}A${bulge.toFixed(2)} ${r} 0 0 ${(lit > 0.5) === right ? 1 : 0} ${c} ${c - r}z`;
 }
