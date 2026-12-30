@@ -2,6 +2,7 @@
 import { $, toast } from "./lib/dom.js";
 import { KEYS, load, save, getFormat, setFormat, getHome, onOtherTab } from "./lib/store.js";
 import { zonedParts, clockTime, countdownLabel, hourKind } from "./lib/time.js";
+import { skyAt } from "./lib/sky.js";
 import { startRinging, stopRinging, unlockAudioOnFirstClick } from "./lib/chime.js";
 import { findDueAlarm } from "./lib/alarms.js";
 import { workedMs, hms } from "./lib/tracker-core.js";
@@ -115,13 +116,11 @@ function paintChips(now) {
 }
 /** Moves the sky with the clock. The script in <head> does the same before the first paint. */
 function paintSky(now) {
-  const d = new Date(now);
-  const hour = d.getHours() + d.getMinutes() / 60;
-  const orb = ((hour + 18) % 12) / 12; // 0 rises at 6, 1 sets twelve hours later: the sun by day, the moon by night
-  const root = document.documentElement;
-  root.dataset.sky = hourKind(hour);
-  root.style.setProperty("--orb", orb.toFixed(3));
-  root.style.setProperty("--orb-up", Math.sin(orb * Math.PI).toFixed(3));
+  const root = document.documentElement, sky = skyAt(new Date(now), hourKind);
+  root.dataset.sky = sky.hour;
+  root.dataset.weather = sky.weather;
+  root.dataset.moon = sky.moon;
+  for (const [name, value] of [["orb", sky.orb], ["orb-up", sky.up], ["lean", sky.lean], ["drift", sky.drift]]) root.style.setProperty(`--${name}`, value.toFixed(3));
 }
 
 let lastSky = 0;

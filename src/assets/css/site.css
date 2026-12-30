@@ -38,6 +38,7 @@
   --dawn-a: #ffc39b; --dawn-b: #ffecd6; --dawn-text: #47190a; --dawn-text-2: #69331d;
   --noon-a: #9fcdfa; --noon-b: #dff0ff; --noon-text: #0c2150; --noon-text-2: #274270;
   --sun: #ffc24b;         /* the sun, and the main button on the sky */
+  --clouds-dawn: url(/assets/sky/clouds-dawn.webp); --clouds-day: url(/assets/sky/clouds-day.webp);
   --sun-hover: #ffd170;
   --on-sun: #1b2247;
 
@@ -61,6 +62,7 @@
     --night: #0a0e20; --night-ink: #8e99cf; --dawn: #5b3727; --dawn-ink: #ffd6c0; --day: #665722; --day-ink: #fff1bd; --evening: #3a3167; --evening-ink: #d9d0ff; --tile-line: rgb(255 255 255 / .08);
     --dawn-a: #3a2148; --dawn-b: #8a4636; --dawn-text: #ffffff; --dawn-text-2: #ffdcc9;
     --noon-a: #10346a; --noon-b: #235f9d; --noon-text: #ffffff; --noon-text-2: #d3e6fb;
+    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp);
     --shadow: 0 10px 30px rgb(0 0 0 / .5);
   }
 }
@@ -71,22 +73,44 @@
   --night: #0a0e20; --night-ink: #8e99cf; --dawn: #5b3727; --dawn-ink: #ffd6c0; --day: #665722; --day-ink: #fff1bd; --evening: #3a3167; --evening-ink: #d9d0ff; --tile-line: rgb(255 255 255 / .08);
   --dawn-a: #3a2148; --dawn-b: #8a4636; --dawn-text: #ffffff; --dawn-text-2: #ffdcc9;
   --noon-a: #10346a; --noon-b: #235f9d; --noon-text: #ffffff; --noon-text-2: #d3e6fb;
+    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp);
   --shadow: 0 10px 30px rgb(0 0 0 / .5);
 }
 
 /* ---------- Sky: data-sky is set from the clock ---------- */
-[data-sky="dawn"] { --sky-a: var(--dawn-a); --sky-b: var(--dawn-b); --sky-text: var(--dawn-text); --sky-text-2: var(--dawn-text-2); --glow: rgb(255 148 84 / .55); --orb-fill: radial-gradient(circle at 50% 40%, #ffe3a8, #ff9d57); --stars: 0; }
-[data-sky="day"] { --sky-a: var(--noon-a); --sky-b: var(--noon-b); --sky-text: var(--noon-text); --sky-text-2: var(--noon-text-2); --glow: rgb(255 232 150 / .75); --orb-fill: radial-gradient(circle at 50% 40%, #fff0ae, #ffc24b); --stars: 0; }
-[data-sky="evening"] { --sky-a: #2a2160; --sky-b: #7d3f7c; --sky-text: #ffffff; --sky-text-2: #ecdcf7; --glow: rgb(255 160 110 / .4); --orb-fill: radial-gradient(circle at 34% 34%, #fff6e2, #f3d3b8); --stars: .5; }
-[data-sky="night"], :root:not([data-sky]) { --sky-a: #0c1233; --sky-b: #2b3777; --sky-text: #ffffff; --sky-text-2: #cfd6fb; --glow: rgb(190 202 255 / .22); --orb-fill: radial-gradient(circle at 34% 34%, #ffffff, #cbd3f7); --stars: 1; }
+[data-sky="dawn"] { --sky-a: var(--dawn-a); --sky-b: var(--dawn-b); --sky-text: var(--dawn-text); --sky-text-2: var(--dawn-text-2); --clouds: var(--clouds-dawn); --orb-art: url(/assets/sky/sun-dawn.webp); --stars: 0; }
+[data-sky="day"] { --sky-a: var(--noon-a); --sky-b: var(--noon-b); --sky-text: var(--noon-text); --sky-text-2: var(--noon-text-2); --clouds: var(--clouds-day); --orb-art: url(/assets/sky/sun-day.webp); --stars: 0; }
+[data-sky="evening"] { --sky-a: #2a2160; --sky-b: #7d3f7c; --sky-text: #ffffff; --sky-text-2: #ecdcf7; --clouds: url(/assets/sky/clouds-evening.webp); --orb-art: var(--moon); --stars: .5; }
+[data-sky="night"], :root:not([data-sky]) { --sky-a: #0c1233; --sky-b: #2b3777; --sky-text: #ffffff; --sky-text-2: #cfd6fb; --clouds: url(/assets/sky/clouds-night.webp); --orb-art: var(--moon); --stars: 1; }
 
 .sky-head { position: relative; isolation: isolate; margin-top: calc(-1 * var(--header)); padding: calc(var(--header) + 34px) 0 40px; background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); color: var(--sky-text); }
 .sky-head.is-deep { padding-bottom: 104px; }
 .sky-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.stars { position: absolute; inset: 0; opacity: var(--stars); background-image: radial-gradient(1.4px 1.4px at 40px 60px, #fff, transparent), radial-gradient(1px 1px at 130px 24px, #fff, transparent), radial-gradient(1.2px 1.2px at 210px 110px, #fff, transparent), radial-gradient(1px 1px at 290px 70px, #fff, transparent), radial-gradient(1.6px 1.6px at 350px 150px, #fff, transparent), radial-gradient(1px 1px at 90px 170px, #fff, transparent); background-size: 390px 200px; }
-/* The sun by day, the moon by night. --orb runs 0 to 1 from rising to setting. */
-.orb { position: absolute; width: clamp(64px, 9vw, 124px); aspect-ratio: 1; border-radius: 50%; background: var(--orb-fill); box-shadow: 0 0 60px 24px var(--glow); }
+.stars { position: absolute; inset: 0; opacity: var(--stars); background: url(/assets/sky/stars.svg); }
+/* The sun by day, the moon in its real phase by night. --orb runs 0 to 1 from rising to setting. The disc is 48% of the picture, the rest is its two paper rings. */
+.orb { position: absolute; width: calc(clamp(64px, 9vw, 124px) / .477); aspect-ratio: 1; background: var(--orb-art) center / contain no-repeat; transform: translate(-26.1%, -26.1%); }
 .sky-art .orb { left: calc(58% + var(--orb, .5) * 32%); top: calc(74% - var(--orb-up, 1) * 48%); }
+:root { --moon: url(/assets/sky/moon-0.webp); }
+[data-moon="1"] { --moon: url(/assets/sky/moon-1.webp); } [data-moon="2"] { --moon: url(/assets/sky/moon-2.webp); } [data-moon="3"] { --moon: url(/assets/sky/moon-3.webp); } [data-moon="4"] { --moon: url(/assets/sky/moon-4.webp); }
+[data-moon="5"] { --moon: url(/assets/sky/moon-5.webp); } [data-moon="6"] { --moon: url(/assets/sky/moon-6.webp); } [data-moon="7"] { --moon: url(/assets/sky/moon-7.webp); }
+
+/* Paper clouds. One picture holds all six kinds (scripts/pictures/sky.mjs has the same numbers). The day's weather decides which ones show.
+   --x and --y place a cloud in percent, --k sizes it. --lean moves it a little every day, --drift with the hours. */
+.cloud { position: absolute; display: none; left: calc((var(--x) + var(--lean, 0) * 4 + var(--drift, 0) * 5) * 1%); top: calc(var(--y) * 1%); width: calc(var(--wide) * var(--k, 1)); background: var(--clouds) no-repeat; }
+.cover { --wide: clamp(320px, 38vw, 560px); aspect-ratio: 640 / 210; background-size: 100%; }
+.heap { --wide: clamp(200px, 24vw, 350px); aspect-ratio: 2; background-size: 160%; background-position: 0 35%; }
+.rain { --wide: clamp(200px, 24vw, 350px); aspect-ratio: 400 / 220; background-size: 160%; background-position: 0 70.69%; }
+.high { --wide: clamp(220px, 26vw, 385px); aspect-ratio: 440 / 170; background-size: 145.455%; background-position: 0 100%; }
+.loaf { --wide: clamp(120px, 14.5vw, 210px); aspect-ratio: 2; background-size: 266.667%; background-position: 100% 30.882%; }
+.puff { --wide: clamp(100px, 12vw, 175px); aspect-ratio: 2; background-size: 320%; background-position: 100% 90%; }
+[data-weather="clear"] :is(.loaf, .puff), [data-weather="fair"] :is(.heap, .loaf, .puff), [data-weather="high"] :is(.high, .puff), [data-weather="cloudy"] :is(.cover, .heap, .loaf), [data-weather="rain"] :is(.rain, .cover, .loaf) { display: block; }
+[data-weather="clear"] { .loaf { --x: 82; --y: 46; } .puff { --x: 50; --y: 30; } }
+[data-weather="fair"] { .heap { --x: 63; --y: 38; --k: .9; } .loaf { --x: 86; --y: 24; } .puff { --x: 48; --y: 28; } }
+[data-weather="high"] { .high { --x: 62; --y: 30; } .puff { --x: 48; --y: 40; } }
+[data-weather="cloudy"] { .cover { --x: 52; --y: 36; --k: .85; } .heap { --x: 81; --y: 24; --k: .8; } .loaf { --x: 45; --y: 24; --k: .8; } }
+[data-weather="rain"] { .cover { --x: 63; --y: 26; --k: .85; } .rain { --x: 52; --y: 28; --k: .9; } .loaf { --x: 88; --y: 46; } }
+[data-weather="rain"] .sky-art::after { content: ""; position: absolute; inset: 0; background: rgb(48 66 104 / .15); }
+[data-sky="dawn"][data-weather="rain"] .sky-art::after { background: rgb(112 84 128 / .13); }
 .sky-head :focus-visible, .site-header:not(.is-stuck, .is-open) :focus-visible { outline-color: currentColor; }
 
 /* ---------- Base ---------- */
@@ -665,6 +689,7 @@ dialog h3 { font-size: 1.05rem; }
 /* ---------- Home ---------- */
 .home-hero { padding-bottom: 56px; }
 .home-hero .sky-art .orb { top: calc(46% - var(--orb-up, 1) * 28%); }
+.home-hero .cloud { top: calc(var(--y) * .62%); width: calc(var(--wide) * var(--k, 1) * 1.3); }
 .hero-copy h1 { max-width: 13ch; font-size: clamp(2.5rem, 1.5rem + 4.6vw, 5rem); font-weight: 750; letter-spacing: -.035em; line-height: 1; }
 .hero-copy > p { margin: 18px 0 26px; max-width: 46ch; color: var(--sky-text-2); font-size: clamp(1.08rem, 1rem + .4vw, 1.28rem); }
 .btn-sky { background: transparent; border-color: color-mix(in srgb, var(--sky-text) 55%, transparent); color: var(--sky-text); }
@@ -728,49 +753,10 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
 .home-faq p:last-child { margin-bottom: 0; }
 
 /* ---------- Smaller screens ---------- */
-/* Where the heading can reach the moon, the moon steps back so white text stays readable */
+/* On tablets the sun and moon keep to the right, where no heading reaches them. Article headings can be long, so there they are left out. */
 @media (max-width: 1100px) {
   header.sky-head .orb { display: none; }
-  [data-sky="evening"] .sky-art .orb, [data-sky="night"] .sky-art .orb, [data-theme="dark"] .sky-art .orb { opacity: .14; }
-}
-@media (max-width: 1100px) and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .sky-art .orb { opacity: .14; }
-}
-@media (max-width: 1023px) {
-  .hours { display: block; }
-  .hours-side { display: contents; }
-  .hours-side > * { margin-top: 14px; }
-  /* The total stays in view at the bottom while the rows scroll by */
-  .hours-total { position: sticky; z-index: 10; bottom: max(8px, env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) auto; padding: 10px 16px; box-shadow: var(--shadow); }
-  .hours-total .hours-big { justify-content: flex-start; }
-  .hours-big strong { font-size: 1.6rem; }
-  .hours-pay { min-height: 0; align-self: center; }
-  .hours-hint { grid-column: 1 / -1; min-height: 0; }
-  [data-page="hours"] .toast { bottom: 104px; }
-  .two-col, .explain, .home-faq { grid-template-columns: minmax(0, 1fr); }
-  .is-flipped .explain-text { order: 0; }
-  .explain .player { order: -1; }
-  .home-body { gap: 80px; padding-block: 64px; }
-  .home-clocks ul { grid-template-columns: 1fr 1fr; }
-  .home-clocks li:not(.is-wide ~ li):last-child:nth-child(odd), .home-clocks .is-wide ~ li:last-child:nth-child(even) { grid-column: 1 / -1; } /* no hole after an odd number */
-  .city-row { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 14px 0 6px; }
-  .rows:empty { min-height: calc(var(--rows, 4) * 257.4px - 9px); }
-  .city-row + .city-row { border-top: 1px solid var(--line); }
-  .city-actions { order: 3; }
-  .row-btn { min-width: 44px; height: 38px; line-height: 38px; }
-  .home-tag { height: 38px; line-height: 38px; }
-  .track { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 18px; min-height: 0; }
-  .tile { min-height: 54px; }
-  .tile:nth-child(12) { border-radius: 0 8px 8px 0; }
-  .tile:nth-child(13) { border-radius: 8px 0 0 8px; }
-  .tile:nth-child(13).new-day { margin-left: 0; }
-  .row-overlay > .line-0 { bottom: calc(50% + 9px); }
-  .row-overlay > .line-1 { top: calc(50% + 9px); }
-  .track-overlay { display: none; }
-  .city-meta { min-height: 0; }
-  .entry { grid-template-columns: minmax(0, 1fr) auto; }
-  .entry-when { grid-row: 2; }
-  .entry-actions { grid-row: 2; justify-content: flex-end; }
+  .sky-art .orb { left: calc(76% + var(--orb, .5) * 12%); }
 }
 @media (max-width: 760px) {
   :root { --pad: 16px; --header: 60px; }
@@ -779,7 +765,12 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .sky-head.is-deep { padding-bottom: 88px; }
   .page-body { padding-top: 24px; }
   .page-body.is-over { margin-top: -64px; }
-  .sky-art .orb { left: calc(66% + var(--orb, .5) * 16%); top: calc(62% - var(--orb-up, 1) * 34%); }
+  /* One cloud with the sun or moon, in the free corner beside the heading, never behind the small text */
+  .sky-art .orb { left: calc(79% + var(--orb, .5) * 6%); top: calc(82px - var(--orb-up, 1) * 12px); width: 118px; }
+  .sky-art .cloud { left: calc((var(--x) + var(--lean, 0) * 2 + var(--drift, 0) * 2) * 1%); top: calc(var(--y) * 1px); width: calc(var(--wide) * .62); }
+  [data-weather] .sky-art { .loaf { display: none; } .puff { --x: 70; --y: 92; --wide: 110px; } .heap { --x: 71; --y: 74; } .high { --x: 66; --y: 74; --wide: 230px; } .cover { --x: 62; --y: 76; --wide: 300px; } .rain { --x: 70; --y: 72; } }
+  :is([data-sky="evening"], [data-sky="night"], [data-theme="dark"]) .sky-head:not(.home-hero) .orb { display: none; } /* white letters on a white moon */
+  :is([data-weather="fair"], [data-weather="high"]) .sky-art .puff, [data-weather="cloudy"] .sky-art .heap, [data-weather="rain"] .sky-art .cover, header.sky-head .cloud { display: none; }
   .card, .punch, .sheet { padding: 16px; }
   .ot { grid-template-columns: minmax(0, 1fr); }
   .ot-result { padding: 16px 18px; }
@@ -863,7 +854,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   .tile b { font-size: .95rem; }
   dialog { padding: 18px; }
   .home-hero { padding-bottom: 32px; }
-  .home-hero .sky-art .orb { top: calc(30% - var(--orb-up, 1) * 16%); }
+  .home-hero .sky-art .orb { left: calc(74% + var(--orb, .5) * 8%); top: calc(146px - var(--orb-up, 1) * 14px); width: 134px; }
+  .home-hero .sky-art .cloud { top: calc(var(--y) * 1px + 92px); width: calc(var(--wide) * .8); }
   .day-panel { margin-top: 32px; padding: 16px; border-radius: 20px; }
   .day-controls { gap: 12px; }
   .home-clocks a { padding: 18px 16px; }

@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, rmSync } from "node:fs";
 import esbuild from "esbuild";
 import { categories, fitsNow, isPublished, loadPosts, matchCategory, places, site, slugify, toDateStr, todayStr, withoutWaitingLinks } from "./scripts/lib/posts.mjs";
-import { wallToEpoch, zonedParts, clockTime, shortDate, pad2, WEEKDAY_LONG } from "./src/assets/js/lib/time.js";
+import { wallToEpoch, zonedParts, clockTime, shortDate, pad2, hourKind, WEEKDAY_LONG } from "./src/assets/js/lib/time.js";
+import { skyAt } from "./src/assets/js/lib/sky.js";
 import { pairView, officeRows } from "./src/assets/js/lib/pair.js";
 import { midnights } from "./src/assets/js/lib/new-year.js";
 import { hoursText } from "./src/assets/js/lib/hours.js";
@@ -18,9 +19,9 @@ const REGIONS = JSON.stringify("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV 
 const headSource = (live) => `
 (function(d,w,l){
   try{var t=localStorage.getItem("dca_theme_v1");if(t==="light"||t==="dark")d.documentElement.dataset.theme=t}catch(e){}
-  var n=new Date(),q=n.getHours()+n.getMinutes()/60,e=d.documentElement;
-  e.dataset.sky=q<6||q>=22?"night":q<9?"dawn":q<18?"day":"evening";
-  q=((q+18)%12)/12;e.style.setProperty("--orb",q.toFixed(3));e.style.setProperty("--orb-up",Math.sin(q*Math.PI).toFixed(3));
+  var e=d.documentElement,s=(${skyAt})(new Date(),${hourKind});
+  e.dataset.sky=s.hour;e.dataset.weather=s.weather;e.dataset.moon=s.moon;
+  [["orb",s.orb],["orb-up",s.up],["lean",s.lean],["drift",s.drift]].forEach(function(v){e.style.setProperty("--"+v[0],v[1].toFixed(3))});
   if(l.pathname==="/"&&/[?&]z=/.test(l.search))return l.replace("/time-zone-converter/"+l.search);
   if(l.pathname==="/"&&l.hash.length>1){
     var h=l.hash.slice(1).toLowerCase().split("/"),m={converter:"/time-zone-converter/",clock:"/digital-clock/",timer:"/stopwatch/",alarm:"/alarm-clock/",countdown:"/countdown-timer/",blog:"/blog/",about:"/about/",contact:"/contact/",privacy:"/privacy/",terms:"/terms/"};
@@ -86,7 +87,7 @@ export default function (config) {
   });
   config.addWatchTarget("src/assets/");
 
-  config.addPassthroughCopy({ "src/assets/fonts": "assets/fonts", "src/assets/brand": "assets/brand", "src/assets/images": "assets/images", CNAME: "CNAME" });
+  config.addPassthroughCopy({ "src/assets/fonts": "assets/fonts", "src/assets/brand": "assets/brand", "src/assets/images": "assets/images", "src/assets/sky": "assets/sky", CNAME: "CNAME" });
   config.addPassthroughCopy({ "src/assets/brand/favicon.ico": "favicon.ico" });
 
   /* ---------- Assets and head ---------- */
