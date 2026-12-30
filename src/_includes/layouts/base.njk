@@ -101,6 +101,7 @@
       <nav aria-label="Tools"><ul>{% for item in nav.tools %}<li><a href="{{ item.url }}">{{ item.name }}</a></li>{% endfor %}</ul></nav>
       <nav aria-label="Site"><ul>{% for item in nav.info %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></nav>
       <p>&copy; {{ build.year }} {{ site.name }}. Time zones follow the IANA database in your browser.</p>
+      {% if page.url == "/" %}<a class="badge-link" href="https://www.saashub.com/digitalclockapp?utm_source=badge&amp;utm_campaign=badge&amp;utm_content=digitalclockapp&amp;badge_variant=color&amp;badge_kind=approved" target="_blank" rel="noopener"><img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="DigitalClockApp badge" loading="lazy"></a>{% endif %}
     </div>
   </footer>
 

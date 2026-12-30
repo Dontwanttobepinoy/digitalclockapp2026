@@ -45,7 +45,7 @@ function buildCsp(allowAds, inlineHash) {
         "style-src 'self'",
         "font-src 'self'",
         "manifest-src 'self'",
-        `img-src 'self' data: ${ga}`,
+        `img-src 'self' data: https://cdn-b.saashub.com ${ga}`, // SaaSHub: the badge in the home page footer,
         `connect-src 'self' https://api.web3forms.com ${ga}`,
         "form-action 'self' https://api.web3forms.com"
       ];

@@ -237,6 +237,8 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent);
 .footer-inner { padding-block: 28px; display: grid; gap: 14px; color: var(--ink-3); font-size: .9rem; }
 .footer-inner ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .footer-inner a { display: inline-block; padding: 4px 0; color: var(--ink-2); text-decoration: none; }
+.footer-inner .badge-link { justify-self: start; }
+.badge-link img { display: block; width: 150px; height: 54px; object-fit: contain; object-position: left; }
 .footer-inner a:hover { color: var(--accent); text-decoration: underline; }
 
 .toast { position: fixed; z-index: 90; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 14px; max-width: min(460px, calc(100vw - 32px)); padding: 12px 18px; border-radius: var(--r); background: #1e2658; color: #fff; box-shadow: var(--shadow); font-size: .95rem; opacity: 0; visibility: hidden; transform: translate(-50%, 12px); transition: opacity .18s, transform .18s, visibility .18s; }

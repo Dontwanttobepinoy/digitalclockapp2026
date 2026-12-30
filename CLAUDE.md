@@ -40,6 +40,7 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - Article thumbnails: `picture:` in the front matter. Posts with two places in `convert` show those two cities at their real hours instead. A post with neither gets a spare picture of its topic (`sparePictures` in `scripts/lib/posts.mjs`).
 - The logo is an alarm clock, half day and half night. `logo-bar.webp` (menu bar) and `favicon.svg` (browser tab) are simpler drawings of it for small sizes.
 - Motion must explain or confirm something. It switches off for visitors who ask their device for less motion.
+- The SaaSHub badge is in the footer of the home page only. Its picture comes from their server, as they ask, so no other page tells them about visitors. The privacy page says so.
 - The home page has no ads (`ads` is not set in `src/pages/index.njk`). The tools and articles do.
 - Every tool page answers real questions about that tool below it, about 500 words or more. AdSense turns down sites whose pages have little content of their own. Only write what the code really does, and link the source for facts from elsewhere.
 - The New Year countdown moves on to the next year by itself on January 3. `src/_data/midnights.json` is its list of places. Western Canada and Morocco are left out because older devices still have their old clock rules.
