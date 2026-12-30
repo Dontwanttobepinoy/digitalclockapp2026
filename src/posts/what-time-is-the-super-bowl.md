@@ -3,6 +3,7 @@ title: "What Time Is the Super Bowl 2027? Kickoff by Time Zone"
 description: "The Super Bowl 2027 starts at 6:30 pm Eastern, 3:30 pm Pacific, on Sunday, February 14. See the time in London, Dubai, India, the Philippines and Sydney."
 date: 2027-01-16
 category: "Timezones & DST"
+picture: "super-bowl"
 countdown:
   "2027-02-14 18:30 America/New_York": "the Super Bowl"
   "2028-02-13": "the Super Bowl"

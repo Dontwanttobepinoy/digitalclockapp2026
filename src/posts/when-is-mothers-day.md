@@ -3,6 +3,7 @@ title: "When Is Mother's Day 2027? Dates by Country"
 description: "Mother's Day 2027 is on Sunday, May 9 in the US, Canada, Australia, India and the Philippines, and on March 7 in the UK. See every date and when to call."
 date: 2027-01-30
 category: "Holidays"
+picture: "bouquet"
 countdown:
   "2027-05-09": "Mother's Day in most countries"
   "2028-05-14": "Mother's Day in most countries"

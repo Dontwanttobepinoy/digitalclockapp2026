@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync, rmSync } from "node:fs";
 import esbuild from "esbuild";
-import { categories, fitsNow, isPublished, loadPosts, matchCategory, places, site, slugify, toDateStr, todayStr, withoutWaitingLinks } from "./scripts/lib/posts.mjs";
-import { wallToEpoch, zonedParts, clockTime, shortDate, pad2, WEEKDAY_LONG } from "./src/assets/js/lib/time.js";
+import { categories, fitsNow, isPublished, loadPosts, matchCategory, pictureNames, places, site, slugify, toDateStr, todayStr, withoutWaitingLinks } from "./scripts/lib/posts.mjs";
+import { wallToEpoch, zonedParts, clockTime, shortDate, pad2, hourKind, WEEKDAY_LONG } from "./src/assets/js/lib/time.js";
 import { pairView, officeRows } from "./src/assets/js/lib/pair.js";
 import { midnights } from "./src/assets/js/lib/new-year.js";
 import { hoursText } from "./src/assets/js/lib/hours.js";
@@ -13,14 +13,11 @@ import { googleEvent } from "./src/assets/js/lib/share.js";
 const OUT = "_site";
 const manifest = {};
 
-/* ---------- Small inline script in <head>: theme, sky for the hour, old-link redirects, analytics ---------- */
+/* ---------- Small inline script in <head>: theme, old-link redirects, analytics ---------- */
 const REGIONS = JSON.stringify("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" "));
 const headSource = (live) => `
 (function(d,w,l){
   try{var t=localStorage.getItem("dca_theme_v1");if(t==="light"||t==="dark")d.documentElement.dataset.theme=t}catch(e){}
-  var n=new Date(),q=n.getHours()+n.getMinutes()/60,e=d.documentElement;
-  e.dataset.sky=q<6||q>=22?"night":q<9?"dawn":q<18?"day":"evening";
-  q=((q+18)%12)/12;e.style.setProperty("--orb",q.toFixed(3));e.style.setProperty("--orb-up",Math.sin(q*Math.PI).toFixed(3));
   if(l.pathname==="/"&&/[?&]z=/.test(l.search))return l.replace("/time-zone-converter/"+l.search);
   if(l.pathname==="/"&&l.hash.length>1){
     var h=l.hash.slice(1).toLowerCase().split("/"),m={converter:"/time-zone-converter/",clock:"/digital-clock/",timer:"/stopwatch/",alarm:"/alarm-clock/",countdown:"/countdown-timer/",blog:"/blog/",about:"/about/",contact:"/contact/",privacy:"/privacy/",terms:"/terms/"};
@@ -63,10 +60,13 @@ const goesOnline = (data) => isPublished(data) || Boolean(process.env.PREVIEW_SC
 export default function (config) {
   let live = true;
   let waiting = new Set(); // articles that are not online yet
+  let pictures = new Map(); // the thumbnail of each article
 
   config.on("eleventy.before", async ({ runMode }) => {
     live = runMode === "build";
-    waiting = new Set(loadPosts().filter((p) => !goesOnline(p.data)).map((p) => p.slug));
+    const posts = loadPosts();
+    waiting = new Set(posts.filter((p) => !goesOnline(p.data)).map((p) => p.slug));
+    pictures = pictureNames(posts);
     rmSync(`${OUT}/assets/build`, { recursive: true, force: true });
     const result = await esbuild.build({
       entryPoints: ["src/assets/js/core.js", "src/assets/js/pages/*.js", "src/assets/css/site.css"],
@@ -86,7 +86,7 @@ export default function (config) {
   });
   config.addWatchTarget("src/assets/");
 
-  config.addPassthroughCopy({ "src/assets/fonts": "assets/fonts", "src/assets/brand": "assets/brand", "src/assets/images": "assets/images", CNAME: "CNAME" });
+  config.addPassthroughCopy({ "src/assets/fonts": "assets/fonts", "src/assets/brand": "assets/brand", "src/assets/images": "assets/images", "src/assets/sky": "assets/sky", "src/assets/pictures": "assets/pictures", "src/assets/places": "assets/places", CNAME: "CNAME" });
   config.addPassthroughCopy({ "src/assets/brand/favicon.ico": "favicon.ico" });
 
   /* ---------- Assets and head ---------- */
@@ -130,7 +130,6 @@ export default function (config) {
   config.addFilter("rfcDate", (v) => new Date(`${toDateStr(v)}T00:00:00Z`).toUTCString());
   config.addFilter("category", (v) => matchCategory(v));
   config.addFilter("keepTogether", keepTogether);
-  config.addFilter("sky", (cat) => ["day", "evening", "dawn", "night"][categories.indexOf(cat) % 4] || "day"); // picture on blog cards
   config.addFilter("readTime", (html) => `${Math.max(1, Math.round(String(html).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 220))} min read`);
   config.addFilter("related", (posts, url, category) => {
     const others = posts.filter((p) => p.url !== url);
@@ -152,6 +151,14 @@ export default function (config) {
   config.addFilter("pair", ([one, two]) => {
     const [a, b] = [place(one), place(two)];
     return { a, b, view: pairView(a, b, wallToEpoch(todayStr(), 540, a.zone)) };
+  });
+  // The thumbnail of an article: its picture, or the two cities it converts between, each at its own hour when it is 9:00 am in the first.
+  config.addFilter("thumbnail", ({ fileSlug, data }) => {
+    if (pictures.has(fileSlug)) return { picture: pictures.get(fileSlug) };
+    const [a, b] = data.convert.map(place);
+    const view = pairView(a, b, wallToEpoch(todayStr(), 540, a.zone));
+    const half = ({ name }, { hour, minute, dateStr }) => ({ file: `${name.toLowerCase().replaceAll(" ", "-")}-${hourKind(hour)}`, dark: ["evening", "night"].includes(hourKind(hour)), time: clockTime(hour, minute, 12), name: dateStr > view.a.dateStr ? `${name}, next day` : dateStr < view.a.dateStr ? `${name}, day before` : name });
+    return { halves: [half(a, view.a), half(b, view.b)] };
   });
   // Office hours in each place, as seen from another one. Places that change their clocks get two rows.
   config.addFilter("officeRows", (names, home) => names.flatMap((name) => officeRows(place(name), place(home), Number(todayStr().slice(0, 4)))));

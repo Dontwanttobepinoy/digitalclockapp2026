@@ -3,6 +3,7 @@ title: "How Long Does It Take to Refocus After an Interruption?"
 description: "The famous answer is 23 minutes, but that is not quite what the study found. See what it really measured, and simple ways to protect your focus at home."
 date: 2027-06-03
 category: "Productivity"
+picture: "interruptions"
 ctaLabel: "Start a quiet block"
 ctaUrl: "/countdown-timer/"
 ---

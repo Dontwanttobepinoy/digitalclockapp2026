@@ -3,6 +3,7 @@ title: "UK Bank Holidays 2027: England, Scotland, Wales and NI"
 description: "All UK bank holidays in 2027 for England, Wales, Scotland and Northern Ireland, with the long weekends and how to turn a few days of leave into a long break."
 date: 2026-12-24
 category: "Holidays"
+picture: "deckchair"
 ctaLabel: "Plan a call with London"
 ctaUrl: "/time-zone-converter/"
 ---

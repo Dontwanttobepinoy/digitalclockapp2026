@@ -3,6 +3,7 @@ title: "The International Date Line and the Philippines' Lost Day"
 description: "The Philippines had no December 31, 1844. The story behind the missing day, how the International Date Line works, and why it still matters on Monday morning."
 date: 2027-06-24
 category: "Timezones & DST"
+picture: "lost-day"
 ctaLabel: "See where the day changes"
 ctaUrl: "/time-zone-converter/"
 ---

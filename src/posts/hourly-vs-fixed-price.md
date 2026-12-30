@@ -3,6 +3,7 @@ title: "Hourly or Fixed Price? How Freelancers Should Decide"
 description: "When to charge by the hour, when to quote a fixed price, how to price a fixed job from your own hours, and how to stop extra requests eating your profit."
 date: 2027-05-06
 category: "Freelancing"
+picture: "scales"
 ctaLabel: "Measure your next project"
 ctaUrl: "/time-tracker/"
 ---

@@ -41,9 +41,15 @@ Claude follows the rules in `.claude/skills/new-post`. Posts go live only after 
 - To unpublish, delete the file in `src/posts/`, or add `draft: true` under its title.
 - Read what AI writes before it goes out. Google rewards useful, original pages, not many thin ones.
 
-## Change the logo
+## Pictures, background and logo
 
-The logo is `src/assets/brand/logo.svg`. `favicon.svg` next to it is a simpler drawing for browser tabs. To change the logo, replace `logo.svg` and delete `favicon.svg` (or replace it too). A square `logo.png` of at least 512 px also works if you delete `logo.svg`. Then ask Claude Code to "make the icons from the new logo", which runs `npm run icons`. The site takes its colors from the sky at the visitor's own time of day. All colors are at the top of `src/assets/css/site.css`.
+All pictures on the site are drawn by the scripts in `scripts/pictures/`, in one cut paper style. Nothing is a stock photo.
+
+- **Article pictures.** An article from the form gets a ready-made picture of its topic. For one of its own, ask Claude Code: "Draw a picture for the article about late invoices."
+- **Background.** One gradient for light mode and one for night mode. The button at the top right switches between them.
+- **Logo.** To change something, ask Claude Code, for example "make the bells of the logo blue". To use a logo made elsewhere, give Claude Code the picture, square and at least 512 px wide, and say "use this as our logo".
+
+All colors are at the top of `src/assets/css/site.css`.
 
 ## If something looks wrong
 

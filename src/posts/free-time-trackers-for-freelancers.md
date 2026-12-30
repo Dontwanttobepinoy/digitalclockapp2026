@@ -3,6 +3,7 @@ title: "Free Time Trackers for Freelancers: 4 Honest Options"
 description: "Toggl Track, Clockify, a spreadsheet or our own browser tracker? What each one is good at, where the free version stops, and how to choose in five minutes."
 date: 2027-06-15
 category: "Freelancing"
+picture: "stopwatches"
 ctaLabel: "Try our tracker"
 ctaUrl: "/time-tracker/"
 ---

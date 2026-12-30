@@ -3,6 +3,7 @@ title: "Military Time Chart: 24-Hour to 12-Hour Conversion"
 description: "A clear military time chart from 0000 to 2300, the one rule you need to convert in your head, and why 24-hour time prevents scheduling mistakes."
 date: 2027-02-02
 category: "Timezones & DST"
+picture: "split-flap"
 ctaLabel: "See a 24-hour clock"
 ctaUrl: "/digital-clock/"
 ---

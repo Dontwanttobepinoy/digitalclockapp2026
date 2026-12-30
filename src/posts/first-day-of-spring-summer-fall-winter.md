@@ -3,6 +3,7 @@ title: "First Day of Spring 2027, Summer, Fall and Winter"
 description: "The first day of spring 2027 is Saturday, March 20. See when summer, fall and winter start in your city, and why the date is not the same everywhere."
 date: 2027-02-13
 category: "Timezones & DST"
+picture: "four-seasons"
 countdown:
   "2027-03-20 16:25 America/New_York": "the first day of spring"
   "2027-06-21 10:11 America/New_York": "the first day of summer"

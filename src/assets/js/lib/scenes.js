@@ -1,5 +1,5 @@
 // The three explainers on the home page, drawn on a 480 by 360 stage. Colors are fixed so they look the same in dark mode.
-import { s, ease, line, mix, during, place, pointer, clamp } from "./player.js";
+import { s, ease, line, mix, during, place, picture, pointer, clamp } from "./player.js";
 import { hourKind } from "./time.js";
 
 const INK = "#151b33", SOFT = "#5a6280", BLUE = "#3547c9", NAVY = "#1e2658", RED = "#c93315", GREEN = "#0d7350", SUN = "#ffc24b";
@@ -18,12 +18,15 @@ function sky(id, from, to) {
   ];
 }
 const stars = () => [[40, 40], [118, 22], [210, 44], [300, 26], [418, 38], [450, 96], [26, 250], [70, 318], [440, 300], [360, 330], [250, 336]].map(([x, y], i) => s("circle", { cx: x, cy: y, r: i % 3 ? 1.2 : 1.9, fill: "#fff", opacity: 0.8 }));
+/* The paper sky: clouds along the edges, a sun or moon whose disc has radius r (the rest of its picture is its two rings). */
+const clouds = (name) => picture(`/assets/sky/scene-${name}.webp`, -20, 0, 520, 360);
+const orb = (name, r, x = 0, y = 0) => picture(`/assets/sky/${name}.webp`, x - r / 0.477, y - r / 0.477, (2 * r) / 0.477, (2 * r) / 0.477);
 const stage = (label, ...children) => s("svg", { viewBox: "0 0 480 360", preserveAspectRatio: "xMidYMid slice", role: "img", "aria-label": label }, ...children);
 
 /* ---------- 1. Whose 3 pm? ---------- */
 export function zonesScene() {
-  const night = s("g", {}, sky("sky-n", "#0c1233", "#2b3777"), stars());
-  const day = s("g", {}, sky("sky-d", "#9fcdfa", "#dff0ff"), s("circle", { cx: 404, cy: 52, r: 30, fill: SUN }));
+  const night = s("g", {}, sky("sky-n", "#0c1233", "#2b3777"), stars(), orb("moon-14", 28, 410, 52), clouds("night"));
+  const day = s("g", {}, sky("sky-d", "#9fcdfa", "#dff0ff"), orb("sun-day", 32, 406, 54), clouds("day"));
 
   const three = s("tspan", { "font-weight": 750 }, "3 pm");
   const ask = s("g", {}, s("circle", { cx: 42, cy: 118, r: 21, fill: SUN }), text("NY", 42, 124, 16, { ...middle, "font-weight": 700 }),
@@ -108,8 +111,8 @@ const hoursText = (min) => `${Math.floor(Math.round(min) / 60)}h ${String(Math.r
 
 export function hoursScene() {
   const noon = s("g", {}, sky("sky-h", "#9fcdfa", "#dff0ff"));
-  const dusk = s("g", {}, sky("sky-k", "#2a2160", "#7d3f7c"), stars());
-  const sun = s("circle", { r: 34, fill: SUN });
+  const dusk = s("g", {}, sky("sky-k", "#2a2160", "#7d3f7c"), stars(), clouds("evening"));
+  const sun = orb("sun-day", 34), drift = clouds("day");
 
   // By hand: a paper card and a sum that goes wrong
   const slip = s("g", {}, box(-104, -118, 212, 250, 10, "#0c1233", { opacity: 0.16 }), box(-106, -126, 212, 250, 10, "#fff"), s("circle", { cx: 0, cy: -106, r: 7, fill: "#aed5fb" }), text("Monday", -84, -62, 24, { "font-weight": 750 }),
@@ -156,10 +159,11 @@ export function hoursScene() {
   const KEYS = [["910", 5, "9:10 am"], ["540", 5.9, "5:40 pm"], ["45", 6.8, "45 min"]];
   const done = (r) => (r ? 7.5 + r * 0.36 : 7.3);
   return {
-    el: stage("Animation: a day from 9:10 to 5:40 minus lunch is added up by hand and written as 7.45 hours, which loses 18 minutes. In the calculator the times are typed in, the week comes to 42 hours 30 minutes, the time past 40 hours becomes overtime, and the pay is 875 dollars.", noon, sun, dusk, slip, note, short, sheet, chart, printer, exact),
+    el: stage("Animation: a day from 9:10 to 5:40 minus lunch is added up by hand and written as 7.45 hours, which loses 18 minutes. In the calculator the times are typed in, the week comes to 42 hours 30 minutes, the time past 40 hours becomes overtime, and the pay is 875 dollars.", noon, sun, drift, dusk, slip, note, short, sheet, chart, printer, exact),
     duration: 18, starts: [0, 4.4, 9.7, 13.6], poster: 9.5,
     draw(t) {
       dusk.setAttribute("opacity", ease(t, 13.4, 1.4).toFixed(3));
+      place(drift, { x: t - 9 }); // the clouds move on with the day
       place(sun, { x: mix(90, 420, t / 16), y: 74 - 40 * Math.sin((t / 16) * Math.PI) + 60 * ease(t, 12.6, 2) });
 
       const leave = ease(t, 4.1, 0.4);
@@ -219,8 +223,8 @@ export function hoursScene() {
 
 /* ---------- 3. Hours you can invoice ---------- */
 export function trackerScene() {
-  const dusk = s("g", {}, sky("sky-e", "#2a2160", "#7d3f7c"), stars().slice(0, 6));
-  const dawn = s("g", {}, sky("sky-w", "#ffc39b", "#ffecd6"));
+  const dusk = s("g", {}, sky("sky-e", "#2a2160", "#7d3f7c"), stars().slice(0, 6), clouds("evening"));
+  const dawn = s("g", {}, sky("sky-w", "#ffc39b", "#ffecd6"), orb("sun-dawn", 32, 74, 64), clouds("dawn"));
 
   const note = (day, words, tint) => s("g", {}, box(-66, -50, 132, 104, 4, "#0c1233", { opacity: 0.18 }), box(-68, -56, 136, 108, 4, tint), text(day, -52, -22, 20, { "font-weight": 750 }), text(words, -52, 14, 20));
   const notes = [[note("Mon", "3 hours?", "#ffe48a"), 104, 104, -7], [note("Tue", "from 9-ish", "#ffd0b5"), 246, 88, 4], [note("Wed", "forgot...", "#cfe6ff"), 384, 112, -3]];

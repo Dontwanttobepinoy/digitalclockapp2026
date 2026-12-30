@@ -4,6 +4,7 @@ description: "A repeating meeting follows the time zone it was created in, and m
 date: 2026-11-15
 updated: 2026-12-24
 category: "Timezones & DST"
+picture: "meeting-moved"
 ctaLabel: "Check a date in July"
 ctaUrl: "/time-zone-converter/"
 ---

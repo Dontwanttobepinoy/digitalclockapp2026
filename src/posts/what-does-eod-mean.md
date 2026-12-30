@@ -3,6 +3,7 @@ title: "What Does EOD Mean, and in Whose Time Zone?"
 description: "EOD means end of day, COB means close of business. Learn which time zone counts, how to ask politely, and how to write deadlines nobody can misread."
 date: 2027-04-06
 category: "Remote Work"
+picture: "end-of-day"
 ctaLabel: "Find 5 pm in their city"
 ctaUrl: "/time-zone-converter/"
 ---

@@ -4,6 +4,7 @@ description: "India, Nepal, Iran, Newfoundland and more run 30 or 45 minutes off
 date: 2026-11-22
 updated: 2026-12-24
 category: "Timezones & DST"
+picture: "half-hour-clocks"
 ctaLabel: "Compare these zones"
 ctaUrl: "/time-zone-converter/"
 ---

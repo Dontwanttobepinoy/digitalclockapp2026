@@ -8,6 +8,16 @@ export const site = read("../../src/_data/site.json");
 export const categories = read("../../src/_data/categories.json");
 export const places = read("../../src/_data/places.json");
 export const POSTS_DIR = new URL("../../src/posts/", import.meta.url);
+const pictureFiles = readdirSync(new URL("../../src/assets/pictures/", import.meta.url)).map((f) => f.replace(/\.webp$/, ""));
+
+/** Thumbnails for articles that do not name one, by topic. They take turns. */
+export const sparePictures = {
+  "Timezones & DST": ["half-hour-clocks", "noon-midnight", "split-flap"],
+  "Remote Work": ["overlap", "two-screens", "end-of-day"],
+  "Productivity": ["time-box", "tape-measure", "interruptions"],
+  "Freelancing": ["hourglass", "invoice-paid", "hourly-rate"],
+  "Holidays": ["suitcase", "balloons"]
+};
 
 /** Today's date (YYYY-MM-DD) in the time zone the site publishes on. */
 export function todayStr(now = new Date()) {
@@ -60,6 +70,7 @@ export function validatePost({ slug, data, body }, now = Date.now()) {
   if (data.convert !== undefined && data.convert !== "minutes" && !(Array.isArray(data.convert) && data.convert.length === 2 && data.convert.every((n) => Object.hasOwn(places, n)))) {
     errors.push(`"convert" must be "minutes" or two of these places: ${Object.keys(places).join(", ")}. Example: ["New York", "India"].`);
   }
+  if (data.picture !== undefined && !pictureFiles.includes(data.picture)) errors.push(`There is no picture called "${data.picture}" in src/assets/pictures/.`);
   if (data.countdown !== undefined) {
     if (data.convert !== undefined) errors.push('"convert" and "countdown" both fill the box at the top. Use one of them.');
     try {
@@ -76,6 +87,17 @@ export function validatePost({ slug, data, body }, now = Date.now()) {
   else if (words < 300) warnings.push(`The article is only ${words} words. Very short posts rarely rank; aim for 400 or more.`);
   if (/!\[\s*\]\(/.test(body || "")) warnings.push("An image has no description (alt text).");
   return { errors, warnings };
+}
+
+/** The thumbnail of every article: the one it names, or the next spare one of its topic. Articles with two places in "convert" show those two cities instead. */
+export function pictureNames(posts) {
+  const names = new Map(), used = {};
+  for (const { slug, data } of [...posts].sort((a, b) => toDateStr(a.data.date).localeCompare(toDateStr(b.data.date)) || a.slug.localeCompare(b.slug))) {
+    if (Array.isArray(data.convert) && !data.picture) continue;
+    const topic = matchCategory(data.category) || categories[0], spare = sparePictures[topic];
+    names.set(slug, data.picture || spare[(used[topic] = (used[topic] ?? -1) + 1) % spare.length]);
+  }
+  return names;
 }
 
 /** Whether an article belongs beside a tool today. One about an event is there in the ten weeks before its next date, so the list never shows an event that is over. */

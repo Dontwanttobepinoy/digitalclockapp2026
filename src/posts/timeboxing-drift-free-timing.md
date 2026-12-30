@@ -4,6 +4,7 @@ description: "Timeboxing means giving a task a fixed amount of time and stopping
 date: 2026-12-05
 updated: 2026-12-24
 category: "Productivity"
+picture: "time-box"
 ctaLabel: "Start a focus countdown"
 ctaUrl: "/countdown-timer/"
 ---

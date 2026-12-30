@@ -3,6 +3,7 @@ title: "UAE Holidays 2027: Eid Dates and Working Week"
 description: "Expected UAE public holidays in 2027, including Eid Al Fitr in March and Eid Al Adha in May, why dates are confirmed late, and how to plan calls with Dubai."
 date: 2027-03-04
 category: "Holidays"
+picture: "desert-skyline"
 ctaLabel: "Plan a call with Dubai"
 ctaUrl: "/time-zone-converter/"
 ---

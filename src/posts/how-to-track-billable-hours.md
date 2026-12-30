@@ -3,6 +3,7 @@ title: "How to Track Billable Hours Without Losing Any"
 description: "A simple way to track billable hours: what to record, when to start and stop, how to handle breaks and small tasks, and how to turn the log into an invoice."
 date: 2027-01-12
 category: "Freelancing"
+picture: "hourglass"
 ctaLabel: "Start the time tracker"
 ctaUrl: "/time-tracker/"
 ---

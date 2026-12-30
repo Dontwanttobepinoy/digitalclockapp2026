@@ -3,6 +3,7 @@ title: "Why Tasks Take Longer Than Expected (and How to Fix It)"
 description: "People underestimate their own tasks even when they know better. The story of the planning fallacy, from student theses to an opera house, and three fixes."
 date: 2027-05-18
 category: "Productivity"
+picture: "tape-measure"
 ctaLabel: "Time your next task"
 ctaUrl: "/time-tracker/"
 ---

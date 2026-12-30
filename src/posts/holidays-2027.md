@@ -3,6 +3,7 @@ title: "Holidays 2027: Main Dates and 10 Countries Compared"
 description: "Holidays in 2027 on one page: Easter, Mother's Day, Thanksgiving and more, who is off on which day in 10 countries, and the weeks with no holiday at all."
 date: 2026-12-24
 category: "Holidays"
+picture: "year-2027"
 ctaLabel: "Plan a call across countries"
 ctaUrl: "/time-zone-converter/"
 ---

@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "design-taste-frontend": {
+      "computedHash": "232b1e2b48d99039091bb5f6dfafa7ccbf3672f0cfc9155196ad2c984ec278b5",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/design-taste-frontend-2.6.0.zip",
+      "sourceType": "download",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill/releases/download/v2.6.0/design-taste-frontend-2.6.0.zip"
+    }
+  },
+  "version": 2
+}

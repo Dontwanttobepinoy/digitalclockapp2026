@@ -3,6 +3,7 @@ title: "When Is Diwali 2027? Why India and the US Differ"
 description: "Diwali 2027 is on Friday, October 29 in India and on Thursday, October 28 in the United States. See why, the five days, puja times and who is off work."
 date: 2027-09-18
 category: "Holidays"
+picture: "oil-lamps"
 countdown:
   "2027-10-28": "Diwali in the United States"
   "2027-10-29": "Diwali in India"

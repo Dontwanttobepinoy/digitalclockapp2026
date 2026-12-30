@@ -3,6 +3,7 @@ title: "5 Places That Stopped Changing Their Clocks in 2026"
 description: "British Columbia, Alberta, Manitoba, the Northwest Territories and Morocco ended clock changes in 2026. See their new time and what it does to your calls."
 date: 2027-02-25
 category: "Timezones & DST"
+picture: "taped-clock"
 ctaLabel: "Check a Canadian city"
 ctaUrl: "/time-zone-converter/"
 ---

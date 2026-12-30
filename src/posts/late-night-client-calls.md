@@ -3,6 +3,7 @@ title: "When Clients Want Midnight Calls: How to Push Back"
 description: "A client keeps booking calls in the middle of your night. How to offer better times, what to charge when you accept, and messages you can copy and send."
 date: 2027-05-04
 category: "Remote Work"
+picture: "phone-in-bed"
 ctaLabel: "Find a fairer hour"
 ctaUrl: "/time-zone-converter/"
 ---

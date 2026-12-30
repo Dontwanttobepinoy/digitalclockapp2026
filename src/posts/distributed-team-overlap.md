@@ -4,6 +4,7 @@ description: "See how many working hours common city pairs share in winter and s
 date: 2026-11-29
 updated: 2026-12-24
 category: "Remote Work"
+picture: "overlap"
 ctaLabel: "Find your shared hours"
 ctaUrl: "/time-zone-converter/"
 ---

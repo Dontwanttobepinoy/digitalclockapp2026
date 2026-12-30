@@ -6,7 +6,7 @@ import { setupFullScreen } from "../lib/full-screen.js";
 import { fireworks } from "../lib/fireworks.js";
 import { newYearIn, timeLeft, roughly } from "../lib/new-year.js";
 import { parseCityParam, cityParam, readableQuery } from "../lib/share.js";
-import { zonedParts, clockTime, shortDate, hourKind, isValidZone, sameZone, pad2, WEEKDAY_LONG, MONTH_LONG } from "../lib/time.js";
+import { zonedParts, clockTime, shortDate, isValidZone, sameZone, pad2, WEEKDAY_LONG, MONTH_LONG } from "../lib/time.js";
 
 const stage = $("ny-stage");
 const select = $("ny-select");
@@ -33,7 +33,6 @@ function paint() {
   const now = Date.now();
   const target = newYearIn(city.zone, now);
   const left = timeLeft(target.at - now);
-  stage.dataset.sky = hourKind(zonedParts(now, city.zone).hour);
   $("ny-title").textContent = target.isDay ? `It is ${target.year} ${inCity()}` : `Countdown to ${target.year} ${inCity()}`;
   $("ny-digits").hidden = target.isDay;
   $("ny-happy").hidden = !target.isDay;

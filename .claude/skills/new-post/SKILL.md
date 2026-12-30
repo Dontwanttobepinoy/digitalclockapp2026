@@ -19,6 +19,7 @@ title: "Under 60 characters, with the search phrase near the front"
 description: "120 to 160 characters. Says what the reader gets."
 date: 2027-01-15
 category: "Freelancing"
+picture: "invoice-paid"
 ctaLabel: "Start the time tracker"
 ctaUrl: "/time-tracker/"
 ---
@@ -37,6 +38,7 @@ countdown:
   "2027-02-14 18:30 America/New_York": "the Super Bowl"  # one moment, shown in the reader's own time
 ```
 
+- `picture` is the thumbnail. Every article has its own, about its problem. Draw one in `scripts/pictures/pictures.mjs` with the shapes the others use (one clear object or scene, readable at 360 pixels wide, few words or none), run `npm run pictures`, look at the result in `src/assets/pictures/`, and correct it until it is clear without the title. Leave `picture` out when `convert` names two places: the two cities are shown by themselves. Without a picture the article gets a spare one of its topic.
 - `updated: 2027-03-01` is for real rewrites only. `draft: true` keeps a post hidden. `ctaLabel`/`ctaUrl` are optional.
 - Images go in `src/assets/images/` (WebP, under 200 KB, at most 1600px wide) and are used as `![what it shows](/assets/images/name.webp)`.
 

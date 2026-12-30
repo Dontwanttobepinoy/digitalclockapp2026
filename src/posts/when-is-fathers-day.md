@@ -3,6 +3,7 @@ title: "When Is Father's Day 2027? Dates by Country"
 description: "Father's Day 2027 is on Sunday, June 20 in the US, UK, Canada, India and the Philippines, and on September 5 in Australia. See all dates and when to call."
 date: 2027-05-01
 category: "Holidays"
+picture: "shirt-tie"
 countdown:
   "2027-06-20": "Father's Day in most countries"
   "2028-06-18": "Father's Day in most countries"

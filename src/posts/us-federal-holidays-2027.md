@@ -3,6 +3,7 @@ title: "US Federal Holidays 2027: Dates and Observed Days"
 description: "All 11 US federal holidays in 2027 with observed dates, which ones companies really take, holiday pay rules, and how 4 days of PTO become 9 or 10 days off."
 date: 2026-12-24
 category: "Holidays"
+picture: "fireworks"
 ctaLabel: "Plan a call with the US"
 ctaUrl: "/time-zone-converter/"
 ---

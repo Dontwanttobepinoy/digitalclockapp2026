@@ -12,5 +12,6 @@ lede: Practical guides on time zones, remote work, freelancing and focus.
   <button type="button" data-filter="" aria-pressed="true">All</button>
   {% for c in categories %}<button type="button" data-filter="{{ c }}" aria-pressed="false">{{ c }}</button>{% endfor %}
 </div>
+{% set early = 3 %}
 <ul id="blog-list" class="post-list">{% for post in collections.posts %}{% include "post-card.njk" %}{% endfor %}</ul>
 <p id="blog-empty" class="muted" hidden>No articles on this topic yet.</p>

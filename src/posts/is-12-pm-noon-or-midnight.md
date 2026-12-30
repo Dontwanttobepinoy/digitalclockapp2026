@@ -3,6 +3,7 @@ title: "Is 12 PM Noon or Midnight? 12 AM and 12 PM Explained"
 description: "12 pm is noon and 12 am is midnight. Here is an easy way to remember it, why it confuses everyone, and how to write deadlines that cannot be misread."
 date: 2027-05-20
 category: "Timezones & DST"
+picture: "noon-midnight"
 ctaLabel: "See the time now"
 ctaUrl: "/digital-clock/"
 ---

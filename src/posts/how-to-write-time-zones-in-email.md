@@ -3,6 +3,7 @@ title: "How to Write Time Zones in an Email (With Examples)"
 description: "Write meeting times so nobody has to ask. Simple rules, right and wrong examples for one person, a group or a public event, and lines you can copy."
 date: 2027-06-10
 category: "Remote Work"
+picture: "envelope"
 ctaLabel: "Copy times for every city"
 ctaUrl: "/time-zone-converter/"
 ---

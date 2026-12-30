@@ -3,6 +3,7 @@ title: "Golden Week 2027 and All Japan Holidays This Year"
 description: "Golden Week 2027 runs from April 29 to May 5. See every Japanese public holiday in 2027, when offices really close, and what to finish before they do."
 date: 2027-04-22
 category: "Holidays"
+picture: "carp-streamers"
 ctaLabel: "Plan a call with Tokyo"
 ctaUrl: "/time-zone-converter/"
 ---

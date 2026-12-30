@@ -3,6 +3,7 @@ title: "How Many Days Until Christmas? Countdown and Ber Months"
 description: "Christmas 2027 is on Saturday, December 25. Count the days from any ber month, see who is off work, and find midnight for your family in other countries."
 date: 2027-08-14
 category: "Holidays"
+picture: "star-lantern"
 countdown:
   "2027-12-25": "Christmas Day"
   "2028-12-25": "Christmas Day"
