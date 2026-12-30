@@ -3,6 +3,7 @@ title: "When Is Ramadan 2027? Dates and Working Hours"
 description: "Ramadan 2027 is expected to start on Monday, February 8. See the shorter working hours in the Gulf, sunset times by city and the best hours to call."
 date: 2027-01-02
 category: "Holidays"
+picture: "ramadan"
 countdown:
   "2027-02-08": "the expected start of Ramadan"
   "2027-03-09": "the first possible day of Eid al-Fitr"

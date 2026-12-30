@@ -3,6 +3,7 @@ title: "How Many Working Hours Are in 2027? Month by Month"
 description: "2027 has 261 working days, or 2,088 hours at 8 hours a day. See every month, the total after US holidays, and how to plan a year of freelance income."
 date: 2026-12-31
 category: "Productivity"
+picture: "working-days"
 ctaLabel: "Track this month"
 ctaUrl: "/time-tracker/"
 ---

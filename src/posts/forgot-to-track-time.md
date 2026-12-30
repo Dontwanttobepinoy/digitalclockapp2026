@@ -3,6 +3,7 @@ title: "Forgot to Track Your Time? How to Rebuild It Honestly"
 description: "Missed logging your hours? Rebuild a fair record from your email, files, calendar and browser history, and learn what to tell the client about it."
 date: 2027-04-15
 category: "Freelancing"
+picture: "missing-entry"
 ctaLabel: "Add a missed session"
 ctaUrl: "/time-tracker/"
 ---

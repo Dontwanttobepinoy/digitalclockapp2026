@@ -3,6 +3,7 @@ title: "Billable vs Non-Billable Hours: What Can You Charge?"
 description: "What counts as billable, what does not, and how to handle the grey areas such as calls, revisions and waiting time, with wording for your contract."
 date: 2027-03-18
 category: "Freelancing"
+picture: "billable-pie"
 ctaLabel: "Track both kinds"
 ctaUrl: "/time-tracker/"
 ---

@@ -3,6 +3,7 @@ title: "Days Until Thanksgiving 2027 and Black Friday Start Times"
 description: "Thanksgiving 2027 is on Thursday, November 25, and Black Friday is the day after. Count the days and see when the US sales start in your own time zone."
 date: 2027-10-09
 category: "Holidays"
+picture: "pie-and-tag"
 countdown:
   "2027-11-25": "Thanksgiving"
   "2027-11-26": "Black Friday"

@@ -3,6 +3,7 @@ title: "World Time Buddy Alternatives: An Honest Comparison"
 description: "Looking for a World Time Buddy alternative? A fair look at three free ways to compare time zones, what each does best, and who should stay where they are."
 date: 2027-02-18
 category: "Remote Work"
+picture: "magnifier"
 ctaLabel: "Try the converter"
 ctaUrl: "/time-zone-converter/"
 ---

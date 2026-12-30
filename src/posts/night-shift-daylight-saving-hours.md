@@ -3,6 +3,7 @@ title: "Night Shift on Clock Change Day: How Many Hours to Log?"
 description: "When clocks go forward, a night shift from 11 pm to 7 am is 7 hours, not 8. See how to log it, when it is 9 hours, and what changes if you work from Asia."
 date: 2027-03-09
 category: "Freelancing"
+picture: "night-window"
 ctaLabel: "Log your shift"
 ctaUrl: "/time-tracker/"
 ---

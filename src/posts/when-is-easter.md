@@ -3,6 +3,7 @@ title: "When Is Easter 2027? Holy Week and Long Weekend Dates"
 description: "Easter 2027 is on Sunday, March 28, with Good Friday on March 26. See the Holy Week dates, who is off on which day, and why calls with Europe move by an hour."
 date: 2027-01-23
 category: "Holidays"
+picture: "easter-eggs"
 countdown:
   "2027-03-28": "Easter Sunday"
   "2028-04-16": "Easter Sunday"

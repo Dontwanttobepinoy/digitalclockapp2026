@@ -3,6 +3,7 @@ title: "Night Differential in the Philippines: How to Compute It"
 description: "Night differential is at least 10% extra for work from 10 pm to 6 am. See the formula, a worked example, and the rates for overtime, rest days and holidays."
 date: 2027-04-27
 category: "Remote Work"
+picture: "night-pay"
 ctaLabel: "Work out overtime pay"
 ctaUrl: "/overtime-calculator/"
 ---

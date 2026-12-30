@@ -3,6 +3,7 @@ title: "Minutes to Decimal Hours: Chart for Timesheets"
 description: "Convert minutes to decimal hours with a simple chart. Learn why 1 hour 30 minutes is 1.5 and not 1.30, plus the formula for Excel and Google Sheets."
 date: 2026-12-24
 category: "Freelancing"
+picture: "quarter-hour"
 convert: minutes
 ctaLabel: "Add up your whole week"
 ctaUrl: "/work-hours-calculator/"

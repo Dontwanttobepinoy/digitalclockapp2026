@@ -3,6 +3,7 @@ title: "What Time Are the Oscars 2027? Start by Time Zone"
 description: "The 2027 Oscars start at 7 pm Eastern, 4 pm Pacific, on Sunday, March 14. See the time in London, India, the Philippines and Australia, and when it ends."
 date: 2027-02-06
 category: "Timezones & DST"
+picture: "curtain"
 countdown:
   "2027-03-14 19:00 America/New_York": "the Oscars"
   "2028-03-05": "the Oscars"

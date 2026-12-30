@@ -3,6 +3,7 @@ title: "How Many Days Until Valentine's Day 2027? Date and Ideas"
 description: "Valentine's Day 2027 is on Sunday, February 14. Count the days, and see how many hours of it you share with someone who lives in another time zone."
 date: 2027-01-09
 category: "Holidays"
+picture: "love-letter"
 countdown:
   "2027-02-14": "Valentine's Day"
   "2028-02-14": "Valentine's Day"

@@ -3,6 +3,7 @@ title: "Canada Holidays 2027: National and Provincial Dates"
 description: "Canada's 2027 public holidays by date, which ones change by province, and why the time in Vancouver, Calgary and Winnipeg may not be what you expect."
 date: 2027-02-11
 category: "Holidays"
+picture: "maple-leaf"
 ctaLabel: "Plan a call with Canada"
 ctaUrl: "/time-zone-converter/"
 ---

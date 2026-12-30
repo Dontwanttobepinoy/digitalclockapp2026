@@ -3,6 +3,7 @@ title: "What Does Net 30 Mean? Invoice Due Dates Explained"
 description: "Net 30 means payment is due 30 days after the invoice date. See worked dates, other terms such as net 15 and EOM, and how freelancers get paid sooner."
 date: 2027-05-27
 category: "Freelancing"
+picture: "thirty-days"
 ctaLabel: "Track the hours you invoice"
 ctaUrl: "/time-tracker/"
 ---

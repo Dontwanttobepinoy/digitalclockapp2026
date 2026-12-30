@@ -3,6 +3,7 @@ title: "Calendar Invite Showing the Wrong Time? How to Fix It"
 description: "A meeting shows the wrong time when the event, your calendar or your device has the wrong time zone. Find which one it is and fix it in a few minutes."
 date: 2027-06-08
 category: "Productivity"
+picture: "two-screens"
 ctaLabel: "Check the real time"
 ctaUrl: "/time-zone-converter/"
 ---

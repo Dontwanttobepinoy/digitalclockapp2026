@@ -3,6 +3,7 @@ title: "Germany Public Holidays 2027: Dates and Bridge Days"
 description: "Germany's nationwide public holidays in 2027, the regional ones to ask about, and the May bridge day when half the country seems to be away."
 date: 2027-04-29
 category: "Holidays"
+picture: "bridge-day"
 ctaLabel: "Plan a call with Berlin"
 ctaUrl: "/time-zone-converter/"
 ---

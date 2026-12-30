@@ -3,6 +3,7 @@ title: "Solar Eclipse August 2, 2027: Times by City"
 description: "A total solar eclipse crosses Spain, North Africa and Saudi Arabia on August 2, 2027. See when it starts and how long it lasts in each city, in local time."
 date: 2027-06-05
 category: "Timezones & DST"
+picture: "eclipse"
 countdown:
   "2027-08-02": "the total solar eclipse"
 ctaLabel: "See the time in Luxor and your city"

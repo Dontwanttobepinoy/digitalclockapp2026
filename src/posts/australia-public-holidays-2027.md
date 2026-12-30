@@ -3,6 +3,7 @@ title: "Australia Public Holidays 2027 by State"
 description: "Australian public holidays in 2027, including Anzac Day, King's Birthday and Labour Day by state, with the clock change on April 4 that moves your calls."
 date: 2027-03-30
 category: "Holidays"
+picture: "red-rock"
 ctaLabel: "Plan a call with Sydney"
 ctaUrl: "/time-zone-converter/"
 ---

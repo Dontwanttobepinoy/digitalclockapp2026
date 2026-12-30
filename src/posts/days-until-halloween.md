@@ -3,6 +3,7 @@ title: "How Many Days Until Halloween 2027? Sunset Times Too"
 description: "Halloween 2027 is on Sunday, October 31. Count the days, see what time it gets dark in your city for trick-or-treating, and where the clocks change that day."
 date: 2027-09-04
 category: "Holidays"
+picture: "pumpkin"
 countdown:
   "2027-10-31": "Halloween"
   "2028-10-31": "Halloween"

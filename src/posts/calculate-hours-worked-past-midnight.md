@@ -3,6 +3,7 @@ title: "How to Calculate Hours Worked Past Midnight"
 description: "Work out night shift hours that cross midnight, by hand or in Excel and Google Sheets, with breaks included, plus which date the shift belongs to."
 date: 2027-05-11
 category: "Freelancing"
+picture: "past-midnight"
 ctaLabel: "Add up your shifts"
 ctaUrl: "/work-hours-calculator/"
 ---

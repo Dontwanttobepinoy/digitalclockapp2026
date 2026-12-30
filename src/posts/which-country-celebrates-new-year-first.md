@@ -3,6 +3,7 @@ title: "Which Country Celebrates New Year First and Last?"
 description: "Kiribati reaches 2027 first, 26 hours before the last places on Earth. See the order country by country, in Manila and New York time, and the story behind it."
 date: 2026-12-24
 category: "Timezones & DST"
+picture: "new-year-globe"
 ctaLabel: "Count down to midnight"
 ctaUrl: "/new-year-countdown/"
 ---

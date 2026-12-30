@@ -3,6 +3,7 @@ title: "Philippine Holidays 2027: Dates and Long Weekends"
 description: "All Philippine holidays in 2027 with weekdays, long weekends, the best days to file leave, and holiday pay for regular and special non-working days."
 date: 2026-12-24
 category: "Holidays"
+picture: "vinta"
 ctaLabel: "Plan a call with Manila"
 ctaUrl: "/philippine-time-converter/"
 ---

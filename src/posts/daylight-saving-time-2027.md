@@ -3,6 +3,7 @@ title: "Daylight Saving Time 2027: When the Clocks Change"
 description: "The 2027 clock change dates for the US, Canada, UK, Europe, Australia, New Zealand and more, with the countries that never change and how to prepare."
 date: 2027-02-23
 category: "Timezones & DST"
+picture: "missing-hour"
 ctaLabel: "Test a date in March"
 ctaUrl: "/time-zone-converter/"
 ---

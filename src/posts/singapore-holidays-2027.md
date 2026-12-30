@@ -3,6 +3,7 @@ title: "Singapore Public Holidays 2027 and Long Weekends"
 description: "All 11 Singapore public holidays in 2027 with weekdays and long weekends, what happens when one falls on a Saturday, and how to plan calls around them."
 date: 2027-04-20
 category: "Holidays"
+picture: "supertrees"
 ctaLabel: "Plan a call with Singapore"
 ctaUrl: "/time-zone-converter/"
 ---

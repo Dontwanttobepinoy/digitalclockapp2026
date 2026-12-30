@@ -3,6 +3,7 @@ title: "How to Make a Timesheet for an Invoice That Gets Paid"
 description: "What to put on a freelancer timesheet, a filled-in example, and the small details that stop clients asking questions and delaying your payment."
 date: 2027-03-25
 category: "Freelancing"
+picture: "invoice-paid"
 ctaLabel: "Make a timesheet"
 ctaUrl: "/time-tracker/"
 ---

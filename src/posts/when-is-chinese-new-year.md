@@ -3,6 +3,7 @@ title: "When Is Chinese New Year 2027? Date and Days Off"
 description: "Chinese New Year 2027 is on Saturday, February 6. See who is off and for how long, what time it starts where you are, and when suppliers stop answering."
 date: 2026-12-26
 category: "Holidays"
+picture: "lanterns"
 countdown:
   "2027-02-06": "Chinese New Year"
   "2028-01-26": "Chinese New Year"

@@ -3,6 +3,7 @@ title: "Client Late or No-Show? A Simple Policy for Freelancers"
 description: "How long to wait, what to send at 5, 10 and 15 minutes, when to charge for a missed call, and the time zone check to do before you blame anyone."
 date: 2027-06-17
 category: "Remote Work"
+picture: "empty-chair"
 ctaLabel: "Log the call"
 ctaUrl: "/time-tracker/"
 ---

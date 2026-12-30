@@ -3,6 +3,7 @@ title: "Women's World Cup 2027 Schedule in Philippine Time"
 description: "Every match of the Women's World Cup 2027 in Philippine time. The Filipinas play the USA on June 29, Sweden on July 5 and Ireland on July 9."
 date: 2027-05-15
 category: "Timezones & DST"
+picture: "football-sunrise"
 countdown:
   "2027-06-25 03:00 Asia/Manila": "the first match of the Women's World Cup"
   "2027-06-29 08:00 Asia/Manila": "the Filipinas' match against the USA"

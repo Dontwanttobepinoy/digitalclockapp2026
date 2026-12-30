@@ -3,6 +3,7 @@ title: "How to Calculate Your Freelance Hourly Rate"
 description: "Work out a freelance hourly rate that covers your income, costs, tax and unpaid hours, with a worked example and the mistake that makes most rates too low."
 date: 2027-01-28
 category: "Freelancing"
+picture: "hourly-rate"
 ctaLabel: "See your real billable hours"
 ctaUrl: "/time-tracker/"
 ---

@@ -3,6 +3,7 @@ title: "Job Interview in a Different Time Zone: How to Be Sure"
 description: "How to confirm an interview time across time zones, what to write back, and a checklist for the day, so a one-hour mistake does not cost you the job."
 date: 2027-01-21
 category: "Remote Work"
+picture: "interview"
 ctaLabel: "Convert your interview time"
 ctaUrl: "/time-zone-converter/"
 ---
