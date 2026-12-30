@@ -1,7 +1,7 @@
 ---
 layout: layouts/tool.njk
 permalink: /stopwatch/
-updated: 2026-12-24
+updated: 2026-12-30
 script: stopwatch
 seoTitle: "Online Stopwatch with Laps | DigitalClockApp"
 title: Online stopwatch
@@ -31,10 +31,16 @@ guides: [timeboxing-drift-free-timing, minutes-to-decimal-hours, why-tasks-take-
   <section class="prose">
     <h2>Using the stopwatch</h2>
     <p>Press <strong>Start</strong>, then <strong>Lap</strong> each time you want a split. From the second lap on, the quickest and slowest are marked so you can compare rounds, drafts or takes at a glance.</p>
+    <h3>What is the difference between split and total?</h3>
+    <p><strong>Split</strong> is the time of that one lap. <strong>Total</strong> is the time since you pressed Start. If you press Lap at 2:10 and again at 4:00, the second lap has a split of 1:50 and a total of 4:00. <a href="https://support.casio.com/global/en/wat/manual/3464_en/VPCVSYhtzimbzu.html" rel="noopener">Many sports watches</a> use other words: there, "lap" is the single round and "split" is the total so far.</p>
     <h3>Does it keep going if I close the tab?</h3>
-    <p>Yes. The start time is saved in your browser, so the count is correct when you come back, even after a refresh.</p>
+    <p>Yes. The start time is saved in your browser, so the count is correct when you come back, even after a refresh. The same goes for a phone that turned its screen off.</p>
+    <h3>How accurate is it?</h3>
+    <p>It reads your device's clock and shows hundredths of a second. It does not drift, even in a tab you are not looking at. Your finger is less exact: in a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4374455/" rel="noopener">study with 1,469 people</a>, pressing a button after seeing a signal took 0.23 seconds on average. So a few hundredths between two laps mean nothing.</p>
+    <h3>How do I find out how long a task takes?</h3>
+    <p>Time the same kind of task on a few different days, and press Lap after each step. You see which step eats the time, and one lucky day does not fool you. When you quote a fixed price, use the slowest day.</p>
     <h3>Can I use it to bill clients?</h3>
-    <p>For paid hours the <a href="/time-tracker/">time tracker</a> is a better fit. It keeps each session, works out what to charge and exports a timesheet.</p>
+    <p>For paid hours the <a href="/time-tracker/">time tracker</a> is a better fit. It keeps each session, works out what to charge and exports a timesheet. To turn a single reading into hours, divide the minutes by 60: 1 hour 45 minutes is 1.75 hours. The <a href="/time-calculator/">time calculator</a> does that for you, also for a whole list of times.</p>
   </section>
   {% include "tools-list.njk" %}
 </div>
