@@ -41,12 +41,12 @@ Claude follows the rules in `.claude/skills/new-post`. Posts go live only after 
 - To unpublish, delete the file in `src/posts/`, or add `draft: true` under its title.
 - Read what AI writes before it goes out. Google rewards useful, original pages, not many thin ones.
 
-## Pictures, sky and logo
+## Pictures, background and logo
 
 All pictures on the site are drawn by the scripts in `scripts/pictures/`, in one cut paper style. Nothing is a stock photo.
 
 - **Article pictures.** An article from the form gets a ready-made picture of its topic. For one of its own, ask Claude Code: "Draw a picture for the article about late invoices."
-- **Sky.** It follows the visitor's clock. The moon has its real shape for the date. The weather is made up and changes from day to day.
+- **Background.** One gradient for light mode and one for night mode. The button at the top right switches between them.
 - **Logo.** To change something, ask Claude Code, for example "make the bells of the logo blue". To use a logo made elsewhere, give Claude Code the picture, square and at least 512 px wide, and say "use this as our logo".
 
 All colors are at the top of `src/assets/css/site.css`.

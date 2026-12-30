@@ -3,7 +3,6 @@ import { readFileSync, rmSync } from "node:fs";
 import esbuild from "esbuild";
 import { categories, fitsNow, isPublished, loadPosts, matchCategory, pictureNames, places, site, slugify, toDateStr, todayStr, withoutWaitingLinks } from "./scripts/lib/posts.mjs";
 import { wallToEpoch, zonedParts, clockTime, shortDate, pad2, hourKind, WEEKDAY_LONG } from "./src/assets/js/lib/time.js";
-import { skyAt } from "./src/assets/js/lib/sky.js";
 import { pairView, officeRows } from "./src/assets/js/lib/pair.js";
 import { midnights } from "./src/assets/js/lib/new-year.js";
 import { hoursText } from "./src/assets/js/lib/hours.js";
@@ -14,14 +13,11 @@ import { googleEvent } from "./src/assets/js/lib/share.js";
 const OUT = "_site";
 const manifest = {};
 
-/* ---------- Small inline script in <head>: theme, sky for the hour, old-link redirects, analytics ---------- */
+/* ---------- Small inline script in <head>: theme, old-link redirects, analytics ---------- */
 const REGIONS = JSON.stringify("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" "));
 const headSource = (live) => `
 (function(d,w,l){
   try{var t=localStorage.getItem("dca_theme_v1");if(t==="light"||t==="dark")d.documentElement.dataset.theme=t}catch(e){}
-  var e=d.documentElement,s=(${skyAt})(new Date(),${hourKind});
-  e.dataset.sky=s.hour;e.dataset.weather=s.weather;e.dataset.moon=s.moon;
-  [["orb",s.orb],["orb-up",s.up],["lean",s.lean],["drift",s.drift]].forEach(function(v){e.style.setProperty("--"+v[0],v[1].toFixed(3))});
   if(l.pathname==="/"&&/[?&]z=/.test(l.search))return l.replace("/time-zone-converter/"+l.search);
   if(l.pathname==="/"&&l.hash.length>1){
     var h=l.hash.slice(1).toLowerCase().split("/"),m={converter:"/time-zone-converter/",clock:"/digital-clock/",timer:"/stopwatch/",alarm:"/alarm-clock/",countdown:"/countdown-timer/",blog:"/blog/",about:"/about/",contact:"/contact/",privacy:"/privacy/",terms:"/terms/"};

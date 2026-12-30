@@ -1,8 +1,7 @@
-// Runs on every page: header and menus, the sky, alarms, countdown finish and "running" chips.
+// Runs on every page: header and menus, alarms, countdown finish and "running" chips.
 import { $, toast } from "./lib/dom.js";
 import { KEYS, load, save, getFormat, setFormat, getHome, onOtherTab } from "./lib/store.js";
-import { zonedParts, clockTime, countdownLabel, hourKind } from "./lib/time.js";
-import { skyAt } from "./lib/sky.js";
+import { zonedParts, clockTime, countdownLabel } from "./lib/time.js";
 import { startRinging, stopRinging, unlockAudioOnFirstClick } from "./lib/chime.js";
 import { findDueAlarm } from "./lib/alarms.js";
 import { workedMs, hms } from "./lib/tracker-core.js";
@@ -100,7 +99,7 @@ function checkCountdown(now) {
   if (late < 60 * 60 * 1000) ring({ text: `${cd.title || "Countdown"} is done` }, () => {});
 }
 
-/* ---------- Chips and sky ---------- */
+/* ---------- Chips ---------- */
 function paintChips(now) {
   const tracker = load(KEYS.tracker, null);
   const active = tracker && tracker.active;
@@ -114,22 +113,12 @@ function paintChips(now) {
   $("countdown-chip").hidden = !running || page === "countdown";
   if (running) $("countdown-chip-time").textContent = countdownLabel(cd.endAt - now);
 }
-/** Moves the sky with the clock. The script in <head> does the same before the first paint. */
-function paintSky(now) {
-  const root = document.documentElement, sky = skyAt(new Date(now), hourKind);
-  root.dataset.sky = sky.hour;
-  root.dataset.weather = sky.weather;
-  root.dataset.moon = sky.moon;
-  for (const [name, value] of [["orb", sky.orb], ["orb-up", sky.up], ["lean", sky.lean], ["drift", sky.drift]]) root.style.setProperty(`--${name}`, value.toFixed(3));
-}
 
-let lastSky = 0;
 function tick() {
   const now = Date.now();
   checkCountdown(now);
   checkAlarms(now);
   paintChips(now);
-  if (now - lastSky > 60000) { paintSky(now); lastSky = now; }
 }
 paintBanner();
 if (!banner.hidden) startRinging(30000);
@@ -167,7 +156,7 @@ document.addEventListener("keydown", (e) => {
   if (btn.offsetParent) btn.focus();
 });
 
-/* The header is see-through over the sky and turns solid once you scroll. */
+/* The header is see-through over the gradient and turns solid once you scroll. */
 const stick = () => header.classList.toggle("is-stuck", scrollY > 24);
 addEventListener("scroll", stick, { passive: true });
 stick();

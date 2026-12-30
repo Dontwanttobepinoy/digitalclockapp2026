@@ -19,7 +19,7 @@ guides: [which-country-celebrates-new-year-first, when-is-chinese-new-year, days
 ---
 {% set world = build.newYear | midnights %}
 <section aria-label="Countdown">
-  <div id="ny-stage" class="clock-stage ny-stage" data-sky="night">
+  <div id="ny-stage" class="clock-stage ny-stage">
     <canvas id="ny-sparks" class="ny-sparks" aria-hidden="true" hidden></canvas>
     <button type="button" id="ny-exit" class="btn clock-exit">Exit full screen</button>
     <p id="ny-title" class="clock-city">Countdown to {{ build.newYear }} where you are</p>

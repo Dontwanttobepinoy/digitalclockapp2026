@@ -1,4 +1,4 @@
-// Makes the site's pictures from paper: the sky behind the headings, the thumbnails of the articles, the cities and the logo.
+// Makes the site's pictures from paper: the thumbnails of the articles, the cities, the logo, and the sky in the explainers.
 //   npm run pictures                   every picture that is missing
 //   npm run pictures -- lanterns sky   these again ("sky", "pictures", "places" and "brand" are whole folders, "all" is everything)
 import { fork } from "node:child_process";
@@ -6,17 +6,16 @@ import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { fileURLToPath } from "node:url";
 import { lightPaper } from "./paper.mjs";
-import { MOONS, skyFiles, skySheet, sceneSheet, sunPicture, moonPicture } from "./sky.mjs";
+import { sceneNames, sceneSheet, sunPicture, moonPicture } from "./sky.mjs";
 import { pictures } from "./pictures.mjs";
 import { flatLogo, logoSheets } from "./logo.mjs";
 import { hours, placeFile, placeNames, placePicture } from "./places.mjs";
 
 const root = fileURLToPath(new URL("../../src/assets/", import.meta.url));
 const jobs = {};
-for (const name of skyFiles) jobs[`sky/clouds-${name}`] = () => skySheet(name);
-for (const name of ["dawn", "day", "evening", "night"]) jobs[`sky/scene-${name}`] = () => sceneSheet(name);
+for (const name of sceneNames) jobs[`sky/scene-${name}`] = () => sceneSheet(name);
 for (const name of ["dawn", "day"]) jobs[`sky/sun-${name}`] = () => sunPicture(name);
-for (let phase = 0; phase < MOONS; phase += 1) jobs[`sky/moon-${phase}`] = () => moonPicture(phase);
+jobs["sky/moon-14"] = () => moonPicture(14);
 for (const [name, draw] of Object.entries(pictures)) jobs[`pictures/${name}`] = () => lightPaper({ w: 400, h: 225, scale: 2, rays: 12, ...draw() });
 for (const name of placeNames) for (const hour of hours) jobs[`places/${placeFile(name, hour)}`] = () => lightPaper({ scale: 2, rays: 12, ...placePicture(name, hour) });
 
