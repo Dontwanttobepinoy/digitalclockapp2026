@@ -88,6 +88,11 @@ export default function (config) {
 
   config.addPassthroughCopy({ "src/assets/fonts": "assets/fonts", "src/assets/brand": "assets/brand", "src/assets/images": "assets/images", "src/assets/sky": "assets/sky", "src/assets/pictures": "assets/pictures", "src/assets/places": "assets/places", CNAME: "CNAME" });
   config.addPassthroughCopy({ "src/assets/brand/favicon.ico": "favicon.ico" });
+  // Adds a version to a picture's address that changes with the picture. Browsers and Facebook keep old logos for weeks otherwise.
+  config.addFilter("versioned", (url) => {
+    const file = url === "/favicon.ico" ? "/assets/brand/favicon.ico" : url;
+    return `${url}?v=${createHash("sha256").update(readFileSync(`src${file}`)).digest("hex").slice(0, 8)}`;
+  });
 
   /* ---------- Assets and head ---------- */
   const asset = (name) => {

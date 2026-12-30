@@ -36,22 +36,22 @@ writeFileSync(`${dir}apple-touch-icon.png`, await padded(180, 0.86));
 writeFileSync(`${dir}icon-maskable.png`, await padded(512, 0.72));
 console.log("Icons updated.");
 
-// The 1200x630 share image needs a browser to draw text, so it is skipped when Playwright is not installed.
+// The 1200x630 share images carry the logo too. They need a browser to draw text, so they are skipped when Playwright is not installed.
 try {
   const { createRequire } = await import("node:module");
   const { chromium } = createRequire(import.meta.url)("playwright");
   const data = (file, type) => `data:${type};base64,${readFileSync(file).toString("base64")}`;
   const font = data(fileURLToPath(new URL("../src/assets/fonts/archivo.woff2", import.meta.url)), "font/woff2");
-  const html = readFileSync(new URL("./og-image.html", import.meta.url), "utf8")
-    .replace("{{font}}", font).replaceAll("{{logo}}", data(logo, logo.endsWith("svg") ? "image/svg+xml" : "image/png"));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  await page.setContent(html);
-  await page.evaluate(() => document.fonts.ready);
-  const shot = await page.screenshot();
+  for (const [template, target] of [["og-image", "brand/og-image"], ["og-new-year", "images/new-year-countdown"]]) {
+    await page.setContent(readFileSync(new URL(`./${template}.html`, import.meta.url), "utf8")
+      .replace("{{font}}", font).replaceAll("{{logo}}", data(logo, logo.endsWith("svg") ? "image/svg+xml" : "image/png")));
+    await page.evaluate(() => document.fonts.ready);
+    writeFileSync(`${dir}../${target}.png`, await sharp(await page.screenshot()).png({ palette: true, quality: 90 }).toBuffer());
+  }
   await browser.close();
-  writeFileSync(`${dir}og-image.png`, await sharp(shot).png({ palette: true, quality: 90 }).toBuffer());
-  console.log("Share image updated.");
+  console.log("Share images updated.");
 } catch (err) {
-  console.log(`Share image not updated (${String(err.message).split("\n")[0]}).`);
+  console.log(`Share images not updated (${String(err.message).split("\n")[0]}).`);
 }

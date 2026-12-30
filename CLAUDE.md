@@ -6,7 +6,7 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 
 - `npm start` previews, `npm run check` runs everything CI runs. Run the check before every commit.
 - `npm run pictures` draws the pictures that are missing. `-- pictures/hourglass` redraws one, `-- sky` (or `pictures`, `places`, `brand`) a whole folder.
-- `npm run icons` rebuilds the icons and the share image. Run it after redrawing the logo (`npm run pictures -- brand`).
+- `npm run icons` rebuilds the icons and the two share images (site and New Year). Run it after redrawing the logo (`npm run pictures -- brand`). Logo files get a version in their address (`versioned` in `eleventy.config.js`), because browsers keep old tab icons for weeks.
 
 ## Rules
 
