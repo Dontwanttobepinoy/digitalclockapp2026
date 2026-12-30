@@ -35,7 +35,7 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 
 ## Decisions worth knowing
 
-- The look is the sky at the visitor's own hour, cut from paper. `data-sky` (dawn, day, evening, night), `data-weather` and `data-moon` are set in `<head>` before the first paint and updated by `core.js`. Text on every sky must keep a contrast of 4.5 or more, so clouds, sun and moon stay out of the way of the headings: on computers clouds start at 50% + 84px.
+- The look is the sky at the visitor's own hour, cut from paper. `data-sky` (dawn, day, evening, night), `data-weather` and `data-moon` are set in `<head>` before the first paint and updated by `core.js`. Text on every sky must keep a contrast of 4.5 or more, so clouds, sun and moon stay out of the way of the headings: on computers clouds start at 50% + 84px. On phones the tool pages have no room beside the heading, so sun, moon and clouds rise from behind the tool card (`div.sky-head.is-deep` in `site.css`).
 - The weather is made up from the date, the same for everybody that day. The moon has its real phase, in 16 steps. Real weather would need an outside service, so ask the owner first.
 - No stock photos and no AI-made images. New pictures are drawn in the same paper style, and show what the page is about.
 - Article thumbnails: `picture:` in the front matter. Posts with two places in `convert` show those two cities at their real hours instead. A post with neither gets a spare picture of its topic (`sparePictures` in `scripts/lib/posts.mjs`).

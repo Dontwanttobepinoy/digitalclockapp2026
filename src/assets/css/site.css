@@ -62,7 +62,7 @@
     --night: #0a0e20; --night-ink: #8e99cf; --dawn: #5b3727; --dawn-ink: #ffd6c0; --day: #665722; --day-ink: #fff1bd; --evening: #3a3167; --evening-ink: #d9d0ff; --tile-line: rgb(255 255 255 / .08);
     --dawn-a: #3a2148; --dawn-b: #8a4636; --dawn-text: #ffffff; --dawn-text-2: #ffdcc9;
     --noon-a: #10346a; --noon-b: #235f9d; --noon-text: #ffffff; --noon-text-2: #d3e6fb;
-    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp); --phone-orb: none;
+    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp); --phone-orb: none; --phone-disc: circle(24.4%);
     --shadow: 0 10px 30px rgb(0 0 0 / .5);
   }
 }
@@ -73,7 +73,7 @@
   --night: #0a0e20; --night-ink: #8e99cf; --dawn: #5b3727; --dawn-ink: #ffd6c0; --day: #665722; --day-ink: #fff1bd; --evening: #3a3167; --evening-ink: #d9d0ff; --tile-line: rgb(255 255 255 / .08);
   --dawn-a: #3a2148; --dawn-b: #8a4636; --dawn-text: #ffffff; --dawn-text-2: #ffdcc9;
   --noon-a: #10346a; --noon-b: #235f9d; --noon-text: #ffffff; --noon-text-2: #d3e6fb;
-    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp); --phone-orb: none;
+    --clouds-dawn: url(/assets/sky/clouds-dawn-dark.webp); --clouds-day: url(/assets/sky/clouds-day-dark.webp); --phone-orb: none; --phone-disc: circle(24.4%);
   --shadow: 0 10px 30px rgb(0 0 0 / .5);
 }
 
@@ -814,16 +814,29 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   :root { --pad: 16px; --header: 60px; }
   .home-hero .btn-big { padding-inline: 16px; }
   .sky-head { padding: calc(var(--header) + 20px) 0 28px; }
-  .sky-head.is-deep { padding-bottom: 88px; }
+  .sky-head.is-deep { padding-bottom: 98px; }
   .page-body { padding-top: 24px; }
   .page-body.is-over { margin-top: -64px; }
   /* One cloud with the sun or moon, in the free corner beside the heading, never behind the small text */
   .sky-art .orb { left: calc(79% + var(--orb, .5) * 6%); top: calc(65px - var(--orb-up, 1) * 9px); width: 118px; }
-  .sky-art .cloud { left: calc((var(--x) + var(--lean, 0) * 2 + var(--drift, 0) * 2) * 1%); top: calc(var(--y) * 1px); width: calc(var(--wide) * .54); opacity: .86; }
+  .sky-art .cloud { --left: calc((var(--x) + var(--lean, 0) * 2 + var(--drift, 0) * 2) * 1%); left: max(230px, var(--left)); top: calc(var(--y) * 1px); width: calc(var(--wide) * .54); opacity: .86; }
   [data-weather] .sky-art { .loaf { display: none; } .puff { --x: 72; --y: 82; --wide: 110px; } .heap { --x: 72; --y: 61; } .high { --x: 67; --y: 62; --wide: 230px; } .cover { --x: 64; --y: 62; --wide: 300px; } .rain { --x: 72; --y: 49; } }
   .sky-head:not(.home-hero) .orb { display: var(--phone-orb, block); } /* none where the letters are white: they would stand on a bright disc */
   [data-weather="rain"] .sky-head:not(.home-hero) .orb { display: none; }
   :is([data-weather="fair"], [data-weather="high"]) .sky-art .puff, [data-weather="cloudy"] .sky-art .heap, [data-weather="rain"] .sky-art .cover, header.sky-head .cloud { display: none; }
+  /* Tools: sun, moon and clouds rise from behind the tool, whose upper edge is 64px above the end of the sky. No heading is too long for that. */
+  div.sky-head.is-deep .sky-art {
+    .orb { display: block; left: calc(50% + var(--orb, .5) * 24%); top: auto; bottom: calc(var(--orb-up, 1) * 8px); transform: none; clip-path: var(--phone-disc, none); }
+    .cloud { left: var(--left); top: auto; bottom: calc(var(--y) * 1px); opacity: 1; }
+    .puff { --x: 44; --y: 53; --wide: 120px; }
+    .heap { --x: 70; --y: 34; }
+    .high { --x: 46; --y: 49; --wide: 230px; }
+    .cover { --x: 52; --y: 34; --wide: 330px; }
+    .loaf { --x: 4; --y: 45; --wide: 150px; }
+    .rain { --x: 64; --y: 37; }
+  }
+  :is([data-weather="fair"], [data-weather="cloudy"], [data-weather="rain"]) div.sky-head.is-deep .sky-art .loaf { display: block; }
+  :is([data-sky="evening"], [data-sky="night"]) div.sky-head.is-deep .sky-art .orb { clip-path: none; } /* only the sun of a dark day goes without its rings: they are too bright for the small text */
   .card, .punch, .sheet { padding: 16px; }
   .ot { grid-template-columns: minmax(0, 1fr); }
   .ot-result { padding: 16px 18px; }
