@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url({{font}});font-weight:400 800;font-stretch:75% 112%}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:linear-gradient(#0c1233,#2b3777);color:#fff;font-family:A;position:relative;overflow:hidden}
+svg{position:absolute;inset:0}
+.c{position:relative;padding:60px 72px}
+.b{display:flex;align-items:center;gap:18px;font-size:34px;font-weight:700}
+.b img{width:64px;height:64px;object-fit:contain}
+h1{font-size:118px;line-height:1;letter-spacing:-.035em;font-weight:750;margin-top:150px}
+p{font-size:38px;color:#cfd6fb;margin-top:26px;font-weight:500}
+</style>
+<svg id="f" width="1200" height="630"></svg>
+<div class="c"><div class="b"><img src="{{logo}}" alt="">DigitalClockApp</div><h1>New Year<br>countdown</h1><p>Midnight where you are, or where they are.</p></div>
+<script>
+// Fixed random numbers, so the picture comes out the same each time.
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const burst = (x, y, r, c) => { let o = ""; for (let i = 0; i < 56; i++) { const a = rnd() * Math.PI * 2, d = r * (.45 + rnd() * .55), e = d * (.72 + rnd() * .12); o += `<line x1="${x + Math.cos(a) * e}" y1="${y + Math.sin(a) * e}" x2="${x + Math.cos(a) * d}" y2="${y + Math.sin(a) * d}" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity="${(.55 + rnd() * .45).toFixed(2)}"/>`; } return o; };
+const stars = Array.from({ length: 70 }, () => `<circle cx="${rnd() * 1200}" cy="${rnd() * 420}" r="${.8 + rnd() * 1.6}" fill="#fff" opacity="${(.25 + rnd() * .6).toFixed(2)}"/>`).join("");
+document.getElementById("f").innerHTML = stars + burst(905, 175, 170, "#ffd98a") + burst(1085, 330, 120, "#ff9d7a") + burst(700, 120, 95, "#8fd0ff") + burst(1060, 95, 70, "#ff7a9c");
+</script>
