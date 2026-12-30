@@ -287,7 +287,7 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent);
 .below > h2, .more-tools h2 { font-size: 1.3rem; margin-bottom: 16px; }
 .two-col { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 64px; align-items: start; }
 /* Live converter at the top of an article */
-.pair { display: grid; gap: 12px; max-width: 780px; margin-bottom: 40px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 780px; margin-bottom: 40px; }
 .pair-sides { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; }
 .pair-side label { display: block; margin-bottom: 6px; font-weight: 650; }
 .pair-side label span { color: var(--ink-3); font-weight: 550; }
@@ -772,6 +772,42 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
   [data-weather="cloudy"] { .cover { --x: 66; --y: 28; --k: .74; } .heap { --x: 84; --y: 16; --k: .74; } .loaf { --x: 58; --y: 14; --k: .7; } }
   [data-weather="rain"] { .cover { --x: 72; --y: 17; --k: .74; } .rain { --x: 64; --y: 24; --k: .74; } .loaf { --x: 90; --y: 42; --k: .8; } }
 }
+@media (max-width: 1023px) {
+  .hours { display: block; }
+  .hours-side { display: contents; }
+  .hours-side > * { margin-top: 14px; }
+  /* The total stays in view at the bottom while the rows scroll by */
+  .hours-total { position: sticky; z-index: 10; bottom: max(8px, env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) auto; padding: 10px 16px; box-shadow: var(--shadow); }
+  .hours-total .hours-big { justify-content: flex-start; }
+  .hours-big strong { font-size: 1.6rem; }
+  .hours-pay { min-height: 0; align-self: center; }
+  .hours-hint { grid-column: 1 / -1; min-height: 0; }
+  [data-page="hours"] .toast { bottom: 104px; }
+  .two-col, .explain, .home-faq { grid-template-columns: minmax(0, 1fr); }
+  .is-flipped .explain-text { order: 0; }
+  .explain .player { order: -1; }
+  .home-body { gap: 80px; padding-block: 64px; }
+  .home-clocks ul { grid-template-columns: 1fr 1fr; }
+  .home-clocks li:not(.is-wide ~ li):last-child:nth-child(odd), .home-clocks .is-wide ~ li:last-child:nth-child(even) { grid-column: 1 / -1; } /* no hole after an odd number */
+  .city-row { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 14px 0 6px; }
+  .rows:empty { min-height: calc(var(--rows, 4) * 257.4px - 9px); }
+  .city-row + .city-row { border-top: 1px solid var(--line); }
+  .city-actions { order: 3; }
+  .row-btn { min-width: 44px; height: 38px; line-height: 38px; }
+  .home-tag { height: 38px; line-height: 38px; }
+  .track { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 18px; min-height: 0; }
+  .tile { min-height: 54px; }
+  .tile:nth-child(12) { border-radius: 0 8px 8px 0; }
+  .tile:nth-child(13) { border-radius: 8px 0 0 8px; }
+  .tile:nth-child(13).new-day { margin-left: 0; }
+  .row-overlay > .line-0 { bottom: calc(50% + 9px); }
+  .row-overlay > .line-1 { top: calc(50% + 9px); }
+  .track-overlay { display: none; }
+  .city-meta { min-height: 0; }
+  .entry { grid-template-columns: minmax(0, 1fr) auto; }
+  .entry-when { grid-row: 2; }
+  .entry-actions { grid-row: 2; justify-content: flex-end; }
+}
 @media (max-width: 760px) {
   :root { --pad: 16px; --header: 60px; }
   .home-hero .btn-big { padding-inline: 16px; }
@@ -885,6 +921,10 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 4px s
 @media (max-width: 400px) {
   .brand span { font-size: 1.02rem; }
   .date-strip .far { display: none; }
+  /* For visitors who made the text of their phone larger */
+  .date-strip button { padding: 0 5px; }
+  .pair-tools .inline-field { flex-wrap: wrap; }
+  #copy-day { white-space: normal; }
 }
 @media (max-width: 560px) {
   body:has(.live-chip:not([hidden])) .brand span { display: none; }
