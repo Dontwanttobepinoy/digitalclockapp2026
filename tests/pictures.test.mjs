@@ -25,7 +25,7 @@ test("a picture that does not exist is an error", () => {
   assert.equal(wrong({ ...post, picture: "hourglass" }).length, 0);
 });
 test("every place has its landmark at dawn, by day, in the evening and at night", () => {
-  for (const { name } of places) for (const hour of ["dawn", "day", "evening", "night"]) assert.ok(existsSync(file(`places/${name.toLowerCase().replaceAll(" ", "-")}-${hour}`)), `${name} ${hour}`);
+  for (const name of Object.keys(places)) for (const hour of ["dawn", "day", "evening", "night"]) assert.ok(existsSync(file(`places/${name.toLowerCase().replaceAll(" ", "-")}-${hour}`)), `${name} ${hour}`);
 });
 test("pictures stay light", () => {
   for (const folder of ["pictures", "places"]) for (const name of readdirSync(`src/assets/${folder}`)) assert.ok(statSync(`src/assets/${folder}/${name}`).size < 40_000, name);
