@@ -47,6 +47,17 @@ export async function skySheet(name, detail = 2) {
   return lightPaper({ ...SHEET, light, shade, scale: 1.6, detail, rays: 14, sheets: clouds(papers) });
 }
 
+/** Clouds along the edges of the explainers on the home page, 520 by 360. The middle stays free for the story. */
+export async function sceneSheet(name) {
+  const [light, shade, [a, b, c, d]] = LOOKS[name];
+  return lightPaper({ w: 520, h: 360, light, shade, scale: 1.6, detail: 2, rays: 14, sheets: [
+    { z: 5, art: move(-120, 262, long(d), 0.9) + move(300, 254, long(d), 0.9) + move(404, 66, loaf(d), 0.72) },
+    { z: 11, art: move(-96, 284, heap(c), 0.98) + move(372, 276, heap(c), 0.9) + move(34, 20, puff(c), 0.8) },
+    { z: 17, art: move(66, 322, loaf(b), 1) + move(286, 318, loaf(b), 1.05) + move(432, 76, puff(b), 0.95) },
+    { z: 23, art: move(-34, 330, loaf(a), 1.05) + move(424, 322, loaf(a), 1) + move(62, 28, puff(a), 0.62) }
+  ] });
+}
+
 /** The sun: a disc on two see-through rings, like tracing paper. */
 export async function sunPicture(name) {
   const [light, shade] = LOOKS[name], c = 130, warmSun = name.startsWith("dawn");

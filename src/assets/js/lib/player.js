@@ -9,6 +9,8 @@ export function s(tag, attrs = {}, ...children) {
   el.append(...children.flat(Infinity));
   return el;
 }
+/** A picture inside a scene. It loads when the visitor comes near the player, not with the page. */
+export const picture = (src, x, y, width, height) => s("image", { "data-src": src, x, y, width, height });
 export const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 /** 0 before `from`, 1 after `from + length`, slowing down at the end. */
 export const ease = (t, from, length = 0.5) => 1 - (1 - clamp((t - from) / length)) ** 3;
@@ -111,6 +113,13 @@ export function createPlayer(root, scene, onPlay) {
   paint();
   paintButton();
 
+  const stage = root.querySelector(".player-stage");
+  new IntersectionObserver((entries, watcher) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    watcher.disconnect();
+    for (const image of el.querySelectorAll("[data-src]")) image.setAttribute("href", image.dataset.src);
+  }, { rootMargin: "500px" }).observe(stage);
+
   // Plays once when most of it is in view, unless the visitor prefers less motion or has used the controls.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let started = false, resume = false;
@@ -120,5 +129,5 @@ export function createPlayer(root, scene, onPlay) {
       if (!started && !touched) { started = true; t = 0; play(); } else if (resume) play();
       resume = false;
     } else if (playing && seen < 0.2) { resume = true; pause(); }
-  }, { threshold: [0, 0.2, 0.6] }).observe(root.querySelector(".player-stage"));
+  }, { threshold: [0, 0.2, 0.6] }).observe(stage);
 }

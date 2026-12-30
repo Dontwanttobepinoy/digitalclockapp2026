@@ -30,7 +30,7 @@ Static site: Eleventy (`src` to `_site`), esbuild for scripts, GitHub Pages thro
 - `scripts/indexnow.mjs`: after each publish, tells Bing and others which addresses changed today. Its key in `site.json` is public by design.
 - `src/assets/js/core.js`: on every page (theme, 12/24 hour, ringing alarms and countdowns, header chips).
 - `src/assets/js/lib/tracker-core.js`, `hours.js` (work hours calculator), `duration.js` (time calculators), `new-year.js`, `pair.js`, `share.js`, `time.js` and `until.js`: pure logic, covered by `tests/`. Add a test when changing them.
-- `src/assets/js/lib/scenes.js`: the three animated explainers on the home page, in page order (converter, work hours calculator, time tracker). `player.js` plays them. Each scene draws any moment from a time in seconds, so check changes by moving the slider.
+- `src/assets/js/lib/scenes.js`: the three animated explainers on the home page, in page order (converter, work hours calculator, time tracker). `player.js` plays them. Each scene draws any moment from a time in seconds, so check changes by moving the slider. Their paper clouds come from `sceneSheet` in `scripts/pictures/sky.mjs`.
 - `.claude/skills/design-taste-frontend/`: design skill by another author (MIT license), the light package of version 2.6.0. Use it for design work, do not edit it. The rules in this file come first: keep the sky look, the site's own fonts, and plain HTML, CSS and scripts. Its page checker writes to `.taste-skill/`, which stays out of git.
 
 ## Decisions worth knowing
