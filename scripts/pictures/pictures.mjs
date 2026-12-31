@@ -96,6 +96,16 @@ pictures["new-year-globe"] = () => {
     at(26, hat(cut(C.white, disc(200, 20, 9)))));
 };
 
+pictures["ball-drop"] = () => { // the ball on its pole above a city at night
+  const roll = dice(9), confetti = Array.from({ length: 46 }, () => { const x = roll() * 400, y = roll() * 200; return turn(roll() * 180, x, y, cut([C.sun, C.coral, C.sky, C.pink, C.mint][Math.floor(roll() * 5)], slab(x, y, 9, 4.5, 1))); }).join("");
+  const windows = (x, y, cols, rows) => Array.from({ length: cols * rows }, (_, i) => (roll() > 0.35 ? cut("#ffd98a", slab(x + (i % cols) * 13, y + Math.floor(i / cols) * 16, 6, 9, 1)) : "")).join("");
+  const ball = disc(200, 78, 46), facets = [-1, 0, 1].map((k) => strip(`M154 ${78 + k * 22}H246`, 2, "#e79a3a") + strip(`M${200 + k * 24} 30Q${200 + k * 34} 78 ${200 + k * 24} 126`, 2, "#e79a3a")).join("");
+  return scene("night", ground("#1b2360"), at(3, confetti), at(5, cut("#2c3780", slab(-10, 120, 70, 140) + slab(74, 144, 58, 120) + slab(270, 138, 62, 120) + slab(344, 112, 70, 140))),
+    at(6, windows(8, 132, 4, 6) + windows(84, 156, 3, 5) + windows(280, 150, 4, 5) + windows(354, 124, 4, 6)),
+    at(9, strip("M200 -10V170", 6, "#c9cfe6")), at(12, cut("#46539f", slab(150, 162, 100, 100, 3))), at(14, cut(C.coral, slab(158, 176, 84, 40, 5)) + words("2027", 200, 206, 28, C.white)),
+    { z: 16, glow: 1.2, art: cut("#ffcf6b", ball) }, at(18, `<clipPath id="b"><path d="${ball}"/></clipPath><g clip-path="url(#b)">${facets}</g>`));
+};
+
 pictures["lanterns"] = () => {
   const lantern = (x, y, r, z) => {
     const ry = r * 0.84, slats = [-0.62, -0.32, 0, 0.32, 0.62].map((t) => `<ellipse cx="${x}" cy="${y}" rx="${Math.abs(t) * r || 0.01}" ry="${ry}" fill="none" stroke="#a52a22" stroke-width="1.8"/>`).join("");
