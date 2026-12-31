@@ -41,6 +41,8 @@ ctaUrl: "/new-year-countdown/"
 
 If you have family or clients abroad, this is a handy way to send the greeting at the right moment instead of eight hours late. The [New Year countdown](/new-year-countdown/) counts to midnight in any city, and you can send them the link so you both watch the same clock. Or set the [alarm clock](/alarm-clock/) to 12:00 am in their city. It rings at their midnight, not yours.
 
+In the United States? See [when midnight reaches every US time zone](/blog/new-years-eve-countdown-usa/), and what time the ball drop is on your clock.
+
 ## Why is Kiribati first?
 
 It did not used to be. Kiribati is a nation of islands spread across a huge part of the Pacific, and until the mid-1990s the date line ran through the middle of it. When it was Friday in the capital, it was still Thursday in the eastern islands. Government offices on the two sides shared only four working days a week.
